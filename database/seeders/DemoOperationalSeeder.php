@@ -64,15 +64,16 @@ class DemoOperationalSeeder extends Seeder
     // USERS
     // ─────────────────────────────────────────────────────────────────
 
-    private function seedUsers(): void
+    public function seedUsers(): void
     {
         $this->reconcileLegacyEmails();
 
         // Only the real business accounts ship (owner decision 2026-11-09):
-        // no demo/test sign-in accounts remain.
-        $this->upsertUser('owner@tendaroderindonesia.my.id', 'Ratna Kusuma', Role::Owner, '081399900001', null, [], true);
-        $this->upsertUser('manager@tendaroderindonesia.my.id', 'Dedi Pratama', Role::Manager, '081399900002', null, [], true);
-        $this->upsertUser('developer@tendaroderindonesia.my.id', 'Fajar Nugroho', Role::WebManager, '081399900009', null, [], true);
+        // no demo/test sign-in accounts remain. Names are generic role labels
+        // (not personal names) so a fresh production install starts clean.
+        $this->upsertUser('owner@tendaroderindonesia.my.id', 'Guntur Priyambodo', Role::Owner, '081399900001', null, [], true);
+        $this->upsertUser('manager@tendaroderindonesia.my.id', 'Manager', Role::Manager, '081399900002', null, [], true);
+        $this->upsertUser('developer@tendaroderindonesia.my.id', 'Dev', Role::WebManager, '081399900009', null, [], true);
     }
 
     /**

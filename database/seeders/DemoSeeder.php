@@ -54,7 +54,7 @@ class DemoSeeder extends Seeder
     private function seedAll(): void
     {
         $owner = User::factory()->create([
-            'nama' => 'Ratna Kusuma',
+            'nama' => 'Guntur Priyambodo',
             'email' => 'owner@tendaroderindonesia.my.id',
             'telepon' => '081200000001',
             'password' => Hash::make('owner@tendaroder'),
@@ -69,7 +69,7 @@ class DemoSeeder extends Seeder
         $owner->save();
 
         $manager = User::factory()->create([
-            'nama' => 'Dedi Pratama',
+            'nama' => 'Manager',
             'email' => 'manager@tendaroderindonesia.my.id',
             'telepon' => '081200000002',
             'password' => Hash::make('manager@tendaroder'),
@@ -81,7 +81,7 @@ class DemoSeeder extends Seeder
         $manager->save();
 
         $webManager = User::factory()->create([
-            'nama' => 'Fajar Nugroho',
+            'nama' => 'Dev',
             'email' => 'developer@tendaroderindonesia.my.id',
             'telepon' => '081200000006',
             'password' => Hash::make('developer@tendaroder'),

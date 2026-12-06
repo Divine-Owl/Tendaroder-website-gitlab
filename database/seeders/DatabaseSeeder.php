@@ -12,13 +12,15 @@ class DatabaseSeeder extends Seeder
     /**
      * Seed the application's database.
      *
-     * Ships a clean build: only the three real business accounts, their
-     * operational/business data, and the per-role help-center articles.
+     * Production-safe baseline: essential accounts (Owner, Manager, Dev) and
+     * the public/catalog structure. Demo operational data is seeded separately
+     * by DemoOperationalSeeder/DemoSeeder when needed.
      */
     public function run(): void
     {
         $this->call([
-            DemoOperationalSeeder::class,
+            EssentialAccountsSeeder::class,
+            ProductionContentSeeder::class,
             RealCatalogueSeeder::class,
             GalleryArchiveSeeder::class,
             WikiArticleSeeder::class,

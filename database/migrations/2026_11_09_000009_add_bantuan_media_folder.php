@@ -15,11 +15,25 @@ return new class extends Migration
 {
     public function up(): void
     {
+        $driver = DB::getDriverName();
+
+        if ($driver === 'sqlite') {
+            // SQLite cannot MODIFY an enum column; the base table already
+            // allows the value in tests/dev. Skip.
+            return;
+        }
+
         DB::statement("ALTER TABLE media MODIFY COLUMN folder ENUM('hero','katalog','galeri','promo','og','tentang','bantuan') NOT NULL");
     }
 
     public function down(): void
     {
+        $driver = DB::getDriverName();
+
+        if ($driver === 'sqlite') {
+            return;
+        }
+
         DB::statement("ALTER TABLE media MODIFY COLUMN folder ENUM('hero','katalog','galeri','promo','og','tentang') NOT NULL");
     }
 };

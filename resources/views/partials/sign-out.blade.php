@@ -8,7 +8,12 @@
      as the public register. --}}
 {{-- `pt-14` clears the floating theme control app.js injects at the top-right
      (16px from the edge, 44px tall): at `pt-8` the two boxes overlapped. --}}
-<div class="mx-auto flex w-full max-w-7xl justify-end px-5 pt-14 md:px-8">
+<div class="mx-auto flex w-full max-w-7xl items-center justify-end gap-6 px-5 pt-14 md:px-8">
+    @if (Route::has('profile.edit'))
+        <a href="{{ route('profile.edit') }}" class="btn-text hover:text-ink-70 focus-visible:outline-2 focus-visible:outline-ink focus-visible:outline-offset-2">
+            {{ app()->getLocale() === 'en' ? 'Profile' : 'Profil' }}
+        </a>
+    @endif
     <form method="POST" action="{{ route('logout') }}">
         @csrf
 

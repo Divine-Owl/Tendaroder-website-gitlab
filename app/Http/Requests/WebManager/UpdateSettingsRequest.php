@@ -136,6 +136,7 @@ class UpdateSettingsRequest extends FormRequest
             'sosial.instagram' => ['nullable', 'url', 'max:255'],
             'sosial.facebook' => ['nullable', 'url', 'max:255'],
             'sosial.youtube' => ['nullable', 'url', 'max:255'],
+            'sosial.maps' => ['nullable', 'url', 'max:255'],
             // The main menu holds five rows at most, the footer three.
             'menu_utama' => ['array', 'max:5', 'baris_menu_lengkap', 'path_menu_relatif'],
             'menu_footer' => ['array', 'max:3', 'baris_menu_lengkap', 'path_menu_relatif'],

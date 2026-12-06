@@ -47,7 +47,7 @@ class LoginController extends Controller
     public function show(): View|RedirectResponse
     {
         if (Auth::check()) {
-            return redirect()->intended($this->roleLanding(Auth::user()));
+            return redirect()->to($this->roleLanding(Auth::user()));
         }
 
         return view('auth.login', [
@@ -86,7 +86,7 @@ class LoginController extends Controller
 
         AuditLogger::record($user, 'masuk', 'akun', $user->id);
 
-        return redirect()->intended($this->roleLanding($user));
+        return $this->redirectAfterLogin($request, $user);
     }
 
     /**
@@ -100,6 +100,52 @@ class LoginController extends Controller
     public function destroy(Request $request): RedirectResponse
     {
         return SessionTerminator::endCurrentSession($request, Auth::user());
+    }
+
+    /**
+     * Redirect after sign-in. An intended URL wins only when it is safe for
+     * this role (prevents e.g. Owner being sent to /dashboard and getting 403).
+     */
+    private function redirectAfterLogin(Request $request, User $user): RedirectResponse
+    {
+        $landing = $this->roleLanding($user);
+        $intended = $request->session()->pull('url.intended');
+        if (is_string($intended) && $intended !== '' && $this->intendedAllowedFor($intended, $user)) {
+            return redirect()->to($intended);
+        }
+
+        return redirect()->to($landing);
+    }
+
+    private function intendedAllowedFor(string $url, User $user): bool
+    {
+        $path = (string) (parse_url($url, PHP_URL_PATH) ?? '/');
+        $path = '/'.ltrim($path, '/');
+        $role = $user->role();
+
+        $rolePrefixes = [
+            Role::Owner->value => ['/owner'],
+            Role::Manager->value => ['/dashboard', '/manager', '/events', '/vendors', '/budgets', '/reports', '/inquiries', '/help'],
+            Role::Staff->value => ['/dashboard', '/events', '/vendors', '/budgets', '/reports', '/inquiries', '/help'],
+            Role::WebManager->value => ['/admin', '/owner', '/dashboard', '/client', '/vendor'],
+            Role::Client->value => ['/client', '/booking', '/consultation'],
+            Role::Vendor->value => ['/vendor'],
+        ];
+        $allowed = $rolePrefixes[$role->value] ?? [];
+
+        // Public/safe paths are fine for any signed-in user.
+        $public = ['/', '/catalogue', '/kalkulator', '/gallery', '/areas', '/blog', '/bantuan', '/contact', '/about', '/profile'];
+        foreach ($public as $p) {
+            if ($path === $p || str_starts_with($path, rtrim($p, '/').'/')) {
+                return true;
+            }
+        }
+        foreach ($allowed as $p) {
+            if ($path === $p || str_starts_with($path, rtrim($p, '/').'/')) {
+                return true;
+            }
+        }
+        return false;
     }
 
     /**

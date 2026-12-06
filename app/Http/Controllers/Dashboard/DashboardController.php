@@ -104,18 +104,29 @@ class DashboardController extends Controller
     /**
      * The dashboard.
      */
-    public function index(Request $request): View
+    public function index(Request $request): View|\Illuminate\Http\RedirectResponse
     {
+        $account = $request->user();
+
+        // Role landing wiring: send non-staff/manager roles to their own dashboard.
+        if ($account?->role() === Role::Owner) {
+            return redirect()->route('owner.dashboard');
+        }
+        if ($account?->role() === Role::Client) {
+            return redirect()->route('client.dashboard');
+        }
+        if ($account?->role() === Role::Vendor) {
+            return redirect()->route('vendor.dashboard');
+        }
+
         // The gate is the role itself, on the server, on every request: a
         // hidden control is never the authority. The Web Manager is a third
         // allowed role, and it only ever reads the page in review mode.
         abort_unless(
-            in_array($request->user()?->role()->value, [Role::Staff->value, Role::Manager->value, Role::WebManager->value], true)
-                || $request->user()?->is_aio,
+            in_array($account?->role()->value, [Role::Staff->value, Role::Manager->value, Role::WebManager->value], true)
+                || $account?->is_aio,
             403,
         );
-
-        $account = $request->user();
         $review = ReviewMode::for($account);
 
         // One array, two renderings: the strip and the queue show the same

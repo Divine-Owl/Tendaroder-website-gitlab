@@ -392,8 +392,8 @@
                         @endif
                     </div>
 
-                    <div class="mt-6 grid gap-6 sm:grid-cols-3">
-                        @foreach (['instagram' => ($locale === 'en' ? 'Instagram' : 'Instagram'), 'facebook' => ($locale === 'en' ? 'Facebook' : 'Facebook'), 'youtube' => ($locale === 'en' ? 'YouTube' : 'YouTube')] as $network => $label)
+                    <div class="mt-6 grid gap-6 sm:grid-cols-2">
+                        @foreach (['instagram' => 'Instagram', 'facebook' => 'Facebook', 'youtube' => 'YouTube', 'maps' => 'Google Maps'] as $network => $label)
                             <div>
                                 <label for="sosial_{{ $network }}" class="block text-[13px] uppercase tracking-[0.14em]">{{ $label }}</label>
                                 <input

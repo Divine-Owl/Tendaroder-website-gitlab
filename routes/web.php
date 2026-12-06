@@ -4,6 +4,7 @@ use App\Http\Controllers\Auth\InitialPasswordController;
 use App\Http\Controllers\Auth\LoginController;
 use App\Http\Controllers\Auth\RegisterController;
 use App\Http\Controllers\Auth\TwoFactorController;
+use App\Http\Controllers\Auth\ProfileController;
 use App\Http\Controllers\Budget\BudgetController;
 use App\Http\Controllers\Budget\PengeluaranController;
 use App\Http\Controllers\Client\ClientDashboardController;
@@ -66,6 +67,12 @@ Route::post('/signin', [LoginController::class, 'store'])
     ->middleware('throttle:'.LoginController::SIGN_IN_REQUESTS_PER_MINUTE.',1,signin');
 
 Route::post('/logout', [LoginController::class, 'destroy'])->middleware('auth')->name('logout');
+
+// Self-service profile settings (any authenticated account).
+Route::middleware('auth')->group(function (): void {
+    Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
+    Route::post('/profile', [ProfileController::class, 'update'])->name('profile.update');
+});
 
 // Client registration (concept/03-account-system.md) — public.
 Route::get('/register', [RegisterController::class, 'show'])->name('register');
