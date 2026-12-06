@@ -1,0 +1,665 @@
+@import 'tailwindcss';
+
+@source '../../vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php';
+@source '../../storage/framework/views/*.php';
+
+@theme {
+    /* The content column. Tailwind's 7xl is 80rem, which left a 344px gutter
+       either side on a 1920 screen and 664px on a 2560 one: the page read as a
+       narrow strip in the middle of the monitor. 96rem keeps the measure
+       comfortable while using the width (butter: the widest column is 1536). */
+    --container-7xl: 96rem;
+    --font-sans: 'Instrument Sans', ui-sans-serif, system-ui, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji',
+        'Segoe UI Symbol', 'Noto Color Emoji';
+
+    /* Didone display role (concept/11-ui-visual-direction.md:83-96). */
+    --font-display: 'Libre Bodoni', serif;
+
+    /* Locked palette — "Warm Sand", 2026-11-06 (owner-approved recolour of
+       the 2026-11-02 Onyx & Taupe set; the contrast that drove that set was
+       judged too harsh). Muted warm sand ground with a soft warm-grey ink
+       and a dusty slate accent, applied through the same token discipline.
+       Light values below; dark overrides under `.dark`. */
+    --color-ivory: #EDE5D9;    /* page ground — muted warm sand */
+    --color-paper: #E1D7C6;    /* soft tonal wash, max one per public page */
+    --color-ink: #4A443C;      /* primary text (7.7:1 vs ground) */
+    --color-ink-70: #655D51;   /* secondary text, metadata (4.55:1 on paper, ≥16px only) */
+    --color-ink-warm: #3E372E; /* gradient end (the B exception, hover fills only) */
+    --color-hairline: #D5CAB8; /* 1px rules, table borders */
+    --color-brand-blue: #4D616A;  /* brand accent (dusty slate) — text-safe on sand (4.56:1 on paper) */
+    --color-brand-blue-bright: #6E8590; /* brand accent, light slate — large/graphical/dark only (3.1:1) */
+    --color-brand-blue-deep: #42545E; /* slate hover/active — the primary button fill (6.32:1) */
+    --color-forest: #1E3F30;   /* approved / confirmed state (9.3:1) */
+    --color-rust: #9A4529;     /* attention, rejected, destructive (4.52:1 on paper) */
+
+    /* Text over photography. The scrim below is dark in BOTH themes, so the
+       photograph always reads as a dark surface and this token never flips
+       (revision 2026-11-07). Same value under `.dark`. */
+    --color-on-photo: #EDE5D9;
+
+    /* Footer ground/text. Stay stable in dark mode so the footer keeps its
+       dark warm ground in both modes (deliberately NOT overridden under
+       .dark). */
+    --color-footer-ground: #26221C;
+    --color-footer-text: #EDE5D9;
+
+    /* Golden-ratio type scale (φ ≈ 1.618), anchored at 16px body:
+         caption  φ⁻¹ ≈ 12.4 → 12
+         body    φ⁰        = 16
+         lead    φ^0.5 ≈ 20.3 → 20
+         title   φ¹     ≈ 25.9 → 26
+         section-sm φ^1.5 ≈ 32.4 → 32 (mobile section/hero)
+         section  φ²     ≈ 41.9 → 42 (desktop section, mobile hero)
+         statement φ^2.5 ≈ 53   → 48 (CTA band)
+         hero     φ³     ≈ 67.8 → 68 (desktop hero)
+       Micro labels (13px caps, 0.14em) and tabular figures (11–15px)
+       stay on their own utility scale — they are data, not type roles. */
+    --text-caption: 0.75rem;
+    --text-lead: 1.25rem;
+    --text-title: 1.625rem;
+    --text-section-sm: 2rem;
+    --text-section: 2.625rem;
+    --text-statement: 3rem;
+    --text-hero: 4.25rem;
+}
+
+/* Photographic scrim for text legibility (the one legal gradient). The
+   photograph must always read as a dark surface, in BOTH themes (revision
+   2026-11-07): the scrim is the dark wash below and `--color-on-photo` is
+   the light text that sits on it, so nothing flips. */
+:root {
+    --scrim: rgba(38, 34, 28, 0.72);
+}
+
+/* Dark mode. Tailwind v4 utilities resolve to var(--color-*), so overriding
+   the tokens under .dark restyles the whole site with zero per-template
+   edits. Values checked against the dark ground #171512. */
+.dark {
+    color-scheme: dark;
+
+    /* Same dark scrim and same on-photo text as light mode: the hero photo
+       is a dark surface in both themes, so neither token may flip. */
+    --scrim: rgba(38, 34, 28, 0.72);
+
+    --color-ivory: #171512;    /* dark ground; body bg uses this */
+    --color-paper: #221F1A;    /* surface wash */
+    --color-ink: #D6CFC0;      /* primary text (11.75:1 vs #171512) */
+    --color-ink-70: #AB9F8C;   /* secondary text (7.00:1 vs #171512) */
+    --color-ink-warm: #C4B9AC; /* gradient end (the B exception, hover fills only) */
+    --color-hairline: #332E26; /* hairlines */
+    --color-brand-blue: #94ACC2;  /* brand accent — text-safe on dark (7.76:1) */
+    --color-brand-blue-bright: #6E8590; /* brand accent — large/graphical only */
+    --color-brand-blue-deep: #7FB6F5; /* slate hover/active on dark */
+    --color-forest: #73A385;   /* approved state (6.34:1 vs #171512) */
+    --color-rust: #D98D64;     /* attention/rejected (6.89:1 vs #171512) */
+    --color-on-photo: #EDE5D9; /* photograph text — must not flip (≥5.0:1 on the full scrim, even over a white photo) */
+}
+
+@layer base {
+    /* Smooth in-page anchors; gated behind reduced-motion. */
+    @media (prefers-reduced-motion: no-preference) {
+        html {
+            scroll-behavior: smooth;
+        }
+    }
+
+    /* Selection tint: warm ink on the page ground. */
+    ::selection {
+        background: var(--color-ink);
+        color: var(--color-ivory);
+    }
+}
+
+@layer components {
+    /* Didone display role: family, −0.02em tracking at mobile, tightened to
+       −0.03em at desktop sizes (64–80px) for a more composed face. */
+    .display-title {
+        font-family: var(--font-display);
+        letter-spacing: -0.02em;
+        line-height: 1.02;
+    }
+
+    @media (min-width: 768px) {
+        .display-title {
+            letter-spacing: -0.03em;
+        }
+    }
+
+    /* A single italic Didone accent word — the luxury voice, used sparingly. */
+    .accent-italic {
+        font-family: var(--font-display);
+        font-style: italic;
+        font-weight: 500;
+    }
+
+    /* Editorial section index: "01 — Katalog" small-caps numeral. */
+    .section-index {
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--color-ink-70);
+    }
+
+    /* The B gradient exception: a low-contrast warm gradient on hover fills
+       only. The flat fill sits underneath; the gradient is a pseudo-element
+       that fades in — smooth, and reducible to none. */
+    .btn {
+        position: relative;
+        isolation: isolate;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 44px;
+        padding-inline: 1.25rem;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        line-height: 1;
+        border: 1px solid var(--color-hairline);
+        background: transparent;
+        color: var(--color-ink);
+        transition:
+            color 200ms ease-out,
+            border-color 200ms ease-out;
+    }
+
+    .btn::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        z-index: -1;
+        background-image: linear-gradient(
+            135deg,
+            var(--color-ink) 0%,
+            var(--color-ink-warm) 100%
+        );
+        opacity: 0;
+        transition: opacity 200ms ease-out;
+    }
+
+    .btn:hover::before,
+    .btn.is-active::before,
+    .btn[aria-current="page"]::before {
+        opacity: 1;
+    }
+
+    .btn:hover,
+    .btn.is-active,
+    .btn[aria-current="page"] {
+        color: var(--color-ivory);
+        border-color: var(--color-ink);
+    }
+
+    .btn:focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 2px;
+    }
+
+    .btn:hover:focus-visible,
+    .btn.is-active:focus-visible {
+        outline-color: var(--color-ivory);
+    }
+
+    /* Primary CTA (the brand-navy button): rest fill comes from the
+       `bg-brand-blue` utility; hover/active deepen to the deep navy and the
+       label stays ivory. Defined after `.btn:hover` so it wins the cascade
+       for the primary variant. */
+    .btn-primary:hover::before,
+    .btn-primary.is-active::before {
+        background: linear-gradient(
+            135deg,
+            var(--color-brand-blue) 0%,
+            var(--color-brand-blue-deep) 100%
+        );
+    }
+
+    .btn-primary:hover,
+    .btn-primary.is-active {
+        border-color: var(--color-brand-blue-deep);
+    }
+
+    /* The logo-blue interactive accent: focus rings throughout the UI pick
+       up the brand navy (the ink outline is the pre-accent default). */
+    :where(a, button, input, select, textarea, summary):focus-visible {
+        outline-color: var(--color-brand-blue);
+    }
+
+    .btn:focus-visible {
+        outline-color: var(--color-brand-blue);
+    }
+
+    /* Public content links: the brand navy, unless a more specific text
+       colour class already sits on the link (footer, header, statuses). */
+    main a:not(.btn):not(.btn-text) {
+        color: var(--color-brand-blue);
+    }
+
+    /* Photo-surface CTA (over the hero/establishing photography): a light
+       on-photo fill with a stable dark label — over a photograph the surface
+       is dark in BOTH themes, so neither the fill (`--color-ivory` flips to
+       the dark ground) nor the label (`--color-ink` flips to light) may
+       follow the theme. On hover the warm gradient takes the fill and the
+       text flips to on-photo, so the label never disappears into the dark
+       fill (defined after `.btn:hover` so it wins the cascade here). */
+    .btn-photo {
+        background: var(--color-on-photo);
+        color: var(--color-footer-ground);
+        border-color: var(--color-on-photo);
+    }
+
+    .btn-photo:hover,
+    .btn-photo.is-active {
+        background: transparent;
+        color: var(--color-on-photo);
+    }
+
+    /* The header logo (inline SVG, public/img/logo.svg). Brand blues keep
+       their identity; the white elements take the ink token so the mark
+       stays legible on both the ivory header and the dark-mode header. */
+    .brand-logo svg {
+        display: block;
+        height: 36px;
+        width: auto;
+    }
+
+    /* The large About-section logo: as big as the column allows. Pristine —
+       original colors, no recolor (the section sits on the page ground, so
+       the white elements read fine in both themes). */
+    .brand-logo-lg svg {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    .brand-logo .cls-1 {
+        fill: var(--color-brand-blue-bright) !important;
+    }
+
+    .brand-logo .cls-2 {
+        fill: var(--color-brand-blue) !important;
+    }
+
+    .brand-logo .cls-3 {
+        fill: var(--color-ink) !important;
+    }
+
+    /* Text-only action (secondary in the hierarchy): underline + caret. */
+    .btn-text {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        min-height: 44px;
+        font-size: 13px;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--color-ink);
+        transition: color 200ms ease-out;
+    }
+
+    .btn-text .caret {
+        transition: transform 200ms ease-out, opacity 200ms ease-out;
+        opacity: 0;
+        transform: translateX(-4px);
+    }
+
+    .btn-text:hover .caret {
+        opacity: 1;
+        transform: translateX(0);
+    }
+
+    .btn-text:focus-visible {
+        outline: 2px solid var(--color-ink);
+        outline-offset: 2px;
+    }
+
+    /* Loading skeleton: neutral opacity pulse (no gradient shimmer).
+       Applied to image frames / pending surfaces. */
+    @keyframes pulse-soft {
+        0%,
+        100% {
+            opacity: 1;
+        }
+        50% {
+            opacity: 0.55;
+        }
+    }
+
+    .skeleton {
+        background: var(--color-paper);
+        animation: pulse-soft 1.6s ease-in-out infinite;
+    }
+
+    /* The authored moment: the hero arrives as one composed sequence.
+       The photograph settles from a slight over-scale while the type block
+       rises out of the scrim. Runs once on load, never scroll-driven —
+       concept/11 bans parallax and scroll-jacking. Reduced-motion keeps the
+       page static (content is visible by default, never gated on script). */
+    @keyframes settle {
+        from {
+            transform: scale(1.05);
+        }
+        to {
+            transform: scale(1);
+        }
+    }
+
+    .media-settle {
+        animation: settle 1200ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    @keyframes hero-rise {
+        from {
+            opacity: 0;
+            transform: translateY(14px);
+        }
+        to {
+            opacity: 1;
+            transform: none;
+        }
+    }
+
+    .hero-rise {
+        animation: hero-rise 600ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+
+    .hero-rise-late {
+        animation-delay: 90ms;
+    }
+
+    /* Fragment continuity: a swapped region (gallery filter, catalogue
+       pagination, report filters) fades in so the change is legible as a
+       change rather than a pop. Opacity only — no spatial movement. */
+    @keyframes fragment-in {
+        from {
+            opacity: 0;
+        }
+    }
+
+    .fragment-in {
+        animation: fragment-in 200ms ease-out;
+    }
+
+    /* Two-speed motion: large surfaces take 400ms ease-out. */
+    .transition-surface {
+        transition-duration: 400ms;
+        transition-timing-function: ease-out;
+    }
+
+    /* Thin precise focus line for large surfaces. */
+    .focus-thin:focus-visible {
+        outline-width: 1px;
+    }
+
+    /* The single compact header (public/components/header.blade.php): sticky,
+       always visible, hairline bottom rule. */
+    .sticky-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        border-bottom: 1px solid var(--color-hairline);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .btn,
+        .btn::before,
+        .btn-text,
+        .btn-text .caret,
+        .transition-surface {
+            transition: none;
+        }
+
+        .skeleton,
+        .media-settle,
+        .hero-rise,
+        .hero-rise-late {
+            animation: none;
+        }
+
+        /* The fragment fade is opacity-only, so it carries the change
+           without moving anything; keep it, but shorter. */
+        .fragment-in {
+            animation-duration: 120ms;
+        }
+    }
+
+    /* Theme-change crossfade: when `.dark` swaps on <html>, the top-level
+       ground/text surfaces glide to the new palette. Scoped to `body` and the
+       large containers, and gated behind reduced-motion — ordinary renders
+       (stable classes) never animate. */
+    @media (prefers-reduced-motion: no-preference) {
+        body,
+        .sticky-header,
+        footer,
+        main {
+            transition-property: background-color, color;
+            transition-duration: 200ms;
+            transition-timing-function: ease-out;
+        }
+    }
+
+    /* Theme change — diagonal sweep (View Transitions API). Fired by the
+       app.js handler around the `.dark` class flip; reduced-motion users
+       get a plain flip (no animation). */
+    ::view-transition-group(root) {
+        animation-duration: 0.55s;
+        animation-timing-function: ease-out;
+    }
+
+    ::view-transition-old(root) {
+        animation-name: view-sweep-old;
+    }
+
+    ::view-transition-new(root) {
+        animation-name: view-sweep-new;
+    }
+
+    /* True diagonal fold: the old page folds away into the top-right corner
+       while the new page unfolds from the bottom-left corner. */
+    @keyframes view-sweep-old {
+        from {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+        to {
+            clip-path: polygon(100% 0, 100% 0, 100% 0, 100% 0);
+        }
+    }
+
+    @keyframes view-sweep-new {
+        from {
+            clip-path: polygon(0 100%, 0 100%, 0 100%, 0 100%);
+        }
+        to {
+            clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        ::view-transition-group(root),
+        ::view-transition-old(root),
+        ::view-transition-new(root) {
+            animation: none !important;
+        }
+    }
+}
+
+/* ── The dashboard register ────────────────────────────────────────────────
+   The four dashboards (staff `/dashboard`, client `/client`, owner `/owner`,
+   web manager `/admin`) read as one register, and that register is
+   *comfortable*: generous vertical rhythm, larger block gaps, one large
+   Didone figure per metric, small tracked caps labels. The handful of rules
+   lives here so four screens cannot drift a padding step apart, and so the
+   whole rhythm is one place to change.
+
+   Nothing here touches `.btn` / `.btn-text` — the public register keeps its
+   own chrome. The steps mirror the Tailwind utilities the screens already
+   speak (`py-14`/`py-20`, `gap-10`/`gap-14`), so a class and a utility
+   compose without fighting. */
+@layer components {
+    /* The page container: the widest column a dashboard uses (`max-w-7xl`). */
+    .dash-page {
+        width: 100%;
+        max-width: 96rem;
+        margin-inline: auto;
+        padding-inline: 1.25rem; /* 20px */
+    }
+
+    @media (min-width: 768px) {
+        .dash-page {
+            padding-inline: 2rem; /* 32px */
+        }
+    }
+
+    /* A dashboard section: the generous vertical rhythm of the rewrite. */
+    .dash-section {
+        padding-block: 3.5rem; /* py-14 */
+    }
+
+    @media (min-width: 768px) {
+        .dash-section {
+            padding-block: 5rem; /* py-20 */
+        }
+    }
+
+    /* The gap between the blocks inside a section. */
+    .dash-blocks {
+        display: grid;
+        gap: 2.5rem; /* gap-10 */
+    }
+
+    @media (min-width: 768px) {
+        .dash-blocks {
+            gap: 3.5rem; /* gap-14 */
+        }
+    }
+
+    /* The KPI figure: Didone, ~40px, tabular, generous leading. */
+    .dash-kpi {
+        font-family: var(--font-display);
+        font-size: 2.5rem; /* 40px */
+        line-height: 1.05;
+        letter-spacing: -0.02em;
+        font-variant-numeric: tabular-nums;
+    }
+
+    /* The KPI's label: 13px uppercase, tracked, secondary ink. */
+    .dash-eyebrow {
+        display: block;
+        font-size: 13px;
+        line-height: 1.4;
+        text-transform: uppercase;
+        letter-spacing: 0.14em;
+        color: var(--color-ink-70);
+    }
+
+    /* Dashboard body copy: the comfortable measure and leading. */
+    .dash-body {
+        font-size: 1.0625rem; /* 17px */
+        line-height: 1.65;
+        max-width: 68ch;
+    }
+}
+
+/* The desktop menu without JavaScript. Unlayered on purpose: inside
+   `@layer components` the `invisible` / `opacity-0` utilities would win, and
+   the fallback would never paint. With JS the wrapper carries `data-open`
+   (intent-delayed, see app.js), so this rule is inert and the two paths never
+   fight. */
+html:not(.has-js) [data-dropdown]:hover > [data-panel] {
+    visibility: visible;
+    opacity: 1;
+    pointer-events: auto;
+}
+
+html:not(.has-js) [data-dropdown]:hover > button span[aria-hidden="true"] {
+    rotate: 225deg;
+}
+
+/* Print: force the light palette even for dark-mode users, so reports print
+   with the proper light ground/text. This overrides the .dark variable
+   overrides back to their locked light values. */
+@media print {
+    .dark {
+        --color-ivory: #F7F6F3;
+        --color-paper: #ECE8E1;
+        --color-ink: #1A1816;
+        --color-ink-70: #635B52;
+        --color-ink-warm: #3D352E;
+        --color-hairline: #D9D1C7;
+        --color-brand-blue: #0C4C93;
+        --color-brand-blue-bright: #0096FF;
+        --color-forest: #1E3F30;
+        --color-rust: #9E472A;
+        --color-footer-ground: #1A1816;
+        --color-footer-text: #F4F1EA;
+        color-scheme: light;
+    }
+}
+
+/* Ultra-wide screens: past 1920 the 96rem column would still leave ~500px of
+   sand each side. Unlayered so it beats the generated `.max-w-7xl` utility of
+   the same name (a layered rule would lose to the utilities layer). */
+@media (min-width: 120rem) {
+    .max-w-7xl {
+        max-width: 112rem;
+    }
+
+    .dash-page {
+        max-width: 112rem;
+    }
+}
+
+/* A 2560 monitor still left 408px of sand each side at 112rem. Past 160rem the
+   column takes 128rem; the grids gain a column at the same step. */
+@media (min-width: 160rem) {
+    .max-w-7xl {
+        max-width: 128rem;
+    }
+
+    .dash-page {
+        max-width: 128rem;
+    }
+}
+
+/* Accessible tooltip (components/tooltip.blade.php). Shown on hover AND on
+   keyboard focus (never hover-only) so keyboard and screen-reader users get
+   the same cue. The text is a hairline-bordered, small-caps label — the
+   house visual language. */
+[data-tooltip] {
+    position: relative;
+}
+
+.tooltip-text {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 8px);
+    z-index: 40;
+    transform: translateX(-50%);
+    width: max-content;
+    max-width: 16rem;
+    padding: 6px 10px;
+    font-size: 12px;
+    line-height: 1.4;
+    letter-spacing: 0.04em;
+    text-align: center;
+    color: var(--color-ivory);
+    background: var(--color-ink);
+    border: 1px solid var(--color-hairline);
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition:
+        opacity 120ms ease-out,
+        visibility 120ms ease-out;
+}
+
+[data-tooltip]:hover > .tooltip-text,
+[data-tooltip]:focus-within > .tooltip-text {
+    opacity: 1;
+    visibility: visible;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .tooltip-text {
+        transition: none;
+    }
+}

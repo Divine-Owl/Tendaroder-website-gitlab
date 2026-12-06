@@ -1,0 +1,703 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Dokumentasi Pengguna Website PT Tenda Roder Indonesia</title>
+<style>
+@page { size: A4; margin: 19mm 17mm; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: 'DejaVu Serif', serif;
+  font-size: 12.5pt;
+  line-height: 1.85;
+  text-align: justify;
+  color: #4A443C;
+  background: #FFFFFF;
+  margin: 0;
+}
+h1, h2, h3, h4 { font-family: 'DejaVu Sans', sans-serif; color: #4A443C; }
+h1 { font-size: 24pt; line-height: 1.2; margin: 0 0 8pt; letter-spacing: -0.01em; }
+h2 { font-size: 15pt; margin: 24pt 0 9pt; padding-bottom: 4pt; border-bottom: 1px solid #D8D2C5; page-break-after: avoid; }
+h3 { font-size: 12.5pt; margin: 17pt 0 6pt; page-break-after: avoid; }
+h4 { font-size: 12pt; margin: 13pt 0 5pt; page-break-after: avoid; }
+p { margin: 0 0 10pt; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 10pt; padding-left: 20pt; }
+li { margin: 0 0 3.5pt; }
+strong { font-weight: 700; }
+code {
+  font-family: 'DejaVu Sans Mono', monospace;
+  font-size: 10pt;
+  background: #F4F1EA;
+  padding: 0 2pt;
+  border-radius: 2pt;
+}
+pre {
+  font-family: 'DejaVu Sans Mono', monospace;
+  font-size: 9.5pt;
+  line-height: 1.5;
+  background: #F4F1EA;
+  border: 1px solid #E2DCCE;
+  padding: 8pt 10pt;
+  margin: 0 0 12pt;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+pre code { background: transparent; padding: 0; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0 0 13pt;
+  font-size: 10.2pt;
+  line-height: 1.6;
+  page-break-inside: auto;
+}
+th, td {
+  border: 1px solid #D8D2C5;
+  padding: 5pt 7pt;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #F4F1EA; font-family: 'DejaVu Sans', sans-serif; font-weight: 600; }
+tr { page-break-inside: avoid; }
+hr { border: none; border-top: 1px solid #D8D2C5; margin: 22pt 0; }
+a { color: #4A443C; text-decoration: underline; }
+
+.titleblock { margin: 0 0 18pt; padding-bottom: 14pt; border-bottom: 2px solid #4A443C; }
+.titleblock .doctype { font-family: 'DejaVu Sans', sans-serif; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.18em; color: #7A7266; margin-bottom: 6pt; }
+.titleblock h1 { font-size: 24pt; }
+.titleblock .subtitle { font-family: 'DejaVu Sans', sans-serif; font-size: 11pt; color: #6B6459; margin-top: 4pt; }
+.titleblock .meta { font-family: 'DejaVu Sans', sans-serif; font-size: 9pt; color: #7A7266; margin-top: 10pt; }
+
+.toc { margin: 0 0 16pt; }
+.toc h2 { border-bottom: 2px solid #4A443C; }
+.toc ol { padding-left: 16pt; }
+.toc li { margin-bottom: 2pt; }
+</style>
+</head>
+<body>
+<div class="titleblock">
+  <div class="doctype">PT Tenda Roder Indonesia — Dokumentasi</div>
+  <h1>Dokumentasi Pengguna Website PT Tenda Roder Indonesia</h1>
+  <div class="subtitle">Versi 2026-11-07 — Dokumentasi-Pengguna-Website-Tenda-Roder-2026-11-07</div>
+  <div class="meta">Sumber: Dokumentasi-Pengguna-Website-Tenda-Roder-2026-11-07.md · Dibuat docs/Dokumentasi-Pengguna-Website-Tenda-Roder-2026-11-07.md</div>
+</div>
+<h1>Dokumentasi Pengguna Website PT Tenda Roder Indonesia</h1>
+<p>Panduan lengkap peran, autentikasi, dan alur kerja — versi 2026-11-07.</p>
+<p>Disiapkan untuk klien PT Tenda Roder Indonesia. Dokumen ini mendampingi aplikasi yang sedang berjalan (lingkungan demo), sehingga setiap perilaku yang dijelaskan mencerminkan sistem yang sebenarnya.</p>
+<h2>Daftar Isi</h2>
+<ol>
+<li>Pendahuluan</li>
+<li>Peran dan Hak Akses</li>
+<li>Autentikasi dan Keamanan Akun</li>
+<li>Peta Navigasi</li>
+<li>Situs Publik</li>
+<li>Alur Klien (Client)</li>
+<li>Alur Staff</li>
+<li>Alur Manager</li>
+<li>Alur Owner</li>
+<li>Web Manager</li>
+<li>Pelaporan dan Audit</li>
+<li>Akun Demo dan Kredensial</li>
+<li>FAQ dan Penanganan Masalah</li>
+<li>Glosarium</li>
+<li>Lampiran A — Peta Rute per Peran</li>
+<li>Lampiran B — Data Contoh dan Ringkasan Anggaran</li>
+<li>Catatan Aksesibilitas dan Responsif</li>
+<li>Lampiran C — Contoh Copy Bilingual</li>
+<li>Lampiran D — Spesifikasi Formulir</li>
+<li>Skenario Terpandu per Peran</li>
+<li>Lampiran E — Perubahan terhadap Versi Sebelumnya</li>
+</ol>
+<hr/>
+<h2>Bab 1 — Pendahuluan</h2>
+<h3>1.1 Tujuan dokumen ini</h3>
+<p>Dokumen ini adalah panduan pengguna (user manual) untuk situs web PT Tenda Roder Indonesia. Tujuannya menjelaskan cara kerja sistem dari sisi pengguna: siapa saja yang memakai situs ini, hak apa yang dimiliki setiap peran, bagaimana mendaftar dan masuk, halaman apa saja yang tersedia, dan bagaimana setiap peran menjalankan pekerjaannya sehari-hari.</p>
+<p>Dokumen ini bukan dokumen teknis. Detail implementasi (kode, struktur basis data, konfigurasi server) dibahas dalam dokumen terpisah, *Arsitektur Sistem*. Fakta bisnis bersumber dari laporan kerja praktik (Report.md) yang menjadi sumber kebenaran proses bisnis perusahaan, dan diperluas sesuai perilaku aplikasi yang telah diimplementasikan.</p>
+<h3>1.2 Tentang PT Tenda Roder Indonesia</h3>
+<p>PT Tenda Roder Indonesia adalah perusahaan penyedia jasa dan perlengkapan pendukung acara (event support). Perusahaan didirikan pada tahun 2023 dan berkedudukan di Kota Bekasi, Jawa Barat, melayani wilayah Jabodetabek. Layanan utama adalah penyewaan tenda roder beserta perlengkapan pendukung acara: panggung (stage rigging), sound system, dekorasi, pelaminan, perlengkapan pesta, serta perlengkapan event lain untuk acara perusahaan, acara pemerintahan, gathering, pernikahan, bazaar, dan kegiatan keluarga.</p>
+<p>Sebelum situs ini ada, informasi layanan dan pemesanan berjalan manual dan tersebar. Situs ini berfungsi sebagai media promosi, katalog, sarana pemesanan, sekaligus alat bantu pengelolaan internal.</p>
+<h3>1.3 Tiga modul utama</h3>
+<p>Sistem dibangun di atas tiga modul yang saling terhubung:</p>
+<ul>
+<li><strong>Event Management</strong> — mengelola seluruh data kegiatan: pencatatan event, perencanaan kebutuhan, hingga pemantauan status.</li>
+<li><strong>Vendor Management</strong> — menyimpan data vendor secara terpusat dan menghubungkan vendor dengan kebutuhan setiap event melalui relasi Event_Vendor. Vendor adalah catatan (record), bukan pengguna sistem — vendor tidak memiliki akun untuk masuk.</li>
+<li><strong>Budgeting Event</strong> — mencatat rencana anggaran per event, realisasi pengeluaran, sisa dana, dan persentase penggunaan.</li>
+</ul>
+<p>Ketiga modul saling bergantung: data event menjadi dasar kebutuhan; kebutuhan menentukan vendor; keduanya menjadi dasar anggaran. Contoh data pengujian: event E001 Seminar Teknologi memiliki anggaran Rp10.000.000 dengan realisasi Rp8.500.000, sehingga tersisa Rp1.500.000 (85% anggaran terpakai).</p>
+<h3>1.4 Ringkasan teknologi</h3>
+<p>Situs dikembangkan sebagai aplikasi web menggunakan framework Laravel (PHP) dengan basis data MySQL, antarmuka Blade + Tailwind CSS, dan aset dirakit dengan Vite. Autentikasi berbasis sesi di sisi server; kata sandi disimpan sebagai hash. Setiap tindakan penting tercatat dalam log audit yang hanya dapat ditambahkan (append-only), dan setiap persetujuan Owner dibekukan dalam snapshot agar laporan tidak dapat diubah secara diam-diam. Akun Web Manager dilindungi autentikasi dua faktor (2FA) dan sesinya berakhir setelah 30 menit tanpa aktivitas. Situs tidak memiliki pembayaran online; pemesanan menghasilkan inquiry yang ditindaklanjuti oleh tim.</p>
+<h3>1.5 Lingkungan demo</h3>
+<p>Proyek menyertakan lingkungan demo: aplikasi yang berjalan dengan data contoh dan akun untuk setiap peran — Client, Staff (Admin Event, Keuangan, Vendor, Marketing), Manager, Owner, dan Web Manager. Semua akun masuk melalui halaman <code>/signin</code> dengan alamat email dan kata sandi (lihat Bab 12 untuk daftar lengkap). Lingkungan demo juga memperlihatkan mekanisme keamanan: kata sandi awal wajib diganti saat login pertama melalui <code>/password/awal</code>, akun Web Manager mewajibkan 2FA, dan tidak ada tautan lupa kata sandi berbasis email — reset hanya dilakukan oleh Web Manager.</p>
+<hr/>
+<h2>Bab 2 — Peran dan Hak Akses</h2>
+<h3>2.1 Enam peran pengguna</h3>
+<p>Sistem mengenali enam peran. Lima peran operasional ditambah satu peran teknis:</p>
+<table><thead><tr><th>Peran</th><th>Ringkasan</th></tr></thead><tbody><tr><td><strong>Guest</strong></td><td>Pengunjung yang belum masuk. Dapat melihat seluruh situs publik dan mendaftar, tetapi tidak dapat memesan tanpa akun.</td></tr><tr><td><strong>Client</strong></td><td>Pelanggan yang mendaftar dengan nama, email, telepon, dan kata sandi. Dapat memesan dan berkonsultasi online, dan hanya melihat data miliknya sendiri beserta ringkasan anggaran.</td></tr><tr><td><strong>Staff</strong></td><td>Karyawan internal, terbagi menjadi empat sub-kelas (Admin Event, Keuangan, Vendor, Marketing) dengan izin per modul yang diatur oleh Manager.</td></tr><tr><td><strong>Manager</strong></td><td>Memegang kendali operasional penuh: membuat dan mencabut akun staff, mengelola event, vendor, dan anggaran, menyetujui anggaran, serta mengusulkan konten. Manager tidak dapat menyentuh akun Owner dan tidak dapat memberi izin di atas levelnya sendiri.</td></tr><tr><td><strong>Owner</strong></td><td>Melakukan tinjauan read-only terhadap data operasional, mengelola akun Manager, menyetujui anggaran, kerja sama vendor, dan perubahan konten, serta mengekspor laporan.</td></tr><tr><td><strong>Web Manager</strong></td><td>Peran teknis yang merawat platform: konten, media, akun, konfigurasi, dan backup, tanpa wewenang mengubah data operasional, snapshot, atau log audit.</td></tr></tbody></table>
+<p>Pembagian ini memastikan setiap pengguna hanya mengakses data yang sesuai dengan tanggung jawabnya (least privilege).</p>
+<h3>2.2 Sub-kelas Staff</h3>
+<table><thead><tr><th>Sub-kelas</th><th>Fokus kerja</th></tr></thead><tbody><tr><td><strong>Admin Event</strong></td><td>Mengelola data event dan kebutuhan event.</td></tr><tr><td><strong>Keuangan</strong></td><td>Mengelola anggaran dan pengeluaran.</td></tr><tr><td><strong>Vendor</strong></td><td>Mengelola data vendor dan kaitan event-vendor.</td></tr><tr><td><strong>Marketing</strong></td><td>Mengelola konten publik (katalog, galeri, promo, testimoni, area layanan, blog) melalui mekanisme usulan perubahan.</td></tr></tbody></table>
+<p>Saat membuat akun staff, Manager memilih sub-kelas dan mengatur sakelar baca/tulis per modul. Dua staff pada sub-kelas yang sama dapat memiliki cakupan akses berbeda sesuai tugasnya. Staff hanya melihat dan menggunakan modul yang dinyalakan Manager; jika modul tidak aktif, menu tidak muncul dan akses ditolak di sisi server. Setiap perubahan izin tercatat di audit log.</p>
+<h3>2.3 Matriks izin per modul</h3>
+<p>Matriks berikut menunjukkan hak baca/tulis untuk setiap peran pada empat modul operasional, plus hak terkait laporan, pengguna, dan persetujuan.</p>
+<table><thead><tr><th>Peran</th><th>Event</th><th>Vendor</th><th>Anggaran (Budgeting)</th><th>Konten</th><th>Laporan</th><th>Pengguna</th><th>Persetujuan</th></tr></thead><tbody><tr><td>Guest</td><td>—</td><td>—</td><td>—</td><td>Baca (katalog &amp; konten publik)</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Client</td><td>—</td><td>—</td><td>Baca (ringkasan milik sendiri)</td><td>—</td><td>—</td><td>—</td><td>—</td></tr><tr><td>Staff</td><td>Per izin (baca/tulis dari sakelar)</td><td>Per izin</td><td>Per izin</td><td>Per izin (usulan)</td><td>Per izin (toggle *laporan*)</td><td>—</td><td>—</td></tr><tr><td>Manager</td><td>Baca/Tulis</td><td>Baca/Tulis</td><td>Baca/Tulis (setujui anggaran)</td><td>Baca/Tulis (usulan)</td><td>Baca/Tulis</td><td>Kelola staff</td><td>Setujui anggaran</td></tr><tr><td>Owner</td><td>Baca saja</td><td>Baca saja</td><td>Baca saja</td><td>Baca saja</td><td>Baca (snapshot)</td><td>Kelola Manager &amp; Web Manager</td><td>Setujui budget/vendor/konten</td></tr><tr><td>Web Manager</td><td>Baca saja</td><td>Baca saja</td><td>Baca saja</td><td>Baca/Tulis (platform)</td><td>Baca</td><td>Kelola akun Client/Staff/Manager</td><td>—</td></tr></tbody></table>
+<p>Catatan penting:</p>
+<ul>
+<li><strong>Staff</strong>: untuk setiap modul, sakelar menentukan <code>read</code> dan/atau <code>write</code>. Hak tulis mengimplikasikan hak baca. Modul yang tidak dinyalakan tidak muncul di menu dan menolak akses.</li>
+<li><strong>Laporan</strong>: pintu masuk halaman laporan adalah toggle tersendiri bernama *laporan* (bukan baca modul). Manager, Owner, dan Web Manager memegang permukaan laporan melalui perannya.</li>
+<li><strong>Web Manager</strong>: modul Konten dapat ditulis, tetapi hanya dari dalam panel <code>/admin</code> yang juga menuntut peran platform. Manager dan staff Marketing yang memegang tulis konten tetap mendapat 403 di <code>/admin</code> (pemisahan *capability* platform).</li>
+<li><strong>Owner</strong>: read-only terhadap data operasional; perubahan hanya melalui persetujuan dan pengelolaan akun.</li>
+<li><strong>Web Manager</strong> tidak memiliki wewenang persetujuan bisnis; keputusan anggaran dan kerja sama tetap di tangan Owner (anggaran juga dapat disetujui Manager).</li>
+</ul>
+<h3>2.4 Aturan pemberian izin</h3>
+<ol>
+<li>Buat akun staff dari halaman kelola staff, lalu pilih sub-kelas sebagai dasar izin.</li>
+<li>Atur sakelar baca/tulis per modul sesuai lingkup tugas, dan jangan memberi izin di atas level Anda sendiri.</li>
+<li>Simpan pengaturan; setiap pemberian/perubahan izin tercatat di audit log.</li>
+<li>Jangan mengubah atau mencabut akun Owner, akun Manager lain, atau akun Web Manager — ketiganya berada di luar kewenangan Manager.</li>
+<li>Tinjau izin staff secara berkala; matikan modul yang tidak lagi dibutuhkan.</li>
+<li>Nonaktifkan (revoke) akun staff yang tidak lagi bekerja; status nonaktif langsung memutus kemampuannya untuk masuk.</li>
+</ol>
+<hr/>
+<h2>Bab 3 — Autentikasi dan Keamanan Akun</h2>
+<h3>3.1 Mendaftar akun (register)</h3>
+<ol>
+<li>Buka halaman <code>/register</code> dari situs publik. Isi nama lengkap, email valid dan unik, serta nomor telepon unik.</li>
+<li>Buat kata sandi minimal 8 karakter dan ketik ulang pada kolom konfirmasi.</li>
+<li>Pastikan kedua kata sandi cocok; sistem menampilkan pesan kesalahan bila validasi gagal.</li>
+<li>Klik <strong>Daftar</strong>; akun dibuat otomatis dengan peran Client.</li>
+<li>Setelah berhasil, Anda langsung masuk dan dialihkan ke halaman tujuan (biasanya halaman booking). Pendaftaran tercatat di audit log.</li>
+</ol>
+<h3>3.2 Masuk (sign-in) dan tombol Tampilkan password</h3>
+<ol>
+<li>Buka halaman <code>/signin</code>; masukkan email dan kata sandi.</li>
+<li>Gunakan tombol <strong>Tampilkan/Hide</strong> untuk melihat teks kata sandi agar pengetikan dapat diperiksa.</li>
+<li>Klik <strong>Masuk</strong>; sistem memvalidasi kecocokan email/kata sandi serta status aktif akun.</li>
+<li>Bila berhasil, Anda dialihkan ke dashboard sesuai peran. Bila gagal, muncul pesan generik *"Email atau password salah"* atau *"Akun Anda dinonaktifkan"* — pesan sengaja generik agar sistem tidak membocorkan apakah sebuah email terdaftar.</li>
+</ol>
+<p>Percobaan masuk dibatasi: maksimal 10 percobaan per menit per alamat IP (rate limiting). Jika melewati batas, sistem menampilkan pesan *"Terlalu banyak percobaan masuk. Silakan coba lagi nanti."* (bilingual ID/EN).</p>
+<h3>3.3 Keluar (sign-out)</h3>
+<ol>
+<li>Arahkan kursor ke menu akun di bagian atas dashboard setelah masuk.</li>
+<li>Klik <strong>Keluar</strong> (sign-out).</li>
+<li>Sistem mengakhiri sesi dan mengembalikan Anda ke <code>/signin</code>; keluar tercatat di audit log.</li>
+</ol>
+<h3>3.4 Ganti password awal saat login pertama</h3>
+<p>Akun yang dibuat oleh Manager/Web Manager (dan akun utama demo) membawa kata sandi awal yang wajib diganti pada login pertama.</p>
+<ol>
+<li>Setelah masuk pertama kali, sistem mengarahkan Anda ke <code>/password/awal</code>.</li>
+<li>Isi kata sandi baru (minimal 8 karakter) beserta konfirmasinya.</li>
+<li>Kirim formulir; sistem memperbarui kata sandi dan menandai akun tidak lagi berstatus kata sandi awal, lalu Anda dapat mengakses dashboard.</li>
+</ol>
+<h3>3.5 Reset password oleh Web Manager</h3>
+<p>Sistem tidak memiliki fitur "lupa password via email". Reset hanya dilakukan oleh Web Manager:</p>
+<ol>
+<li>Web Manager membuka <code>/admin/users</code> dan memilih pengguna.</li>
+<li>Menggunakan tautan <strong>password</strong> pada baris pengguna (halaman <code>/admin/users/{id}/password</code>).</li>
+<li>Menetapkan kata sandi baru lalu menyimpan.</li>
+<li>Pengguna diberi tahu kata sandi baru; pada login berikutnya, pengguna wajib menggantinya melalui <code>/password/awal</code>.</li>
+</ol>
+<h3>3.6 Mengaktifkan 2FA (enrolment) — khusus Web Manager</h3>
+<p>Autentikasi dua faktor berbasis TOTP hanya diwajibkan pada akun Web Manager.</p>
+<ol>
+<li>Pada login pertama akun Web Manager, sistem menampilkan halaman pendaftaran 2FA (<code>/two-factor/enrol</code>) dengan QR code dan secret key.</li>
+<li>Pindai QR code dengan aplikasi authenticator (Google Authenticator, Authy, dsb.), atau masukkan secret key manual.</li>
+<li>Simpan kode cadangan di tempat aman.</li>
+<li>Masukkan kode 6 digit dari aplikasi untuk memverifikasi pengaturan; setelah itu enrolmen selesai.</li>
+<li>Pada setiap login berikutnya, sistem menampilkan halaman verifikasi kode (<code>/two-factor/challenge</code>). Sesi baru selesai setelah kode benar.</li>
+</ol>
+<p>Catatan: secret 2FA dihasilkan pada saat enrolmen pertama kali, di halaman milik Web Manager sendiri. Tidak ada secret demo tetap yang dicetak di dokumen ini — jika dokumen lama menampilkan nilai secret tertentu, nilai itu adalah data historis dan tidak berlaku lagi. Di produksi, secret tidak boleh dibagikan lewat saluran tidak aman.</p>
+<h3>3.7 Pembatasan percobaan (throttling)</h3>
+<ul>
+<li><strong>Masuk</strong>: 10 percobaan per menit per alamat IP.</li>
+<li><strong>Verifikasi kode 2FA</strong>: maksimal 5 tebakan per menit per pasangan alamat IP + akun, dengan backstop 20 tebakan per menit per akun (agar pergantian IP tidak dapat meloloskan serangan).</li>
+<li><strong>Penggantian kata sandi awal</strong>: dibatasi serupa.</li>
+</ul>
+<p>Pesan kesalahan dibuat generik. Selain itu: sesi Web Manager berakhir otomatis setelah 30 menit tanpa aktivitas; pencabutan akun langsung memutus semua sesi aktif (status akun diperiksa ulang dari basis data pada setiap permintaan terautentikasi); kata sandi disimpan sebagai hash; semua aksi akun tercatat di audit log yang tidak dapat diubah.</p>
+<hr/>
+<h2>Bab 4 — Peta Navigasi</h2>
+<h3>4.1 Menu situs publik</h3>
+<p>Menu publik melayani Guest dan Client. Navigasi utama: <strong>Beranda, Katalog, Galeri, Tentang, Promo, Testimoni, Area, Blog, Kontak</strong>. Beranda adalah satu halaman scroll vertikal. Footer menyediakan tautan hukum (Syarat &amp; Ketentuan, Privasi, Izin &amp; Lisensi) serta tautan ke Galeri, Area, Blog, Kontak, Konsultasi, dan Pesan.</p>
+<p>Tombol <strong>Masuk/Daftar</strong> menghubungkan ke <code>/signin</code> dan <code>/register</code>. Halaman yang memerlukan akun (Pemesanan dan Konsultasi Online) bersifat gerbang login: Guest melihat layar gerbang, bukan formulir. Sakelar bahasa ID/EN tersedia di seluruh situs, dan menu beradaptasi dengan ukuran layar.</p>
+<h3>4.2 Navigasi internal per peran</h3>
+<table><thead><tr><th>Peran</th><th>Halaman utama</th><th>Modul yang terlihat setelah masuk</th></tr></thead><tbody><tr><td>Client</td><td><code>/client</code> (Dashboard Client)</td><td>Pemesanan milik sendiri, event milik sendiri, ringkasan anggaran</td></tr><tr><td>Staff Admin Event</td><td><code>/dashboard</code></td><td>Event, kebutuhan event, laporan operasional</td></tr><tr><td>Staff Keuangan</td><td><code>/dashboard</code></td><td>Anggaran, pengeluaran, laporan operasional</td></tr><tr><td>Staff Vendor</td><td><code>/dashboard</code></td><td>Vendor, kaitan event, laporan operasional</td></tr><tr><td>Staff Marketing</td><td><code>/dashboard</code></td><td>Konten publik (usulan), katalog, galeri, blog, area layanan</td></tr><tr><td>Manager</td><td><code>/dashboard</code></td><td>Event, vendor, anggaran, permintaan booking, laporan, kelola staff, usulan konten</td></tr><tr><td>Owner</td><td><code>/owner</code> (Ringkasan Owner)</td><td>Persetujuan, laporan snapshot, audit log, kelola Manager &amp; Web Manager</td></tr><tr><td>Web Manager</td><td><code>/admin</code></td><td>Konten, media, pengguna, pengaturan situs, SEO, pemeliharaan, audit sistem</td></tr></tbody></table>
+<h3>4.3 Pengalihan bahasa dan tema</h3>
+<ol>
+<li>Klik sakelar bahasa di bilah navigasi untuk beralih antara Bahasa Indonesia dan Inggris (<code>/set-locale/id</code> atau <code>/set-locale/en</code>).</li>
+<li>Seluruh label, menu, dan pesan ikut berubah; pilihan bahasa disimpan sebagai cookie dan tetap berlaku saat berpindah halaman atau masuk kembali.</li>
+<li>Gunakan sakelar tema untuk mengganti mode terang/gelap (<code>/set-theme?theme=dark|light</code>); preferensi disimpan dan tetap berlaku.</li>
+</ol>
+<hr/>
+<h2>Bab 5 — Situs Publik</h2>
+<h3>5.1 Beranda</h3>
+<p>Beranda adalah halaman arahan utama, terbuka untuk semua pengunjung. Satu halaman scroll vertikal dengan bagian:</p>
+<ol>
+<li><strong>Hero</strong> — foto full-bleed, satu baris judul, tombol CTA utama (<strong>Pesan Sekarang</strong>) dan tautan layanan. Di bawah CTA terdapat baris ekspektasi: *"Pemesanan memerlukan akun Client — daftar gratis."* (ID) / *"Booking needs a Client account — free to register."* (EN), sehingga pengunjung tahu sebelum mengklik bahwa pemesanan memerlukan akun Client. Ada juga strip kontak WhatsApp.</li>
+<li><strong>Strip promosi</strong> — promo aktif teratas (maksimal tiga), hanya tampil bila ada promo disetujui.</li>
+<li><strong>Ringkasan katalog</strong> — tiga item pertama yang disetujui sebagai "spec plate" (foto 4:5, nama, kapasitas, paket beserta harga contoh).</li>
+<li><strong>Tentang</strong> — paragraf intro dan tag layanan (Tenda Roder, Sound System, Panggung Rigging, Perlengkapan Event).</li>
+<li><strong>Trust band</strong> — menyatakan fakta yang dapat diverifikasi: *"Kami melayani se-Jabodetabek sejak 2023."* — tidak ada logo rekaan atau klaim sosial yang tidak beralasan.</li>
+<li><strong>Kemampuan</strong> — empat kolom: Event Management, Vendor Network, Anggaran Transparan, Konsultasi Online.</li>
+<li><strong>Testimoni</strong> — satu kutipan per tampilan dengan counter dan tautan prev/next (<code>?quote=N</code>).</li>
+<li><strong>CTA booking</strong> dan footer.</li>
+</ol>
+<p>Konten yang belum disetujui Owner tidak tampil; pada mode demo, data contoh diberi label *"contoh / sample"* dan *"(harga contoh / sample price)"*.</p>
+<h3>5.2 Katalog tenda dan paket</h3>
+<p>Halaman <code>/catalogue</code> menampilkan semua item sewa yang disetujui sebagai grid kartu. Setiap kartu memuat: foto 4:5 (dari pustaka media, disajikan sebagai variant tampilan terkompresi), nama item, kapasitas, status ketersediaan (<strong>Tersedia / Terbatas / Habis</strong>), harga per meter persegi bila tersedia (mis. Rp45.000/m²), dan daftar ukuran paket dengan harga contoh (mis. Tenda Roder 4×6, 6×12, 10×20). Tombol <strong>Pesan</strong> pada setiap kartu membuka formulir booking dan otomatis mencentang item tersebut pada kebutuhan layanan.</p>
+<p>Halaman katalog juga memuat bagian <strong>Dekorasi Tenda Roder</strong> (model dan warna kain dekorasi) dan <strong>Sewa Jangka Panjang</strong> (harian, mingguan, bulanan; paket jangka panjang melalui hubungi kami). Harga bersifat contoh; harga final melalui konsultasi. Perubahan item atau paket hanya berlaku setelah disetujui Owner.</p>
+<h3>5.3 Galeri acara</h3>
+<p>Halaman <code>/gallery</code> menampilkan dokumentasi foto/video event yang pernah ditangani. Indeks menyediakan filter berdasarkan jenis acara serta grid album; setiap album menampilkan sampul, nama event, jenis, tanggal, dan jumlah media. Saat dibuka, album menampilkan *event plate*: nama, jenis, tanggal, lokasi, daftar item yang dipasok (diambil otomatis dari data event tercatat untuk event terekam, atau dari keterangan untuk album mandiri), grid media, dan lightbox (CSS <code>:target</code>) untuk melihat media berukuran penuh. Media yang belum disetujui berlabel *"contoh"*; album tidak boleh mengklaim event yang tidak tercatat.</p>
+<h3>5.4 Promosi dan testimoni</h3>
+<ul>
+<li><strong>Promosi</strong> (<code>/promotions</code>): kartu promo dengan baris potongan (mis. "10%"), judul, periode berlaku, dan status <strong>Aktif / Berakhir</strong>. Tiga promo aktif teratas muncul di strip Beranda; promo yang berakhir tetap terlihat di halaman ini.</li>
+<li><strong>Testimoni</strong> (<code>/testimonials</code>): daftar satu kolom berisi kutipan klien, nama, dan konteks peran penulis (mis. "HRD, perusahaan swasta"). Semua kutipan pada mode demo adalah placeholder berlabel; sistem tidak membolehkan mengklaim testimoni asli sebelum data disediakan.</li>
+</ul>
+<h3>5.5 Blog dan wilayah layanan</h3>
+<ul>
+<li><strong>Blog</strong> (<code>/blog</code>): indeks menampilkan satu artikel unggulan di atas dan daftar artikel berbentuk baris dengan filter jenis (Studi Kasus, Panduan, Promo). Halaman artikel menyajikan judul, jenis, tanggal, penulis, gambar utama, dan isi. Studi kasus memuat rekap acara (nama, lokasi, tanggal, item yang dipasok) dan tautan ke album galeri terkait. Artikel hanya tayang setelah disetujui; tidak ada komentar publik.</li>
+<li><strong>Wilayah layanan</strong> (<code>/areas</code>): memetakan area inti Jabodetabek. Setiap area memiliki halaman khusus dengan intro lokal, layanan inti, cakupan kecamatan, FAQ, dan satu CTA WhatsApp. Nomor telepon muncul hanya pada tombol WhatsApp, tidak pernah di judul atau meta.</li>
+</ul>
+<h3>5.6 Halaman informasi</h3>
+<ul>
+<li><strong>Tentang</strong> (<code>/about</code>): profil, visi/misi, event dan stakeholder. Pada mode demo, bagian yang belum memiliki data asli berlabel placeholder sampai disetujui Owner.</li>
+<li><strong>Cara kerja</strong> (<code>/how</code>): proses penyewaan dalam empat langkah: daftar akun → ajukan kebutuhan (booking/konsultasi) → konfirmasi paket dan harga oleh tim → pelaksanaan acara.</li>
+<li><strong>Izin &amp; Lisensi</strong> (<code>/permits</code>): legalitas perusahaan (Akta Pendirian, SK Kemenkumham, NIB, NPWP). Nomor ditampilkan sebagai placeholder; dilarang memalsukan status.</li>
+<li><strong>FAQ</strong> (<code>/faq</code>): pertanyaan umum seputar cara memesan, status harga katalog, dan wilayah layanan.</li>
+<li><strong>Privasi</strong> (<code>/privacy</code>): selaras dengan UU PDP; mencakup data yang dikumpulkan, tujuan, penyimpanan, dan hak subjek data.</li>
+<li><strong>Syarat &amp; Ketentuan</strong> (<code>/terms</code>): cakupan layanan, proses pemesanan, pembayaran (di luar lingkup situs), pembatalan, tanggung jawab, dan hukum Indonesia.</li>
+</ul>
+<h3>5.7 Kontak dan gerbang booking/konsultasi</h3>
+<p>Halaman kontak (<code>/contact</code>) menyediakan dua jalur utama: tombol <strong>WhatsApp</strong> (melalui tautan wa.me ke nomor resmi) dan jalur email. Situs tidak menyediakan formulir kirim pesan karena WhatsApp adalah jalur utama komunikasi.</p>
+<p>Formulir booking dan konsultasi bersifat *login-gated*:</p>
+<ul>
+<li>Saat Guest yang belum masuk membuka <code>/booking</code> atau <code>/consultation</code>, sistem menampilkan layar gerbang dengan pesan bilingual: *"Pemesanan tersedia untuk akun Client yang terdaftar — masuk, atau daftar dulu."* (EN: *"Booking is for registered Client accounts — sign in, or register first."*) untuk booking, dan padanannya untuk konsultasi. Terdapat tautan <strong>Masuk</strong> dan <strong>Daftar</strong> yang mengembalikan pengunjung ke halaman semula setelah masuk.</li>
+<li>Akun yang sudah masuk tetapi bukan Client (mis. Staff/Manager) melihat pesan *"Formulir pemesanan hanya untuk akun Client."* beserta tautan ke dashboard.</li>
+</ul>
+<p>Sistem tidak memiliki pembayaran online; pengiriman formulir menghasilkan inquiry yang ditindaklanjuti staff/manager, dan statusnya dapat dipantau client di dashboard miliknya.</p>
+<hr/>
+<h2>Bab 6 — Alur Klien (Client)</h2>
+<h3>6.1 Dashboard klien</h3>
+<p>Dashboard klien (<code>/client</code>) adalah halaman pribadi yang hanya menampilkan data milik client yang sedang masuk (scoping ketat). Halaman memuat sapaan dan email akun, lalu dua bagian:</p>
+<ol>
+<li><strong>Pemesanan saya</strong> — semua inquiry milik client (booking dan konsultasi) dengan ID, tanggal diajukan, tanggal/lokasi acara, dan badge status: <strong>Diajukan, Dikonfirmasi, Ditolak, Selesai</strong>. Detail kebutuhan layanan tampil read-only.</li>
+<li><strong>Ringkasan anggaran</strong> — untuk setiap event milik client: total anggaran, realisasi, sisa anggaran, dan persentase penggunaan dalam bentuk progress bar.</li>
+</ol>
+<p>Tidak ada aksi tulis di halaman ini. Jika belum ada pemesanan, halaman menampilkan empty state dengan CTA menuju halaman booking.</p>
+<h3>6.2 Mengirim permintaan booking</h3>
+<ol>
+<li>Masuk ke akun Client (atau daftar dulu).</li>
+<li>Buka halaman booking melalui navigasi atau tombol <strong>Pesan</strong> pada katalog.</li>
+<li>Pilih jenis acara dari dropdown (17 jenis, mis. Pernikahan/Lamaran, Rapat Perusahaan, Bazaar, Lainnya).</li>
+<li>Isi <strong>tanggal acara</strong> dan <strong>lokasi acara</strong> (wajib).</li>
+<li>Centang kebutuhan layanan dari daftar paket katalog yang disetujui; setiap item menampilkan nama dan perkiraan total (estimate) dari paket yang dipilih.</li>
+<li>Tambahkan informasi tambahan (opsional). Email dan telepon terisi otomatis dari akun — formulir tidak menerimanya dari payload.</li>
+<li>Tinjau isi formulir lalu kirim. Sistem menampilkan toast sukses berisi ID inquiry dan mengalihkan ke dashboard client; inquiry baru berstatus <strong>Diajukan</strong>.</li>
+</ol>
+<h3>6.3 Mengirim permintaan konsultasi</h3>
+<ol>
+<li>Masuk ke akun Client.</li>
+<li>Buka <code>/consultation</code>; isi <strong>topik</strong>, preferensi tanggal/waktu (opsional), dan kebutuhan singkat (opsional).</li>
+<li>Kirim permintaan; konsultasi tercatat di dashboard sebagai inquiry berjenis Konsultasi.</li>
+</ol>
+<p>Konsultasi tidak meminta tanggal/lokasi/isi — ia adalah percakapan, dan mendarat di antrian yang sama dengan booking namun berjenis tersendiri.</p>
+<h3>6.4 Membaca ringkasan anggaran acara</h3>
+<ol>
+<li>Buka dashboard client dan cari bagian <strong>Ringkasan anggaran</strong>.</li>
+<li>Pilih event dari daftar ringkasan per event milik Anda.</li>
+<li>Baca empat angka utama: total anggaran, realisasi, sisa anggaran, dan persentase penggunaan; gunakan progress bar untuk melihat proporsi secara visual.</li>
+</ol>
+<hr/>
+<h2>Bab 7 — Alur Staff</h2>
+<h3>7.1 Dashboard staff</h3>
+<p>Dashboard (<code>/dashboard</code>) adalah halaman pertama setelah masuk untuk Staff dan Manager. Menampilkan sapaan, peran, dan secara opsional sub-kelas, plus kartu ringkasan per modul yang boleh dibaca akun: jumlah event, jumlah vendor terhubung, total anggaran aktif, dan total pengeluaran tercatat. Isi dashboard menyesuaikan diri dengan izin yang diberikan Manager; modul yang tidak dinyalakan tidak muncul di menu. Terdapat pula antrian tindakan tertunda dan lima event terdekat.</p>
+<h3>7.2 Mengelola event</h3>
+<ol>
+<li>Buka <strong>Event</strong> dari menu utama; daftar menampilkan ID, nama, tanggal, lokasi, status, dan aksi.</li>
+<li>Klik <strong>Tambah Event</strong>; isi nama event, tanggal, dan lokasi (wajib), plus deskripsi, status awal, dan klien terkait (opsional). Simpan.</li>
+<li>Klik <strong>Lihat</strong> untuk membuka detail event dengan tab <strong>Kebutuhan</strong>, <strong>Vendor</strong>, dan <strong>Anggaran</strong>.</li>
+<li>Klik <strong>Edit</strong> untuk mengubah event; simpan perubahan.</li>
+<li>Klik <strong>Hapus</strong> → layar konfirmasi; sistem menandai event beserta data terkaitnya.</li>
+</ol>
+<p>Status event mengikuti alur: Direncanakan → Dalam Persiapan → Berlangsung → Selesai; Ditolak adalah status terminal.</p>
+<h3>7.3 Mengelola kebutuhan event</h3>
+<p>Kebutuhan event dikelola dari tab <strong>Kebutuhan</strong> pada detail event:</p>
+<ol>
+<li>Klik <strong>Tambah Kebutuhan</strong>; isi nama kebutuhan, jumlah, dan harga satuan. Simpan.</li>
+<li>Ubah lewat <strong>Edit</strong>; hapus lewat <strong>Hapus</strong> (menonaktifkan kebutuhan beserta relasi vendor yang menunjuknya).</li>
+<li>Setiap aksi tercatat di audit log.</li>
+</ol>
+<h3>7.4 Mengelola vendor dan kaitan event</h3>
+<ol>
+<li>Buka <strong>Vendor</strong>; daftar menampilkan ID, nama, jenis layanan, alamat, kontak, status, dan aksi.</li>
+<li>Klik <strong>Tambah Vendor</strong>; isi nama dan jenis layanan (wajib), plus alamat, kontak, dan status. Simpan.</li>
+<li>Untuk menghubungkan vendor ke event: buka tab <strong>Vendor</strong> pada detail event, pilih event, kebutuhan, dan vendor pada formulir hubungkan, lalu simpan. Relasi masuk status <strong>Menunggu Persetujuan</strong> sampai Owner menyetujui atau menolaknya.</li>
+<li>Ubah relasi lewat <strong>Edit</strong>; hapus lewat <strong>Hapus</strong>.</li>
+</ol>
+<h3>7.5 Anggaran dan pengeluaran</h3>
+<ol>
+<li>Buka <strong>Anggaran</strong> (<code>/budgets</code>); daftar menampilkan nama event, nama anggaran, kategori biaya, anggaran, realisasi, sisa, status, dan aksi.</li>
+<li>Staff Admin Event hanya dapat membaca daftar ini; staff Keuangan (dengan izin tulis) dapat menambah anggaran: pilih event, ketik nama anggaran, pilih kategori, masukkan jumlah, tambahkan keterangan, lalu simpan. Anggaran baru masuk status <strong>Menunggu Persetujuan</strong>.</li>
+<li>Untuk mencatat pengeluaran: buka detail anggaran, klik <strong>Tambah Pengeluaran</strong>, isi tanggal, jumlah, dan keterangan. Sistem menjumlahkan realisasi dan memperbarui sisa serta persentase penggunaan otomatis.</li>
+<li>Ubah pengeluaran yang keliru lewat <strong>Edit</strong>; hapus lewat <strong>Hapus</strong>.</li>
+</ol>
+<h3>7.6 Mengajukan usulan konten (staff Marketing)</h3>
+<ol>
+<li>Buka <code>/content</code>; daftar menampilkan semua usulan (ID, jenis, ringkasan, status).</li>
+<li>Klik <strong>Buat Usulan</strong>; pilih jenis konten (Katalog, Promo, Testimoni, Galeri Album, Area Layanan, Artikel Blog), isi field sesuai jenis, lampirkan media bila perlu.</li>
+<li>Simpan; usulan masuk status <strong>Menunggu</strong> dan tidak langsung tayang.</li>
+<li>Pantau status sampai disetujui/ditolak Owner; usulan yang disetujui diterapkan pada konten publik (untuk jenis yang didukung penerapan otomatis) atau menjadi bahan Web Manager.</li>
+</ol>
+<h3>7.7 Laporan operasional staff</h3>
+<p>Halaman <code>/reports</code> tersedia sesuai izin *laporan*. Terdapat tiga tab laporan inti: <strong>Event</strong>, <strong>Vendor</strong>, dan <strong>Budgeting</strong> (dengan angka terkini per event per kategori: anggaran, realisasi, sisa, persentase, status batas). Laporan bersifat read-only, dapat difilter per status/periode, dan dapat dicetak (print view) atau diekspor CSV.</p>
+<h3>7.8 Sakelar baca/tulis per modul</h3>
+<p>Manager mengatur akses setiap akun staff melalui sakelar baca/tulis per modul (Event, Vendor, Budgeting, Konten) plus toggle *laporan*. Jika modul tidak dinyalakan, staff tidak melihat menu maupun mencapai halamannya; sistem menampilkan layar akses ditolak dengan opsi kembali ke dashboard. Setiap perubahan sakelar tercatat di audit log.</p>
+<hr/>
+<h2>Bab 8 — Alur Manager</h2>
+<h3>8.1 Dashboard manager</h3>
+<p>Dashboard Manager menampilkan sapaan, ringkasan operasional terkini (jumlah event berjalan, vendor aktif, total anggaran, realisasi), dan sorotan item yang menunggu tindakan: anggaran pending, permintaan booking yang belum ditindaklanjuti, dan usulan konten. Dari dashboard, Manager dapat menavigasi ke Event, Vendor, Budgeting, Inquiries, Laporan, dan Kelola Staff. Dashboard bersifat read-only terhadap angka operasional.</p>
+<h3>8.2 Membuat dan mengubah event</h3>
+<ol>
+<li>Buka modul <strong>Event</strong>; lihat daftar seluruh event beserta statusnya.</li>
+<li>Klik <strong>Tambah Event</strong>; isi nama, tanggal, lokasi, dan kebutuhan. Simpan.</li>
+<li>Untuk mengubah event, klik baris event, edit field yang diperlukan, lalu simpan.</li>
+<li>Kelola vendor pendukung lewat tab vendor di dalam detail event (tautkan vendor, atur keterlibatan, simpan).</li>
+<li>Untuk menghapus event, buka detail event → <strong>Hapus</strong> → konfirmasi.</li>
+</ol>
+<h3>8.3 Mengelola akun staff</h3>
+<ol>
+<li>Buka <strong>Akun Staff</strong> (<code>/manager/staff</code>); lihat daftar akun staff beserta status aktif/nonaktif.</li>
+<li>Klik <strong>Buat Akun</strong>; isi nama, email, kata sandi awal, dan pilih sub-kelas (Admin Event, Keuangan, Vendor, Marketing).</li>
+<li>Atur sakelar izin baca/tulis per modul sesuai kebutuhan posisi, lalu simpan akun.</li>
+<li>Tinjau izin agar tidak melampaui level Manager; sistem mencegah pemberian akses di atas kewenangan Manager dan tidak mengizinkan Manager mengubah akun Owner.</li>
+<li>Untuk menonaktifkan sementara, gunakan <strong>Cabut</strong> (revoke) sehingga staff tidak dapat masuk; <strong>Aktifkan kembali</strong> untuk memulihkan.</li>
+</ol>
+<p>Akun staff yang dibuat Manager wajib mengganti kata sandi awal pada login pertama.</p>
+<h3>8.4 Menyetujui anggaran (approve)</h3>
+<ol>
+<li>Buka daftar anggaran; lihat setiap baris beserta statusnya, termasuk item <strong>Menunggu Persetujuan</strong>.</li>
+<li>Buka halaman edit anggaran untuk memeriksa rincian sebelum memutuskan.</li>
+<li>Klik <strong>Setujui</strong>; sistem membekukan snapshot angka saat persetujuan (dan mencatat audit).</li>
+<li>Untuk menolak, klik <strong>Tolak</strong> dan tulis alasan; alasan ditampilkan kepada staff pengaju.</li>
+<li>Pastikan tidak ada item yang menggantung tanpa keputusan.</li>
+</ol>
+<p>Anggaran juga dapat disetujui Owner melalui pusat persetujuan (lihat Bab 9).</p>
+<h3>8.5 Menindaklanjuti permintaan booking</h3>
+<ol>
+<li>Buka <strong>Permintaan Booking</strong> (<code>/inquiries</code>); lihat semua inquiry dari client beserta statusnya.</li>
+<li>Buka detail; baca data pemesan, jenis event, tanggal, lokasi, dan catatan.</li>
+<li>Klik <strong>Terima</strong> (confirm) untuk menerima permintaan; <strong>Tolak</strong> dengan alasan jika tidak dapat dipenuhi; <strong>Buat Event</strong> untuk mengubah permintaan menjadi event nyata; <strong>Selesai</strong> untuk menandai selesai.</li>
+<li>Tambahkan catatan internal lewat <strong>Catatan</strong> (tersimpan sebagai baris <code>ubah</code> pada audit order).</li>
+<li>Pastikan setiap permintaan mendapat status akhir.</li>
+</ol>
+<h3>8.6 Laporan dan ekspor (CSV, cetak)</h3>
+<ol>
+<li>Buka <code>/reports</code> untuk melihat laporan Event, Vendor, dan Budgeting berbasis data terkini.</li>
+<li>Gunakan filter per status/periode.</li>
+<li>Klik <strong>Cetak</strong> untuk membuka print view (siap dicetak/diunduh PDF); klik <strong>Ekspor CSV</strong> untuk mengunduh CSV.</li>
+<li>Tinjau usulan laporan/usulan konten yang diajukan staff dan beri keputusan.</li>
+</ol>
+<hr/>
+<h2>Bab 9 — Alur Owner</h2>
+<h3>9.1 Ringkasan owner</h3>
+<p>Ringkasan Owner (<code>/owner</code>) adalah dashboard read-only: kartu ringkasan jumlah event, jumlah vendor, total anggaran, total pengeluaran, dan jumlah item yang menunggu persetujuan (anggaran, kerja sama vendor, perubahan konten). Semua angka hanya dapat dibaca; perubahan hanya terjadi lewat persetujuan dan pengelolaan akun. Navigasi menuju <strong>Persetujuan</strong>, <strong>Laporan</strong>, dan <strong>Audit</strong>.</p>
+<h3>9.2 Pusat persetujuan (budget, vendor, konten)</h3>
+<ol>
+<li>Buka <strong>Pusat Persetujuan</strong> (<code>/owner/approvals</code>); lihat tiga antrian menunggu: anggaran, kerja sama vendor, dan konten.</li>
+<li>Pilih tab/filter jenis item.</li>
+<li>Buka detail untuk memeriksa angka/usulan sebelum memutuskan.</li>
+<li>Klik <strong>SETUJU</strong> — untuk anggaran dan vendor, sistem membekukan snapshot; untuk konten, perubahan diterapkan pada status publik (disetujui). Semua keputusan tercatat di audit.</li>
+<li>Klik <strong>TOLAK</strong> dan tulis alasan; alasan dikirimkan kembali kepada pengaju.</li>
+<li>Pastikan setiap item mendapat keputusan akhir.</li>
+</ol>
+<h3>9.3 Laporan snapshot</h3>
+<p>Laporan Owner (<code>/owner/reports</code>) dibangun dari snapshot persetujuan yang dibekukan, ditambah kolom selisih (variance) bila data berubah setelah persetujuan. Berbeda dengan laporan operasional (data terkini), laporan ini menjamin angka stabil dan tidak dapat diubah siapa pun. Tersedia tiga laporan inti (event, vendor, budgeting) dengan filter status/periode, print view, dan ekspor CSV.</p>
+<h3>9.4 Catatan audit (append-only)</h3>
+<p>Catatan audit (<code>/owner/audit</code>) merekam seluruh aksi penting: buat, ubah, hapus, setujui, tolak, revoke, daftar, masuk, keluar, impor, ekspor, dan backup. Setiap entri menyimpan timestamp, aktor beserta peran, jenis aksi, entitas terdampak, dan nilai sebelum/sesudah. Log bersifat immutable — tidak ada pengguna, termasuk Owner, yang dapat mengubah atau menghapus entri. Owner dapat memfilter berdasarkan aktor, entitas, atau periode. Bersama snapshot persetujuan, ini adalah mekanisme yang memberlakukan janji bahwa Manager tidak dapat mengubah persetujuan secara diam-diam.</p>
+<h3>9.5 Mengelola akun manager dan web manager</h3>
+<ol>
+<li>Buka <strong>Akun Manager</strong> (<code>/owner/managers</code>); lihat daftar akun manager beserta statusnya.</li>
+<li>Klik <strong>Buat Akun</strong>; isi nama, email, dan kata sandi awal untuk manager baru. Manager baru wajib mengganti kata sandi pada login pertama.</li>
+<li>Cabut/aktifkan kembali akun manager pada daftar; hanya Owner yang dapat melakukan ini.</li>
+<li>Buka <strong>Akun Web Manager</strong> (<code>/owner/web-manager</code>) untuk mengelola satu-satunya akun teknis yang boleh aktif; buat hanya bila belum ada, atau cabut bila tidak lagi diperlukan.</li>
+<li>Pastikan keputusan persetujuan anggaran dan kerja sama tetap di tangan Owner.</li>
+</ol>
+<hr/>
+<h2>Bab 10 — Web Manager</h2>
+<h3>10.1 Dashboard web manager</h3>
+<p>Dashboard (<code>/admin</code>) menampilkan status situs: jumlah usulan konten menunggu, jumlah berkas di pustaka media, akun aktif, dan kondisi sistem. Ada pintasan ke tugas teknis (bersihkan cache, backup, mode pemeliharaan). Dashboard bersifat administratif-teknis — Web Manager tidak melihat data bisnis operasional (anggaran acara, dsb.), karena data itu read-only dan dikelola Manager/Owner.</p>
+<h3>10.2 Moderasi dan pengelolaan konten</h3>
+<ol>
+<li>Buka <strong>Konten</strong> (<code>/admin/content</code>); daftar konten situs (area layanan dan artikel blog) beserta statusnya.</li>
+<li>Buat konten baru (area atau artikel) dengan field termasuk versi Indonesia dan Inggris (judul, ringkasan, isi, meta), gambar hero/OG dari pustaka media, dan label slug.</li>
+<li>Buka detail untuk melihat riwayat perubahan (<code>/admin/content/{id}/history</code>); pulihkan versi lama lewat <strong>Restore</strong> (menulis baris audit baru).</li>
+<li>Ubah / hapus konten; hapus memerlukan konfirmasi.</li>
+</ol>
+<p>Catatan: konten yang ditulis langsung oleh Web Manager bersifat live (disetujui). Usulan dari staff Marketing melewati antrian persetujuan Owner.</p>
+<h3>10.3 Pustaka media</h3>
+<ol>
+<li>Buka <strong>Media</strong> (<code>/admin/media</code>); grid menampilkan berkas dengan filter jenis (Gambar/Video/Dokumen), label (contoh/asli), dan folder (Hero, Katalog, Galeri, Promo, OG, Tentang).</li>
+<li>Unggah media baru melalui formulir unggah (gambar: jpg/jpeg/png/webp); sistem menyimpan berkas di <code>media/{folder}/{ulid}.{ext}</code> dan menulis varian tampilan terkompresi.</li>
+<li>Klik sebuah berkas untuk membuka detail: metadata, pratinjau, riwayat, dan tautan <strong>Berkas asli / Original file</strong> — varian tampilan yang ditampilkan situs adalah versi terkompresi; tautan ini menuju file asli sesuai unggahan.</li>
+<li><strong>Ganti berkas</strong> (replace): ganti dengan versi baru tanpa mengubah URL; versi lama disalin ke riwayat.</li>
+<li><strong>Hapus</strong> media yang tidak terpakai (soft delete); media yang masih dipakai konten tidak dapat dihapus.</li>
+</ol>
+<h3>10.4 Manajemen pengguna dan reset password</h3>
+<ol>
+<li>Buka <strong>Pengguna</strong> (<code>/admin/users</code>); lihat daftar akun Client/Staff/Manager.</li>
+<li>Buat akun baru (nama, email, peran, kata sandi awal); untuk Staff, atur sub-kelas dan toggle izin modul.</li>
+<li>Ubah izin staff (sub-kelas + toggle per modul).</li>
+<li>Reset kata sandi pengguna yang lupa di <code>/admin/users/{id}/password</code>; pengguna wajib menggantinya pada login berikutnya.</li>
+<li>Nonaktifkan (revoke) / aktifkan kembali akun.</li>
+</ol>
+<p>Web Manager tidak dapat mengelola akun Owner atau Web Manager lain (ditolak oleh policy).</p>
+<h3>10.5 Pengaturan situs</h3>
+<p>Halaman pengaturan (<code>/admin/site</code>) mengelola identitas dasar: nama situs, tagline, logo, kontak (email, WhatsApp), alamat (struktur per bidang), navigasi (urutan/label menu), bahasa, SEO dasar, tampilan, dan pesan pemeliharaan. Setiap perubahan disimpan dengan tombol Simpan dan tercatat di audit. Data ini bersifat teknis-presentasi.</p>
+<h3>10.6 Pengaturan SEO</h3>
+<p>Halaman SEO (<code>/admin/seo</code>) mencakup:</p>
+<ul>
+<li><strong>robots.txt</strong> — teks yang dapat diedit; baris <code>Sitemap:</code> ditambahkan otomatis bila belum ada.</li>
+<li><strong>Sitemap</strong> — dihasilkan dari halaman statis dan konten yang disetujui (<code>/sitemap.xml</code>).</li>
+<li><strong>Redirect lama</strong> — peta 301 dari URL situs lama ke halaman baru (CRUD + impor CSV/JSON + ekspor). Middleware global melayani 301 sebelum router.</li>
+</ul>
+<h3>10.7 Pemeliharaan: cache, backup, mode</h3>
+<ol>
+<li>Buka <strong>Pemeliharaan</strong> (<code>/admin/maintenance</code>).</li>
+<li><strong>Bersihkan cache</strong> — setelah mengganti konten/desain agar pengunjung melihat versi terbaru.</li>
+<li><strong>Buat backup</strong> — menghasilkan berkas .sql (dump database) yang dapat diunduh; riwayat backup + pemeriksaan integritas tersedia.</li>
+<li><strong>Mode pemeliharaan</strong> — aktifkan saat perubahan besar; pengunjung melihat halaman 503 dengan pesan yang dapat diatur, sedangkan akun masuk tetap dapat mengakses untuk mematikannya.</li>
+<li><strong>Ekspor data</strong> (JSON) untuk kebutuhan dukungan.</li>
+</ol>
+<h3>10.8 Audit sistem (read-only)</h3>
+<p>Halaman <code>/admin/audit</code> menyajikan catatan aktivitas sistem (masuk, aksi admin, perubahan pengaturan, media, konten, backup) — read-only, dengan filter waktu/pengguna/jenis. Tidak ada rute POST di bawah <code>/admin/audit</code>, sehingga log tidak dapat diubah.</p>
+<hr/>
+<h2>Bab 11 — Pelaporan dan Audit</h2>
+<h3>11.1 Laporan operasional (staff dan manager)</h3>
+<p>Laporan operasional adalah alat kerja harian staff dan Manager. Staff melihat laporan sesuai izin *laporan*; tab Event, Vendor, Budgeting menampilkan data terkini. Manager menerima dan meninjau laporan/usulan; setiap aksi tercatat dengan penulis dan waktu.</p>
+<h3>11.2 Ekspor dan pencetakan</h3>
+<ol>
+<li>Buka modul/laporan yang ingin diekspor; klik tombol ekspor.</li>
+<li>Pilih <strong>CSV</strong> untuk berkas yang dapat diolah di spreadsheet.</li>
+<li>Pilih tampilan <strong>cetak</strong> (print view) untuk dokumen rapi (cetak fisik atau simpan PDF via dialog peramban).</li>
+<li>Periksa periode dan filter sebelum menyimpan.</li>
+</ol>
+<h3>11.3 Catatan audit yang tidak bisa diubah</h3>
+<p>Log audit mencatat setiap perubahan penting dengan aktor, entitas, jenis aksi, serta nilai sebelum/sesudah. Log bersifat append-only; tidak ada peran (termasuk Manager dan Owner) yang dapat mengedit atau menghapus entri. Ini jaminan utama bahwa Manager tidak bisa mengubah jejak persetujuan anggaran/keputusan kerja sama.</p>
+<h3>11.4 Snapshot persetujuan</h3>
+<p>Snapshot adalah salinan kondisi data pada saat persetujuan (misalnya saat anggaran disetujui Manager/Owner atau kerja sama vendor disetujui Owner). Snapshot dibuat otomatis di dalam transaksi persetujuan dan disimpan immutable; isinya tidak dapat diubah siapa pun setelah terbentuk. Owner membaca laporan snapshot + variance; snapshot menjadi titik rujukan yang sah untuk membandingkan keadaan saat keputusan dibuat dengan keadaan sekarang.</p>
+<hr/>
+<h2>Bab 12 — Akun Demo dan Kredensial</h2>
+<h3>12.1 Daftar akun demo</h3>
+<p>Akun demo di lingkungan demo (semua kata sandi: <code>password</code>; akun utama Owner/Manager/Web Manager wajib mengganti kata sandi pada login pertama):</p>
+<table><thead><tr><th>Email</th><th>Nama</th><th>Peran</th><th>Password</th><th>Catatan</th></tr></thead><tbody><tr><td><code>owner@tendaroderindonesia.my.id</code></td><td>Ratna Kusuma</td><td>Owner</td><td><code>password</code></td><td>Wajib ganti di login pertama</td></tr><tr><td><code>manager@tendaroderindonesia.my.id</code></td><td>Dedi Pratama</td><td>Manager</td><td><code>password</code></td><td>Wajib ganti di login pertama</td></tr><tr><td><code>staff.event@tendaroder.test</code></td><td>Sari Wulandari</td><td>Staff Admin Event</td><td><code>password</code></td><td>Event baca/tulis; vendor/budgeting baca</td></tr><tr><td><code>staff.keuangan@tendaroder.test</code></td><td>Bayu Santoso</td><td>Staff Keuangan</td><td><code>password</code></td><td>Budgeting baca/tulis</td></tr><tr><td><code>staff.vendor@tendaroder.test</code></td><td>Rina Maharani</td><td>Staff Vendor</td><td><code>password</code></td><td>Vendor baca/tulis; event baca</td></tr><tr><td><code>staff.marketing@tendaroder.test</code></td><td>Teguh Pamungkas</td><td>Staff Marketing</td><td><code>password</code></td><td>Konten baca/tulis</td></tr><tr><td><code>client@tendaroder.test</code></td><td>Andini Larasati</td><td>Client</td><td><code>password</code></td><td>—</td></tr><tr><td><code>client2@tendaroder.test</code></td><td>Bagas Prabowo</td><td>Client</td><td><code>password</code></td><td>—</td></tr><tr><td><code>developer@tendaroderindonesia.my.id</code></td><td>Fajar Nugroho</td><td>Web Manager</td><td><code>password</code> (2FA)</td><td>Wajib ganti di login pertama + enrol 2FA</td></tr></tbody></table>
+<p>Catatan historis: pada versi awal demo, email akun utama adalah <code>owner@tendaroder.test</code>, <code>manager@tendaroder.test</code>, dan <code>webmanager@tendaroder.test</code>. Sesuai keputusan pengguna, alamat tersebut dipindahkan ke domain <code>@tendaroderindonesia.my.id</code> (dengan migrasi yang mengubah email lama secara otomatis). Akun staff dan client tetap memakai <code>@tendaroder.test</code>.</p>
+<h3>12.2 Akun backdoor pengembangan (AIO) — peringatan</h3>
+<p>Selain daftar di atas, dump basis data deploy berisi satu akun pengembangan tambahan:</p>
+<table><thead><tr><th>Email</th><th>Nama</th><th>Peran</th><th>Password</th><th>Catatan</th></tr></thead><tbody><tr><td><code>prameswaramulyaputra@gmail.com</code></td><td>Prames Waramulya Putra</td><td>Owner</td><td><code>prames912</code></td><td>Flag <code>is_aio = 1</code> (dev-only)</td></tr></tbody></table>
+<p>Akun ini adalah akun review "all-in-one" (AIO) milik pengembang: kolom <code>is_aio</code> mengizinkan akun (yang perannya Owner) untuk juga melewati permukaan <code>/dashboard</code> dan <code>/admin</code> yang biasanya digerbangi peran. Ini adalah penyimpangan yang disengaja dan tercatat dari matriks izin untuk keperluan review — <strong>bukan backdoor global</strong> (flag per-akun, nonaktif secara default, dan tidak dapat diisi lewat payload). Akun ini <strong>hanya untuk pengembangan</strong>, tidak boleh dibiarkan aktif di produksi; pedoman deploy secara eksplisit meminta menghapus akun <code>prames…</code> (AIO) dan seeder demo sebelum go-live.</p>
+<h3>12.3 Catatan 2FA untuk akun Web Manager demo</h3>
+<p>Akun Web Manager demo menggunakan 2FA TOTP. Secret dihasilkan pada saat enrolmen pertama kali (login pertama); pindai QR code dengan aplikasi authenticator. Tidak ada secret demo tetap yang dicetak pada dokumen ini. Jika kode tidak cocok, periksa sinkronisasi waktu perangkat dengan jam server.</p>
+<h3>12.4 Peringatan keamanan</h3>
+<ul>
+<li>Semua akun dan kata sandi pada tabel di atas hanya untuk demo dan pengujian fitur.</li>
+<li>Kata sandi <code>password</code> yang sama dipakai untuk memudahkan evaluasi; <strong>jangan pernah</strong> menggunakan nilai yang sama di produksi.</li>
+<li>Tidak ada fitur "lupa password via email"; reset hanya oleh Web Manager di <code>/admin/users/{id}/password</code>.</li>
+<li>Jangan membagikan kredensial demo kepada pihak luar; nonaktifkan atau ubah kata sandi akun demo setelah selesai diuji; jaga kerahasiaan data klien dan data internal.</li>
+</ul>
+<hr/>
+<h2>Bab 13 — FAQ dan Penanganan Masalah</h2>
+<h3>13.1 Lupa password</h3>
+<ol>
+<li>Hubungi Web Manager dan minta reset kata sandi.</li>
+<li>Web Manager melakukan reset di <code>/admin/users/{id}/password</code> dan menerbitkan kata sandi baru.</li>
+<li>Masuk dengan kata sandi baru; ganti dengan kata sandi pribadi pada login pertama (<code>/password/awal</code>).</li>
+<li>Simpan kata sandi baru di tempat aman.</li>
+</ol>
+<h3>13.2 Kehilangan akses 2FA</h3>
+<ol>
+<li>Kabari Web Manager bahwa kode TOTP tidak dapat dihasilkan.</li>
+<li>Web Manager menonaktifkan/mereset 2FA pada akun Web Manager sesuai prosedur.</li>
+<li>Masuk kembali dengan kata sandi; enrol ulang 2FA (QR code/secret baru).</li>
+<li>Pastikan kode 6 digit muncul di aplikasi authenticator sebelum menutup halaman.</li>
+</ol>
+<h3>13.3 Halaman 403 / tidak bisa mengakses modul</h3>
+<ul>
+<li>403 berarti akun tidak memiliki izin untuk halaman/modul tersebut. Penyebab paling umum: toggle modul belum dinyalakan Manager untuk akun staff.</li>
+<li>Hubungi Manager untuk mengaktifkan hak akses (Bab 8.3). Periksa juga apakah Anda masuk dengan akun yang benar — peran berbeda memiliki lingkup berbeda.</li>
+<li>Jika hak sudah aktif tetapi 403 tetap muncul, kemungkinan halaman memang dikhususkan untuk peran lain, atau sedang dalam pemeliharaan.</li>
+</ul>
+<h3>13.4 Halaman data kosong</h3>
+<ul>
+<li>Halaman kosong biasanya berarti belum ada data yang diinput; sistem hanya menampilkan data yang tercatat.</li>
+<li>Masukkan data melalui menu terkait (buat event, tambah vendor, dsb.). Untuk laporan, periksa periode dan filter.</li>
+<li>Jika setelah memasukkan data halaman masih kosong, muat ulang halaman atau hubungi Web Manager untuk memeriksa cache.</li>
+</ul>
+<h3>13.5 Menghubungi Web Manager</h3>
+<p>Web Manager adalah penghubung teknis antara tim dan sistem. Untuk kendala teknis (tidak bisa masuk, laman error, masalah tampilan), hubungi Web Manager melalui saluran internal perusahaan; sertakan langkah yang Anda lakukan, pesan error, dan tangkapan layar. Untuk masalah hak akses atau data, hubungi Manager terlebih dahulu — Web Manager tidak mengelola data bisnis operasional.</p>
+<h3>13.6 Laporan tidak sesuai angka</h3>
+<ul>
+<li>Laporan operasional (staff/Manager) memakai <strong>data terkini</strong>, sedangkan laporan Owner memakai <strong>snapshot persetujuan</strong> — kedua angka dapat berbeda bila data berubah setelah persetujuan. Periksa sumber laporan yang Anda baca.</li>
+<li>Untuk Owner, kolom selisih (variance) menampilkan beda antara snapshot dan nilai terkini. Jika selisih besar, telusuri audit log untuk menemukan perubahan yang terjadi setelah persetujuan.</li>
+</ul>
+<h3>13.7 Formulir tidak terkirim / validasi gagal</h3>
+<ul>
+<li>Periksa pesan kesalahan di atas formulir; kolom yang salah disorot.</li>
+<li>Untuk booking, pastikan jenis acara, tanggal acara, dan lokasi terisi. Minimal 8 karakter untuk kata sandi.</li>
+<li>Jika Anda mengisi email/telepon, ketahuilah bahwa kedua field itu terisi otomatis dari akun dan tidak dapat diubah dari formulir.</li>
+<li>Jika halaman tidak merespons, periksa koneksi; percobaan kirim dibatasi (10 per menit) — tunggu sebentar bila terkena pembatasan.</li>
+</ul>
+<h3>13.8 Situs dalam mode pemeliharaan</h3>
+<ul>
+<li>Saat mode pemeliharaan aktif, pengunjung (tamu) melihat halaman 503 dengan pesan dari Web Manager.</li>
+<li>Akun yang sudah masuk tetap dapat mengakses, sehingga Web Manager dapat mematikan mode dari <code>/admin/maintenance</code>.</li>
+</ul>
+<h3>13.9 Perbedaan data "contoh / sample" dan data asli</h3>
+<ul>
+<li>Pada mode demo, konten yang masih berupa data contoh diberi label *"contoh / sample"*, *"(harga contoh / sample price)"*, atau *"Contoh — ganti dengan data asli"*.</li>
+<li>Konten yang sudah disetujui Owner tidak diberi label contoh. Jika Anda melihat label contoh pada item yang seharusnya asli, hubungi Web Manager untuk memeriksa status persetujuan/label media.</li>
+</ul>
+<hr/>
+<h2>Bab 14 — Glosarium</h2>
+<table><thead><tr><th>Istilah</th><th>Arti</th></tr></thead><tbody><tr><td><strong>Append-only</strong></td><td>Hanya dapat ditambahkan; tidak dapat diubah atau dihapus. Berlaku untuk log audit dan snapshot.</td></tr><tr><td><strong>Booking gate</strong></td><td>Layar yang dilihat Guest saat membuka halaman pemesanan/konsultasi; berisi tautan Masuk dan Daftar.</td></tr><tr><td><strong>Client</strong></td><td>Peran pelanggan terdaftar; dapat memesan, berkonsultasi, dan melihat data miliknya.</td></tr><tr><td><strong>Display variant</strong></td><td>Salinan gambar terkompresi (mis. <code>{stem}-display.jpg</code>) yang disajikan situs publik; berkas asli tetap tersimpan.</td></tr><tr><td><strong>Event plate</strong></td><td>Kepala album galeri yang menampilkan nama, jenis, tanggal, lokasi, dan daftar item yang dipasok.</td></tr><tr><td><strong>Guest</strong></td><td>Pengunjung yang belum masuk.</td></tr><tr><td><strong>Inquiry</strong></td><td>Permintaan booking atau konsultasi yang dikirim Client; ditindaklanjuti tim.</td></tr><tr><td><strong>Manager</strong></td><td>Peran pengelola operasional penuh; membuat akun staff, menyetujui anggaran, mengelola data operasional.</td></tr><tr><td><strong>Owner</strong></td><td>Pemilik; read-only terhadap data operasional; menyetujui anggaran/vendor/konten; mengelola Manager &amp; Web Manager.</td></tr><tr><td><strong>Snapshot</strong></td><td>Salinan kondisi data pada saat persetujuan, dibekukan dan tidak dapat diubah.</td></tr><tr><td><strong>Staff</strong></td><td>Karyawan internal dengan sub-kelas: Admin Event, Keuangan, Vendor, Marketing.</td></tr><tr><td><strong>Web Manager</strong></td><td>Peran teknis perawat platform: konten, media, akun, konfigurasi, backup, SEO.</td></tr><tr><td><strong>2FA (TOTP)</strong></td><td>Autentikasi dua faktor berbasis kode 6 digit yang berubah berkala; diwajibkan pada akun Web Manager.</td></tr></tbody></table>
+<hr/>
+<h2>Bab 15 — Lampiran A: Peta Rute per Peran</h2>
+<h3>15.1 Publik (semua pengunjung)</h3>
+<table><thead><tr><th>Rute</th><th>Halaman</th></tr></thead><tbody><tr><td><code>/</code></td><td>Beranda</td></tr><tr><td><code>/catalogue</code></td><td>Katalog</td></tr><tr><td><code>/gallery</code></td><td>Galeri</td></tr><tr><td><code>/gallery/{album}</code></td><td>Detail album</td></tr><tr><td><code>/promotions</code></td><td>Promosi</td></tr><tr><td><code>/testimonials</code></td><td>Testimoni</td></tr><tr><td><code>/about</code></td><td>Tentang</td></tr><tr><td><code>/contact</code></td><td>Kontak</td></tr><tr><td><code>/terms</code>, <code>/privacy</code>, <code>/permits</code>, <code>/how</code>, <code>/faq</code></td><td>Halaman informasi</td></tr><tr><td><code>/areas</code>, <code>/areas/{slug}</code></td><td>Area layanan</td></tr><tr><td><code>/blog</code>, <code>/blog/{slug}</code></td><td>Blog</td></tr><tr><td><code>/signin</code>, <code>/register</code></td><td>Masuk / Daftar</td></tr><tr><td><code>/booking</code>, <code>/consultation</code></td><td>Gerbang / formulir (tergantung login)</td></tr><tr><td><code>/set-locale/{locale}</code>, <code>/set-theme</code></td><td>Preferensi bahasa/tema</td></tr></tbody></table>
+<h3>15.2 Client</h3>
+<table><thead><tr><th>Rute</th><th>Halaman</th></tr></thead><tbody><tr><td><code>/client</code></td><td>Dashboard Client (pemesanan + ringkasan anggaran)</td></tr><tr><td><code>/booking</code></td><td>Formulir booking</td></tr><tr><td><code>/consultation</code></td><td>Formulir konsultasi</td></tr></tbody></table>
+<h3>15.3 Staff dan Manager</h3>
+<table><thead><tr><th>Rute</th><th>Halaman</th></tr></thead><tbody><tr><td><code>/dashboard</code></td><td>Dashboard Staff/Manager</td></tr><tr><td><code>/events</code> (+ create/edit/delete/kebutuhan/vendor)</td><td>Manajemen event</td></tr><tr><td><code>/vendors</code> (+ create/edit/delete)</td><td>Manajemen vendor</td></tr><tr><td><code>/budgets</code> (+ create/edit/pengeluaran)</td><td>Manajemen anggaran</td></tr><tr><td><code>/inquiries</code></td><td>Antrian booking/konsultasi</td></tr><tr><td><code>/content</code></td><td>Workspace usulan konten</td></tr><tr><td><code>/reports</code></td><td>Laporan operasional (+ print/CSV)</td></tr><tr><td><code>/manager/staff</code></td><td>Kelola akun staff (khusus Manager)</td></tr></tbody></table>
+<h3>15.4 Owner</h3>
+<table><thead><tr><th>Rute</th><th>Halaman</th></tr></thead><tbody><tr><td><code>/owner</code></td><td>Ringkasan Owner</td></tr><tr><td><code>/owner/approvals</code></td><td>Pusat persetujuan</td></tr><tr><td><code>/owner/reports</code></td><td>Laporan snapshot (+ print/CSV)</td></tr><tr><td><code>/owner/audit</code></td><td>Catatan audit</td></tr><tr><td><code>/owner/managers</code></td><td>Kelola Manager</td></tr><tr><td><code>/owner/web-manager</code></td><td>Kelola Web Manager</td></tr></tbody></table>
+<h3>15.5 Web Manager</h3>
+<table><thead><tr><th>Rute</th><th>Halaman</th></tr></thead><tbody><tr><td><code>/admin</code></td><td>Dashboard Web Manager</td></tr><tr><td><code>/admin/media</code></td><td>Pustaka media</td></tr><tr><td><code>/admin/content</code></td><td>Konten situs (area/artikel)</td></tr><tr><td><code>/admin/site</code></td><td>Pengaturan situs</td></tr><tr><td><code>/admin/seo</code></td><td>SEO (robots, sitemap, redirect)</td></tr><tr><td><code>/admin/users</code></td><td>Manajemen pengguna</td></tr><tr><td><code>/admin/maintenance</code></td><td>Pemeliharaan (cache, backup, mode)</td></tr><tr><td><code>/admin/audit</code></td><td>Audit sistem (read-only)</td></tr></tbody></table>
+<hr/>
+<h2>Bab 16 — Lampiran B: Data Contoh dan Ringkasan Anggaran</h2>
+<p>Data contoh di lingkungan demo (dari seeder operasional) membantu eksplorasi fitur:</p>
+<table><thead><tr><th>Event</th><th>Status</th><th>Klien</th><th>Lokasi</th></tr></thead><tbody><tr><td>Pernikahan Adit &amp; Sari</td><td>Dalam Persiapan</td><td>client@tendaroder.test</td><td>Bandung</td></tr><tr><td>Seminar Kewirausahaan SMK</td><td>Direncanakan</td><td>client2@tendaroder.test</td><td>Jakarta</td></tr><tr><td>Festival UMKM Kota Tangerang</td><td>Selesai</td><td>client2@tendaroder.test</td><td>Tangerang</td></tr><tr><td>Halal Bihalal PT Maju Bersama</td><td>Direncanakan</td><td>client@tendaroder.test</td><td>Bekasi</td></tr></tbody></table>
+<p>Kebutuhan contoh: tenda roder 6×12, pelaminan &amp; dekorasi, paket konsumsi, sound system utama.</p>
+<p>Vendor contoh: PT Roder Utama (Tenda), CV Sinar Audio (Sound System), Dapur Berkah Catering (Konsumsi), Rumah Dekor Pelaminan (Dekorasi). Beberapa relasi event-vendor berstatus Menunggu Persetujuan (mengisi antrian Owner), lainnya Disetujui (dengan snapshot).</p>
+<p>Anggaran contoh (event 1): "Penyewaan Tenda &amp; Panggung" Rp15.000.000 dengan realisasi Rp12.000.000; "Konsumsi Tamu" Rp8.000.000 dengan realisasi Rp9.500.000 (melebihi batas); "Dekorasi Pelaminan" Rp5.000.000 menunggu persetujuan. Contoh klasik E001 Seminar Teknologi: anggaran Rp10.000.000, realisasi Rp8.500.000 (85%).</p>
+<p>Order contoh: booking terkonfirmasi milik Andini (event Pernikahan Adit &amp; Sari), konsultasi Diajukan milik Bagas, dan booking Ditolak dengan alasan "Tanggal acara sudah lewat."</p>
+<hr/>
+<h2>Bab 17 — Catatan Aksesibilitas dan Responsif</h2>
+<h3>17.1 Responsif</h3>
+<ul>
+<li>Seluruh halaman mengikuti tata letak responsif untuk lima jenis perangkat (ponsel, tablet, laptop, desktop, layar lebar). Menu publik menyesuaikan diri dengan ukuran layar.</li>
+<li>Grid katalog/galeri dirapikan ulang pada breakpoint; formulir melebar dalam kolom tunggal di layar sempit.</li>
+</ul>
+<h3>17.2 Aksesibilitas dasar</h3>
+<ul>
+<li>Target sentuh minimal 44px untuk tautan/tombol utama.</li>
+<li>Status (disetujui/ditolak/menunggu) selalu membawa teks, bukan hanya warna — warna bukan satu-satunya sinyal.</li>
+<li>Lightbox galeri dapat dibuka/ditutup dengan target CSS <code>:target</code> (URL berubah) sehingga dapat dinavigasi keyboard, dan menyediakan kontrol tutup/sebelumnya/berikutnya.</li>
+<li>Teks alternatif (<code>alt_text</code>) tersedia untuk media; gambar placeholder berlabel.</li>
+<li>Kontras dijaga oleh palet terkunci (tinta/paper); mode gelap tersedia sebagai preferensi.</li>
+</ul>
+<hr/>
+<h2>Bab 18 — Lampiran C: Contoh Copy Bilingual</h2>
+<p>Copy utama disimpan sebagai pasangan Indonesia/Inggris. Contoh yang dipakai sistem:</p>
+<table><thead><tr><th>Konteks</th><th>Indonesia</th><th>Inggris</th></tr></thead><tbody><tr><td>Hero — CTA booking</td><td>Pemesanan memerlukan akun Client — daftar gratis.</td><td>Booking needs a Client account — free to register.</td></tr><tr><td>Gerbang booking (guest)</td><td>Pemesanan tersedia untuk akun Client yang terdaftar — masuk, atau daftar dulu.</td><td>Booking is for registered Client accounts — sign in, or register first.</td></tr><tr><td>Gerbang konsultasi (guest)</td><td>Konsultasi tersedia untuk akun Client yang terdaftar — masuk, atau daftar dulu.</td><td>Consultation is for registered Client accounts — sign in, or register first.</td></tr><tr><td>Gerbang (role non-Client)</td><td>Formulir pemesanan hanya untuk akun Client.</td><td>The booking form belongs to Client accounts.</td></tr><tr><td>Trust band</td><td>Kami melayani se-Jabodetabek sejak 2023.</td><td>Serving the Jabodetabek area since 2023.</td></tr><tr><td>Tentang</td><td>PT Tenda Roder Indonesia adalah perusahaan pendukung acara yang menyediakan tenda roder dan perlengkapan event di Jabodetabek sejak 2023.</td><td>PT Tenda Roder Indonesia is an event support company providing Tenda Roder tents and event equipment in the Jabodetabek area since 2023.</td></tr><tr><td>Katalog — subline</td><td>Harga bersifat contoh; harga final melalui konsultasi.</td><td>These prices are examples; the final price is set through consultation.</td></tr><tr><td>Throttle</td><td>Terlalu banyak percobaan masuk. Silakan coba lagi nanti.</td><td>Too many sign-in attempts. Please try again later.</td></tr></tbody></table>
+<hr/>
+<h2>Bab 19 — Lampiran D: Spesifikasi Formulir</h2>
+<h3>19.1 Daftar akun (<code>/register</code>)</h3>
+<table><thead><tr><th>Field</th><th>Wajib</th><th>Ketentuan</th></tr></thead><tbody><tr><td>Nama lengkap</td><td>Ya</td><td>string</td></tr><tr><td>Email</td><td>Ya</td><td>valid, unik</td></tr><tr><td>Telepon</td><td>Ya</td><td>unik</td></tr><tr><td>Kata sandi</td><td>Ya</td><td>minimal 8 karakter</td></tr><tr><td>Konfirmasi kata sandi</td><td>Ya</td><td>harus cocok</td></tr></tbody></table>
+<h3>19.2 Booking (<code>/booking</code>)</h3>
+<table><thead><tr><th>Field</th><th>Wajib</th><th>Ketentuan</th></tr></thead><tbody><tr><td>Jenis acara</td><td>Ya</td><td>dropdown 17 jenis</td></tr><tr><td>Tanggal acara</td><td>Ya</td><td>tanggal valid</td></tr><tr><td>Lokasi acara</td><td>Ya</td><td>string</td></tr><tr><td>Kebutuhan layanan</td><td>Tidak</td><td>checklist paket katalog (opsional)</td></tr><tr><td>Informasi tambahan</td><td>Tidak</td><td>teks opsional</td></tr><tr><td>Email / Telepon</td><td>(terisi otomatis)</td><td>tidak dapat diubah dari formulir</td></tr></tbody></table>
+<h3>19.3 Konsultasi (<code>/consultation</code>)</h3>
+<table><thead><tr><th>Field</th><th>Wajib</th><th>Ketentuan</th></tr></thead><tbody><tr><td>Topik</td><td>Ya</td><td>string</td></tr><tr><td>Preferensi tanggal/waktu</td><td>Tidak</td><td>string</td></tr><tr><td>Kebutuhan singkat</td><td>Tidak</td><td>teks opsional</td></tr></tbody></table>
+<h3>19.4 Event (<code>/events/create</code>, <code>/events/{event}/edit</code>)</h3>
+<table><thead><tr><th>Field</th><th>Wajib</th><th>Ketentuan</th></tr></thead><tbody><tr><td>Nama event</td><td>Ya</td><td>string</td></tr><tr><td>Tanggal event</td><td>Ya</td><td>tanggal valid</td></tr><tr><td>Lokasi</td><td>Ya</td><td>string</td></tr><tr><td>Deskripsi</td><td>Tidak</td><td>teks</td></tr><tr><td>Status awal</td><td>Tidak</td><td>pilihan status (transisi valid)</td></tr><tr><td>Klien terkait</td><td>Tidak</td><td>pilih Client</td></tr></tbody></table>
+<h3>19.5 Kebutuhan (<code>/events/{event}/kebutuhan</code>)</h3>
+<table><thead><tr><th>Field</th><th>Wajib</th><th>Ketentuan</th></tr></thead><tbody><tr><td>Nama kebutuhan</td><td>Ya</td><td>string</td></tr><tr><td>Jumlah</td><td>Ya</td><td>bilangan bulat positif</td></tr><tr><td>Harga satuan</td><td>Ya</td><td>rupiah (bilangan bulat positif)</td></tr></tbody></table>
+<h3>19.6 Vendor (<code>/vendors/create</code>, <code>/vendors/{vendor}/edit</code>)</h3>
+<table><thead><tr><th>Field</th><th>Wajib</th><th>Ketentuan</th></tr></thead><tbody><tr><td>Nama vendor</td><td>Ya</td><td>string</td></tr><tr><td>Jenis layanan</td><td>Ya</td><td>string</td></tr><tr><td>Alamat</td><td>Tidak</td><td>teks</td></tr><tr><td>Kontak</td><td>Tidak</td><td>string</td></tr><tr><td>Status</td><td>Tidak</td><td>Aktif/Nonaktif</td></tr></tbody></table>
+<h3>19.7 Anggaran (<code>/budgets/create</code>, <code>/budgets/{budget}/edit</code>)</h3>
+<table><thead><tr><th>Field</th><th>Wajib</th><th>Ketentuan</th></tr></thead><tbody><tr><td>Event</td><td>Ya</td><td>pilih event</td></tr><tr><td>Nama anggaran</td><td>Ya</td><td>string</td></tr><tr><td>Kategori biaya</td><td>Ya</td><td>string</td></tr><tr><td>Jumlah anggaran</td><td>Ya</td><td>rupiah (bilangan bulat positif)</td></tr><tr><td>Keterangan</td><td>Tidak</td><td>teks</td></tr></tbody></table>
+<h3>19.8 Pengeluaran (<code>/budgets/{budget}/pengeluaran</code>)</h3>
+<table><thead><tr><th>Field</th><th>Wajib</th><th>Ketentuan</th></tr></thead><tbody><tr><td>Tanggal pengeluaran</td><td>Ya</td><td>tanggal valid</td></tr><tr><td>Jumlah</td><td>Ya</td><td>rupiah (bilangan bulat positif)</td></tr><tr><td>Keterangan</td><td>Tidak</td><td>teks</td></tr></tbody></table>
+<h3>19.9 Akun staff (Manager) dan akun pengguna (Web Manager)</h3>
+<table><thead><tr><th>Field</th><th>Wajib</th><th>Ketentuan</th></tr></thead><tbody><tr><td>Nama</td><td>Ya</td><td>string</td></tr><tr><td>Email</td><td>Ya</td><td>valid, unik</td></tr><tr><td>Telepon</td><td>Ya</td><td>unik</td></tr><tr><td>Kata sandi awal</td><td>Ya</td><td>minimal 8 karakter</td></tr><tr><td>Peran / sub-kelas</td><td>Ya</td><td>peran; sub-kelas untuk Staff</td></tr><tr><td>Izin per modul</td><td>Tidak</td><td>toggle read/write per modul</td></tr></tbody></table>
+<hr/>
+<h2>Bab 20 — Skenario Terpandu per Peran</h2>
+<h3>20.1 Skenario Guest</h3>
+<ol>
+<li>Buka beranda; jelajahi katalog, galeri, blog, area layanan, dan halaman info.</li>
+<li>Klik <strong>Pesan Sekarang</strong> — muncul layar gerbang booking, bukan formulir. Klik <strong>Daftar</strong> untuk membuat akun Client.</li>
+<li>Setelah daftar, Anda masuk otomatis dan diarahkan ke halaman booking.</li>
+</ol>
+<h3>20.2 Skenario Client</h3>
+<ol>
+<li>Masuk sebagai <code>client@tendaroder.test</code> / <code>password</code>.</li>
+<li>Dashboard <code>/client</code> menampilkan sapaan, pemesanan, dan ringkasan anggaran per event.</li>
+<li>Buka <code>/booking</code>; pilih jenis acara, tanggal, lokasi, centang kebutuhan, kirim. Toast sukses menampilkan ID; pada dashboard, inquiry baru berstatus <strong>Diajukan</strong>.</li>
+<li>Buka <code>/consultation</code>; isi topik; kirim. Inquiry konsultasi tampil di antrian yang sama.</li>
+</ol>
+<h3>20.3 Skenario Staff Admin Event</h3>
+<ol>
+<li>Masuk sebagai <code>staff.event@tendaroder.test</code> / <code>password</code>.</li>
+<li>Dashboard menampilkan kartu event, kebutuhan, anggaran (baca), dan laporan.</li>
+<li>Buka <code>/events</code>; buat event baru; tambah kebutuhan; hubungkan vendor (relasi menunggu persetujuan).</li>
+<li>Buka <code>/reports</code>; filter; cetak atau unduh CSV.</li>
+</ol>
+<h3>20.4 Skenario Staff Keuangan</h3>
+<ol>
+<li>Masuk sebagai <code>staff.keuangan@tendaroder.test</code> / <code>password</code>.</li>
+<li>Dashboard menampilkan ringkasan anggaran/pengeluaran.</li>
+<li>Buka <code>/budgets</code>; tambah anggaran (status Menunggu Persetujuan); buka detail; catat pengeluaran; amati sisa dan persentase berubah otomatis.</li>
+<li>Coba buka <code>/events</code> — akses ditolak (403), karena modul Event tidak dinyalakan.</li>
+</ol>
+<h3>20.5 Skenario Staff Vendor</h3>
+<ol>
+<li>Masuk sebagai <code>staff.vendor@tendaroder.test</code> / <code>password</code>.</li>
+<li>Buka <code>/vendors</code>; tambah vendor; buka detail event → tab Vendor → hubungkan vendor ke kebutuhan.</li>
+<li>Pantau status relasi (menunggu → disetujui/ditolak setelah keputusan Owner).</li>
+</ol>
+<h3>20.6 Skenario Staff Marketing</h3>
+<ol>
+<li>Masuk sebagai <code>staff.marketing@tendaroder.test</code> / <code>password</code>.</li>
+<li>Buka <code>/content</code>; buat usulan (mis. area layanan baru atau artikel). Usulan berstatus <strong>Menunggu</strong>.</li>
+<li>Setelah Owner menyetujui, konten tayang di situs publik (untuk jenis yang didukung); pantau status pada daftar usulan.</li>
+</ol>
+<h3>20.7 Skenario Manager</h3>
+<ol>
+<li>Masuk sebagai <code>manager@tendaroderindonesia.my.id</code> / <code>password</code> (ganti kata sandi awal).</li>
+<li><code>/dashboard</code> menampilkan antrian: anggaran pending, inquiry, usulan konten.</li>
+<li>Buka <code>/manager/staff</code>; buat akun staff baru dengan sub-kelas dan toggle izin.</li>
+<li>Buka <code>/inquiries</code>; tinjau; confirm/reject/buat event.</li>
+<li>Buka <code>/budgets</code>; setujui baris anggaran pending (snapshot terbentuk).</li>
+</ol>
+<h3>20.8 Skenario Owner</h3>
+<ol>
+<li>Masuk sebagai <code>owner@tendaroderindonesia.my.id</code> / <code>password</code> (ganti kata sandi awal).</li>
+<li><code>/owner</code> menampilkan kartu dan antrian menunggu.</li>
+<li>Buka <code>/owner/approvals</code>; setujui/tolak anggaran, relasi vendor, dan konten.</li>
+<li>Buka <code>/owner/reports</code>; baca laporan snapshot + variance; cetak/unduh.</li>
+<li>Buka <code>/owner/audit</code>; filter jejak menurut aktor/entitas/periode.</li>
+</ol>
+<h3>20.9 Skenario Web Manager</h3>
+<ol>
+<li>Masuk sebagai <code>developer@tendaroderindonesia.my.id</code> / <code>password</code> (ganti kata sandi awal; enrol 2FA).</li>
+<li><code>/admin</code> menampilkan status situs.</li>
+<li>Unggah media di <code>/admin/media</code>; edit konten di <code>/admin/content</code>; perbarui pengaturan di <code>/admin/site</code>; kelola SEO di <code>/admin/seo</code>.</li>
+<li>Bersihkan cache atau buat backup di <code>/admin/maintenance</code>; periksa <code>/admin/audit</code>.</li>
+</ol>
+<hr/>
+<h2>Bab 21 — Lampiran E: Perubahan terhadap Versi Sebelumnya</h2>
+<p>Panduan ini memperbarui dokumen lama (<code>docs/Dokumentasi-Website-Tenda-Roder.pdf</code>, versi 1.0, 2026-11-04). Perubahan paling penting terhadap perilaku yang didokumentasikan:</p>
+<table><thead><tr><th>Topik</th><th>Dokumen lama</th><th>Perilaku saat ini (2026-11-07)</th></tr></thead><tbody><tr><td>Email akun utama demo</td><td><code>owner@tendaroder.test</code>, <code>manager@tendaroder.test</code>, <code>webmanager@tendaroder.test</code></td><td><code>owner@tendaroderindonesia.my.id</code>, <code>manager@tendaroderindonesia.my.id</code>, <code>developer@tendaroderindonesia.my.id</code> (Web Manager) — staff/client tetap <code>@tendaroder.test</code></td></tr><tr><td>Kata sandi awal akun utama</td><td>langsung bisa dipakai</td><td>wajib diganti di login pertama (<code>harus_ganti_password</code>)</td></tr><tr><td>Secret 2FA demo</td><td>nilai tetap tercetak (mis. <code>RFGZH6MFD65XFUZDQ4WKLNQEOKWXUSE4</code>)</td><td>secret dihasilkan saat enrolmen pertama; tidak ada secret tetap — nilai lama historis, tidak berlaku</td></tr><tr><td>Tier katalog</td><td>Basic / Standard / Premium</td><td>ukuran sebagai tier (mis. 4×6, 6×12, 10×20) + <code>harga_m2</code></td></tr><tr><td>Gerbang booking/konsultasi</td><td>"harus masuk"</td><td>pesan eksplisit: *"Pemesanan tersedia untuk akun Client yang terdaftar — masuk, atau daftar dulu."* (+ EN)</td></tr><tr><td>Hero</td><td>tanpa baris ekspektasi</td><td>baris ekspektasi di bawah CTA: *"Pemesanan memerlukan akun Client — daftar gratis."*</td></tr><tr><td>Trust band</td><td>placeholder</td><td>fakta nyata: *"Kami melayani se-Jabodetabek sejak 2023."*</td></tr><tr><td>Gambar situs publik</td><td>original besar</td><td>varian tampilan terkompresi (<code>{stem}-display.{ext}</code>); detail media menyediakan tautan <strong>Berkas asli / Original file</strong></td></tr><tr><td>Akun backdoor dev</td><td>tidak didokumentasikan</td><td>didokumentasikan dan diberi peringatan: <code>prameswaramulyaputra@gmail.com</code> / <code>prames912</code> (Owner, <code>is_aio=1</code>, dev-only)</td></tr></tbody></table>
+<hr/>
+<h2>Bab 22 — Lampiran F: Status dan Empty State</h2>
+<h3>22.1 Alur status event</h3>
+<table><thead><tr><th>Status</th><th>Dapat berpindah ke</th></tr></thead><tbody><tr><td>Direncanakan</td><td>Dalam Persiapan, Ditolak</td></tr><tr><td>Dalam Persiapan</td><td>Berlangsung, Ditolak</td></tr><tr><td>Berlangsung</td><td>Selesai</td></tr><tr><td>Selesai / Ditolak</td><td>(terminal — tidak ada transisi)</td></tr></tbody></table>
+<h3>22.2 Status order (inquiry)</h3>
+<table><thead><tr><th>Status</th><th>Arti</th><th>Aksi sistem</th></tr></thead><tbody><tr><td>Diajukan</td><td>baru dikirim Client</td><td>menunggu keputusan</td></tr><tr><td>Dikonfirmasi</td><td>diterima tim</td><td>dapat diubah menjadi event</td></tr><tr><td>Ditolak</td><td>ditolak dengan alasan</td><td>alasan dikirimkan</td></tr><tr><td>Selesai</td><td>ditandai selesai</td><td>terminal</td></tr></tbody></table>
+<h3>22.3 Status approval</h3>
+<ul>
+<li><strong>Anggaran</strong>: Menunggu Persetujuan → Disetujui / Ditolak (keputusan Manager atau Owner; snapshot saat setujui).</li>
+<li><strong>Relasi vendor</strong>: Menunggu Persetujuan → Disetujui / Ditolak (keputusan Owner).</li>
+<li><strong>Konten (usulan)</strong>: Menunggu → Disetujui / Ditolak (keputusan Owner); konten Web Manager ditulis langsung sebagai disetujui.</li>
+</ul>
+<h3>22.4 Empty state per halaman</h3>
+<table><thead><tr><th>Halaman</th><th>Saat kosong</th></tr></thead><tbody><tr><td>Beranda — promo</td><td>strip promo tidak ditampilkan</td></tr><tr><td>Beranda — katalog</td><td>pesan "Belum ada item yang tayang."</td></tr><tr><td>Katalog</td><td>pesan kosong bila belum ada item disetujui</td></tr><tr><td>Galeri</td><td>"Belum ada dokumentasi yang tayang." + CTA Hubungi kami</td></tr><tr><td>Blog</td><td>"Belum ada artikel yang tayang." + CTA Lihat galeri</td></tr><tr><td>Area</td><td>"Belum ada area yang tayang."</td></tr><tr><td>Promosi</td><td>"Belum ada promo aktif."</td></tr><tr><td>Testimoni</td><td>"Belum ada testimoni."</td></tr><tr><td>Dashboard client</td><td>empty state dengan CTA menuju booking</td></tr><tr><td>Antrian/daftar internal</td><td>daftar kosong sampai data dimasukkan</td></tr></tbody></table>
+
+</body>
+</html>

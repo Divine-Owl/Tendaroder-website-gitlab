@@ -1,0 +1,45 @@
+# Root .htaccess for the merged-root layout (cPanel docroot = app root).
+# Routes everything through index.php, denies sensitive paths, and lets
+# real files (build assets, img, media under storage/app/public) through.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+
+    # Deny sensitive paths outright.
+    RewriteRule ^\.env$ - [F,L]
+    RewriteRule ^\.env\..+$ - [F,L]
+    RewriteRule ^\.git(/|$) - [F,L]
+    RewriteRule \.sql$ - [F,L]
+    RewriteRule ^composer\.(json|lock)$ - [F,L]
+    RewriteRule ^(vendor|node_modules|scripts)/ - [F,L]
+    RewriteRule ^storage/(framework|logs)/ - [F,L]
+    RewriteRule ^storage/\.htaccess$ - [F,L]
+    RewriteRule ^artisan$ - [F,L]
+    RewriteRule ^database/dumps/ - [F,L]
+    RewriteRule ^(app|bootstrap|config|database|lang|resources|routes|tests|concept)/ - [F,L]
+    RewriteRule ^\.opencode(/|$) - [F,L]
+    RewriteRule ^\.worktrees(/|$) - [F,L]
+    RewriteRule ^\.commandcode(/|$) - [F,L]
+
+    # Media under /media (and the legacy /storage): serve existing files
+    # directly; anything else goes to Laravel, which streams the public disk
+    # (the internal rewrite to storage/app/public 403s on several shared hosts).
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^media/(.+)$ index.php [L]
+
+    RewriteCond %{REQUEST_FILENAME} !-f
+    RewriteRule ^storage/(.+)$ index.php [L]
+
+    # Serve existing files/directories directly (assets, storage/app/public).
+    RewriteCond %{REQUEST_FILENAME} -f [OR]
+    RewriteCond %{REQUEST_FILENAME} -d
+    RewriteRule ^ - [L]
+
+    # Everything else: Laravel front controller.
+    RewriteRule ^ index.php [L]
+</IfModule>
+
+<FilesMatch "^(\.env|\.env\..+|.*\.sql|composer\.(json|lock))$">
+    Require all denied
+</FilesMatch>

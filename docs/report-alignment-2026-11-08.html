@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<title>Panduan Penyusunan Laporan — Perbandingan Laporan dengan Sistem</title>
+<style>
+@page { size: A4; margin: 17mm 15mm 16mm; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body { margin: 0; color: #33302A; font-family: 'DejaVu Serif', Georgia, serif;
+       font-size: 9.8pt; line-height: 1.52; text-align: justify; hyphens: auto; }
+h1 { font-family: 'DejaVu Sans', system-ui, sans-serif; font-size: 19pt; line-height: 1.15;
+     margin: 0 0 6mm; color: #2C2822; letter-spacing: -0.01em; text-align: left; }
+h2 { font-family: 'DejaVu Sans', system-ui, sans-serif; font-size: 12.4pt; color: #2C2822;
+     margin: 9mm 0 3mm; padding-top: 3mm; border-top: 1px solid #C9BFAE; text-align: left;
+     break-after: avoid; }
+h3 { font-family: 'DejaVu Sans', system-ui, sans-serif; font-size: 10.4pt; color: #3A3530;
+     margin: 6mm 0 2mm; text-align: left; break-after: avoid; }
+p { margin: 0 0 3mm; }
+strong { color: #2C2822; }
+em { font-style: italic; }
+ul, ol { margin: 0 0 3mm; padding-left: 6mm; }
+li { margin: 0 0 1.2mm; }
+hr { border: 0; border-top: 1px solid #DDD5C7; margin: 6mm 0; }
+blockquote { margin: 3mm 0 4mm; padding: 2mm 0 2mm 5mm; border-left: 2px solid #C9BFAE;
+             color: #4A443C; font-size: 9.6pt; }
+blockquote p { margin: 0 0 2mm; }
+table { width: 100%; border-collapse: collapse; margin: 2mm 0 4mm; font-size: 8.5pt;
+        text-align: left; line-height: 1.4; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; }
+th { font-family: 'DejaVu Sans', system-ui, sans-serif; font-size: 7.6pt; letter-spacing: 0.06em;
+     text-transform: uppercase; color: #5A5348; font-weight: 600; text-align: left;
+     border-bottom: 1px solid #B8AE9C; padding: 1.8mm 2mm; background: #F7F4EE; }
+td { border-bottom: 1px solid #E2DACB; padding: 1.8mm 2mm; vertical-align: top; }
+tbody tr:nth-child(even) td { background: #FBF9F5; }
+code { font-family: 'DejaVu Sans Mono', monospace; font-size: 8.4pt; background: #F5F1E9;
+       padding: 0.3mm 1mm; border-radius: 1px; }
+pre { background: #F5F1E9; border-left: 2px solid #C9BFAE; padding: 2.5mm 3mm; margin: 2mm 0 4mm;
+      white-space: pre-wrap; overflow-wrap: anywhere; }
+pre code { background: none; padding: 0; font-size: 8.2pt; }
+</style></head><body><h1>Panduan Penyusunan Laporan — Perbandingan Laporan dengan Sistem</h1>
+<p><strong>Untuk:</strong> tim penyusun / penulis laporan Kerja Praktek.<br>
+<strong>Tanggal:</strong> 8 November 2026.<br>
+<strong>Repositori:</strong> sistem Tenda Roder (<code>https://gitlab.com/tenda-roder-indonesia/website</code>).</p>
+<p>Dokumen ini berdiri sendiri: seluruh isi sistem dirangkum di sini, semua kalimat<br>
+pengganti sudah siap pakai, dan setiap butir menyebut di bagian mana laporan<br>
+harus diubah. <strong>Laporan tidak diubah oleh pihak sistem</strong> — dokumen ini adalah<br>
+instruksi bagi penulis laporan.</p>
+<hr>
+<h2>0 · Ringkasan</h2>
+<p>Empat puluh butir dibandingkan antara <code>Laporan.md</code> (2.107 baris) dan sistem yang<br>
+sudah dibangun.</p>
+<table>
+<thead>
+<tr>
+<th>Kategori</th>
+<th>Jumlah</th>
+<th>Tindakan penulis laporan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>✓ <strong>Tetap</strong></td>
+<td>23</td>
+<td>Tidak ada. Sudah cocok.</td>
+</tr>
+<tr>
+<td>✎ <strong>Ubah teks</strong></td>
+<td>9</td>
+<td>Ganti kalimat sesuai Bagian 3 (teks pengganti sudah tersedia)</td>
+</tr>
+<tr>
+<td>+ <strong>Tambahkan</strong></td>
+<td>6</td>
+<td>Salin paragraf di Bagian 4 ke BAB III</td>
+</tr>
+<tr>
+<td>✕ <strong>Jangan diklaim</strong></td>
+<td>2</td>
+<td>Belum ada di sistem — masukkan ke "Saran Pengembangan"</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Inti pesannya:</strong> sistem yang dibangun <strong>lebih lengkap</strong> daripada yang tertulis<br>
+di laporan. Yang perlu dikerjakan adalah menyesuaikan laporan agar sesuai dengan<br>
+sistem, bukan sebaliknya.</p>
+<hr>
+<h2>1 · Sistem yang dibangun (inventaris)</h2>
+<p>Bahan mentah untuk menulis. Semua yang disebut di sini bisa dibuktikan di<br>
+repositori.</p>
+<h3>1.1 Tiga modul inti</h3>
+<ol>
+<li><strong>Event Management</strong> — catat, ubah, hapus, cari event; kebutuhan per event;<br>
+   status event.</li>
+<li><strong>Vendor Management</strong> — data vendor, hubungkan vendor ke kebutuhan event,<br>
+   persetujuan kerja sama.</li>
+<li><strong>Budgeting Event</strong> — rencana anggaran per event, pencatatan pengeluaran,<br>
+   sisa dan persentase otomatis.</li>
+</ol>
+<h3>1.2 Tujuh peran pengguna</h3>
+<table>
+<thead>
+<tr>
+<th>Peran</th>
+<th>Hak utama</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Guest</strong></td>
+<td>Situs publik, katalog, galeri, kirim pemesanan/konsultasi (tanpa akun)</td>
+</tr>
+<tr>
+<td><strong>Client</strong></td>
+<td>Mendaftar sendiri; dasbor pemesanan &amp; ringkasan anggaran miliknya</td>
+</tr>
+<tr>
+<td><strong>Staff</strong></td>
+<td>Tiga sub-kelas: Admin Event, Keuangan, Marketing. Izin baca/tulis <strong>per modul</strong>, diatur Manager</td>
+</tr>
+<tr>
+<td><strong>Manager</strong></td>
+<td>CRUD operasional penuh; membuat/mencabut akun Staff; menetapkan izin modul</td>
+</tr>
+<tr>
+<td><strong>Owner</strong></td>
+<td>Baca-saja seluruh data; menyetujui anggaran, kerja sama vendor, konten; membuat akun Manager &amp; Web Manager; ekspor laporan; audit log</td>
+</tr>
+<tr>
+<td><strong>Web Manager</strong></td>
+<td>Peran teknis: konten situs, media, akun, konfigurasi, cadangan. Data operasional hanya-baca. Maksimal satu akun aktif, wajib 2FA</td>
+</tr>
+<tr>
+<td><strong>Vendor</strong></td>
+<td>Akun pemasok, dibuat Manager dari data vendor. Hanya melihat <strong>penugasannya sendiri</strong> di <code>/vendor</code> dan mengonfirmasi ketersediaan</td>
+</tr>
+</tbody>
+</table>
+<p>Guest bukan akun. Vendor <strong>memiliki akun</strong> sejak 2026-11-09; sebelumnya vendor<br>
+hanya data. Jawaban vendor (tersedia / tidak bisa) berdampingan dengan<br>
+persetujuan staff/Owner, bukan menggantikannya.</p>
+<p>Sub-kelas Staff <strong>Vendor sudah dihapus</strong> (keputusan 2026-11-09). Pekerjaan<br>
+koordinasi vendor tidak lagi punya label sendiri: Manager cukup memberi izin<br>
+modul Vendor kepada akun staff mana pun. Bagian Vendor pada struktur organisasi<br>
+di laporan tetap benar — yang berubah hanya penamaan di dalam sistem.</p>
+<h3>1.3 Status yang dikenal sistem</h3>
+<table>
+<thead>
+<tr>
+<th>Entitas</th>
+<th>Status</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Event</td>
+<td><code>Direncanakan</code>, <code>Dalam Persiapan</code>, <code>Berlangsung</code>, <code>Selesai</code>, <code>Ditolak</code></td>
+</tr>
+<tr>
+<td>Pemesanan (Order)</td>
+<td><code>Diajukan</code>, <code>Dikonfirmasi</code>, <code>Ditolak</code>, <code>Selesai</code></td>
+</tr>
+<tr>
+<td>Anggaran</td>
+<td><code>Menunggu Persetujuan</code>, <code>Disetujui</code>, <code>Ditolak</code></td>
+</tr>
+<tr>
+<td>Kerja sama vendor</td>
+<td><code>Menunggu Persetujuan</code>, <code>Disetujui</code>, <code>Ditolak</code></td>
+</tr>
+<tr>
+<td>Konten situs</td>
+<td><code>draf</code>, <code>menunggu</code>, <code>disetujui</code>, <code>ditolak</code></td>
+</tr>
+<tr>
+<td>Vendor</td>
+<td><code>Aktif</code>, <code>Nonaktif</code></td>
+</tr>
+</tbody>
+</table>
+<h3>1.4 Basis data (tabel yang benar-benar ada)</h3>
+<p><strong>Inti laporan:</strong> <code>events</code>, <code>vendors</code>, <code>kebutuhan_events</code>, <code>event_vendors</code>,<br>
+<code>budget_events</code>, <code>pengeluaran</code>.</p>
+<p><strong>Akun &amp; pengendalian:</strong> <code>users</code> (peran, sub-kelas staff, <code>izin_modul</code>,<br>
+<code>harus_ganti_password</code>, 2FA), <code>audit_logs</code> (append-only),<br>
+<code>approval_snapshots</code> (bukti persetujuan yang tidak bisa diubah),<br>
+<code>sessions</code>.</p>
+<p><strong>Pemesanan:</strong> <code>orders</code>, <code>order_items</code> (snapshot item saat dipesan).</p>
+<p><strong>Situs publik:</strong> <code>catalog_items</code>, <code>catalog_packages</code>, <code>gallery_albums</code>,<br>
+<code>gallery_album_media</code>, <code>media</code>, <code>promotions</code>, <code>testimonials</code>, <code>konten_situs</code>,<br>
+<code>site_settings</code>.</p>
+<h3>1.5 Layar publik</h3>
+<p><code>/</code> beranda · <code>/catalogue</code> katalog + paket · <code>/gallery</code> galeri album ·<br>
+<code>/about</code> tentang · <code>/promotions</code> promosi · <code>/testimonials</code> testimoni ·<br>
+<code>/areas</code> area layanan (SEO) · <code>/blog</code> artikel · <code>/faq</code> · <code>/contact</code> ·<br>
+<code>/permits</code>, <code>/privacy</code>, <code>/terms</code> · <code>/kalkulator</code> kalkulator tenda ·<br>
+<code>/booking</code> pemesanan · <code>/consultation</code> konsultasi · <code>/signin</code>, <code>/register</code>.</p>
+<h3>1.6 Layar internal</h3>
+<p><code>/dashboard</code> (Staff &amp; Manager) · <code>/client</code> · <code>/owner</code> · <code>/admin</code> —<br>
+ditambah <code>/events</code>, <code>/vendors</code>, <code>/budgets</code>, <code>/inquiries</code> (kelola pemesanan),<br>
+<code>/reports</code>, <code>/owner/approvals</code>, <code>/owner/audit</code>, <code>/admin/{media|konten|pengguna|
+seo|pemeliharaan|audit|site}</code>.</p>
+<h3>1.7 Teknologi</h3>
+<p>Laravel 13 (PHP 8.3+), MySQL/MariaDB, Blade + Tailwind CSS v4, Vite, GD untuk<br>
+olah gambar. XAMPP hanya untuk pengembangan lokal. Tidak memakai framework<br>
+JavaScript; interaksi memakai JavaScript kecil tanpa dependensi.</p>
+<h3>1.8 Keamanan &amp; pengendalian</h3>
+<ul>
+<li>Password di-hash, CSRF pada semua form, pembatasan percobaan login,<br>
+  sesi berbasis database.</li>
+<li>Akun baru wajib mengganti password saat login pertama.</li>
+<li>Web Manager memakai 2FA (TOTP) dan batas idle 30 menit.</li>
+<li><strong>Audit log append-only</strong> dan <strong>snapshot persetujuan</strong>: laporan Owner dibaca<br>
+  dari snapshot, bukan dari data yang masih bisa berubah.</li>
+<li><strong>Mode tinjauan</strong>: Web Manager dapat membuka dasbor Owner/Manager/Client<br>
+  dengan data disamarkan (nama → "Event A", nominal → "Rp ••••••"),<br>
+  sehingga UI bisa dianalisis tanpa membocorkan data.</li>
+</ul>
+<h3>1.9 Pengujian otomatis</h3>
+<p>1.115 pengujian otomatis lulus, 4 dilewati, 2 gagal yang sudah diketahui dan<br>
+tidak terkait fitur yang dilaporkan. Letaknya di <code>tests/</code>, mencakup peran,<br>
+perizinan, alur pemesanan, anggaran, audit, media, dan tampilan publik.</p>
+<h3>1.10 Media &amp; dua bahasa</h3>
+<ul>
+<li>Setiap gambar unggahan disimpan aslinya dan dibuatkan <strong>varian tampilan</strong><br>
+  (hero 1080 px, katalog 720 px, OG 1200 px, lainnya 1080 px; JPEG kualitas 78,<br>
+  WebP bila sumbernya transparan). Halaman menampilkan varian; berkas asli tetap<br>
+  tersedia lewat tautan "Berkas asli".</li>
+<li>Seluruh situs <strong>dua bahasa</strong> (Indonesia utama, Inggris), dipilih lewat cookie.</li>
+<li>Kalkulator tenda: kepadatan ruang 0,8 / 1,8 / 3,0 m² per tamu (berdiri /<br>
+  banquet / booth), tenda modular tumbuh dalam kelipatan bay (Serut 12×12,<br>
+  Transparan 10×10).</li>
+</ul>
+<hr>
+<h2>2 · Yang sudah sesuai — jangan diubah</h2>
+<p>Dua puluh tiga butir. Tidak perlu tindakan apa pun.</p>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>Butir</th>
+<th>Bukti</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>Tiga modul: Event, Vendor, Budgeting</td>
+<td>tabel &amp; layar ketiganya ada</td>
+</tr>
+<tr>
+<td>2</td>
+<td>Tabel inti hasil normalisasi (Event, Vendor, Kebutuhan, Event_Vendor)</td>
+<td>nama tabel &amp; kolom hampir identik</td>
+</tr>
+<tr>
+<td>3</td>
+<td>Atribut Event: nama, tanggal, lokasi, deskripsi, status</td>
+<td>sesuai</td>
+</tr>
+<tr>
+<td>4</td>
+<td>Atribut Vendor: nama, jenis, alamat, kontak, status</td>
+<td>sesuai (<code>Aktif</code>/<code>Nonaktif</code> sama dengan contoh laporan)</td>
+</tr>
+<tr>
+<td>5</td>
+<td>Kebutuhan: nama, jumlah, harga</td>
+<td>sesuai</td>
+</tr>
+<tr>
+<td>6</td>
+<td>Vendor dihubungkan ke event lewat tabel penghubung</td>
+<td>sesuai</td>
+</tr>
+<tr>
+<td>7</td>
+<td>Anggaran + pengeluaran, sisa dihitung</td>
+<td>sesuai</td>
+</tr>
+<tr>
+<td>8</td>
+<td>CRUD di ketiga modul</td>
+<td>sesuai</td>
+</tr>
+<tr>
+<td>9</td>
+<td>Pencarian data event &amp; vendor</td>
+<td>sesuai</td>
+</tr>
+<tr>
+<td>10</td>
+<td>Layar Login, Dashboard, Event, Vendor, Budgeting, Laporan</td>
+<td>sesuai</td>
+</tr>
+<tr>
+<td>11</td>
+<td>Alur login → dashboard → modul → keluar</td>
+<td>sesuai</td>
+</tr>
+<tr>
+<td>12</td>
+<td>Contoh angka Rp10.000.000 / Rp8.500.000 / 85%</td>
+<td>dihitung benar oleh sistem</td>
+</tr>
+<tr>
+<td>13</td>
+<td>Proses bisnis Event → Kebutuhan → Vendor → Anggaran</td>
+<td>sesuai urutan</td>
+</tr>
+<tr>
+<td>14</td>
+<td>Vendor bukan pengguna sistem</td>
+<td>tidak ada peran vendor</td>
+</tr>
+<tr>
+<td>15</td>
+<td>Perubahan vendor saat persiapan</td>
+<td>relasi bisa diubah/dihapus</td>
+</tr>
+<tr>
+<td>16</td>
+<td>Daftar vendor yang pernah digunakan</td>
+<td>ada di detail vendor (lihat Bagian 5, butir D2)</td>
+</tr>
+<tr>
+<td>17</td>
+<td>Vendor mana yang dipakai satu event</td>
+<td>tab Vendor di detail event</td>
+</tr>
+<tr>
+<td>18</td>
+<td>Tanpa payment gateway</td>
+<td>sesuai</td>
+</tr>
+<tr>
+<td>19</td>
+<td>Tanpa keuangan perusahaan menyeluruh</td>
+<td>sesuai</td>
+</tr>
+<tr>
+<td>20</td>
+<td>Metode Waterfall</td>
+<td>sesuai</td>
+</tr>
+<tr>
+<td>21</td>
+<td>Use case, activity, sequence, ERD, flowchart</td>
+<td>sudah ada</td>
+</tr>
+<tr>
+<td>22</td>
+<td>Normalisasi UNF → 1NF → 2NF</td>
+<td>hasil sama dengan migrasi</td>
+</tr>
+<tr>
+<td>23</td>
+<td>Pemisahan halaman publik dan admin</td>
+<td>sesuai</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>3 · Sembilan teks laporan yang harus diubah</h2>
+<p>Format setiap butir: <strong>lokasi</strong> → <strong>teks sekarang</strong> → <strong>kenyataan sistem</strong> →<br>
+<strong>teks pengganti</strong> (siap salin) → <strong>alasan</strong>.</p>
+<h3>3.1 Login memakai email, bukan username</h3>
+<ul>
+<li><strong>Lokasi:</strong> BAB III — Rancangan Layar Login; Sequence Diagram Login.</li>
+<li><strong>Sekarang:</strong> "Pengguna memasukkan <strong>username</strong> dan password".</li>
+<li><strong>Kenyataan:</strong> form login meminta <strong>email</strong> dan password.</li>
+<li><strong>Teks pengganti:</strong></li>
+</ul>
+<blockquote>
+<p>"Pengguna memasukkan <strong>email</strong> dan password pada halaman login. Sistem<br>
+memvalidasi kredensial tersebut; bila sesuai pengguna diarahkan ke dasbor<br>
+sesuai perannya, bila tidak sesuai sistem menampilkan pesan kesalahan."</p>
+</blockquote>
+<ul>
+<li><strong>Alasan:</strong> sistem memakai email sebagai identitas akun; menulis "username"<br>
+  membuat verifikasi laporan gagal.</li>
+</ul>
+<h3>3.2 Aktor: dari dua menjadi enam peran</h3>
+<ul>
+<li><strong>Lokasi:</strong> BAB III — Use Case Diagram, Sequence Diagram, dan tabel hak akses.</li>
+<li><strong>Sekarang:</strong> "Admin atau Staff Event" dan "Pimpinan".</li>
+<li><strong>Kenyataan:</strong> enam peran (lihat Bagian 1.2). Padanannya: <strong>Admin = Manager</strong>,<br>
+<strong>Pimpinan = Owner</strong>.</li>
+<li><strong>Teks pengganti (tambahkan setelah paragraf aktor):</strong></li>
+</ul>
+<blockquote>
+<p>"Sistem mengenali tujuh peran pengguna. Guest adalah pengunjung tanpa akun yang<br>
+dapat melihat situs publik dan mengirim pemesanan. Client adalah pelanggan<br>
+yang mendaftar dan hanya melihat data miliknya. Staff terbagi menjadi empat<br>
+sub-kelas — Admin Event, Keuangan, dan Marketing — dengan izin<br>
+baca/tulis per modul yang diatur oleh Manager. Manager menjalankan operasional<br>
+penuh dan mengelola akun Staff. Owner bertindak sebagai pimpinan: membaca<br>
+seluruh data, menyetujui anggaran dan kerja sama vendor, serta mengelola akun<br>
+Manager. Web Manager adalah peran teknis yang memelihara situs tanpa mengubah<br>
+data operasional. Vendor adalah akun pemasok yang dibuat Manager dari data<br>
+vendor; ia hanya melihat penugasan miliknya sendiri dan mengonfirmasi<br>
+ketersediaan, tanpa akses ke anggaran maupun modul internal."</p>
+</blockquote>
+<ul>
+<li><strong>Alasan:</strong> use case dengan dua aktor tidak menggambarkan sistem yang dinilai.</li>
+</ul>
+<h3>3.3 ID record: kode dokumen, bukan kunci basis data</h3>
+<ul>
+<li><strong>Lokasi:</strong> BAB III — tabel contoh data; rancangan layar (kolom "ID Event",<br>
+  "ID Vendor").</li>
+<li><strong>Sekarang:</strong> <code>E001</code>, <code>V001</code>, <code>K001</code>.</li>
+<li><strong>Kenyataan:</strong> basis data memakai <code>id</code> numerik; kolom "ID" di layar menampilkan<br>
+  angka itu.</li>
+<li><strong>Teks pengganti (satu kalimat, di bawah tabel contoh data):</strong></li>
+</ul>
+<blockquote>
+<p>"Kode E001/V001 pada tabel di atas adalah penomoran dokumen untuk keperluan<br>
+ilustrasi; pada sistem, setiap record diberi id numerik otomatis oleh basis<br>
+data."</p>
+</blockquote>
+<ul>
+<li><strong>Alasan:</strong> pilihan paling murah — tidak perlu mengubah gambar/screenshot yang<br>
+  sudah memakai E001.</li>
+</ul>
+<h3>3.4 Status event: satu di laporan, lima di sistem</h3>
+<ul>
+<li><strong>Lokasi:</strong> BAB III — tabel uji coba data event.</li>
+<li><strong>Sekarang:</strong> hanya "Direncanakan".</li>
+<li><strong>Kenyataan:</strong> <code>Direncanakan</code>, <code>Dalam Persiapan</code>, <code>Berlangsung</code>, <code>Selesai</code>,<br>
+<code>Ditolak</code>.</li>
+<li><strong>Teks pengganti:</strong></li>
+</ul>
+<blockquote>
+<p>"Status event yang dikenal sistem ada lima: Direncanakan, Dalam Persiapan,<br>
+Berlangsung, Selesai, dan Ditolak. Setiap perubahan status tercatat pada audit<br>
+log."</p>
+</blockquote>
+<ul>
+<li><strong>Alasan:</strong> tabel uji coba sebaiknya memuat status yang benar-benar tersedia.</li>
+</ul>
+<h3>3.5 Pengujian: bukan hanya black-box manual</h3>
+<ul>
+<li><strong>Lokasi:</strong> BAB I (metode pengembangan) dan BAB III (pengujian sistem).</li>
+<li><strong>Sekarang:</strong> hanya "Black-Box Testing" secara manual.</li>
+<li><strong>Kenyataan:</strong> tersedia 1.098 pengujian otomatis yang lulus.</li>
+<li><strong>Teks pengganti (paragraf baru setelah pengujian manual):</strong></li>
+</ul>
+<blockquote>
+<p>"Selain pengujian manual dengan metode Black-Box, sistem dilengkapi pengujian<br>
+otomatis. Pengujian ini memeriksa perizinan setiap peran, alur pemesanan,<br>
+perhitungan anggaran dan sisa, penulisan audit log, pengelolaan media, serta<br>
+tampilan halaman publik. Dari 1.121 pengujian yang dijalankan, 1.115 lulus dan<br>
+4 dilewati; dua kegagalan yang tersisa sudah diketahui dan tidak berkaitan<br>
+dengan fitur yang dilaporkan."</p>
+</blockquote>
+<ul>
+<li><strong>Alasan:</strong> menambah kredibilitas laporan tanpa mengubah sistem.</li>
+</ul>
+<h3>3.6 Teknologi: sebutkan versi dan alat yang sebenarnya</h3>
+<ul>
+<li><strong>Lokasi:</strong> BAB I dan BAB II (perangkat lunak).</li>
+<li><strong>Sekarang:</strong> "PHP/Laravel dan MySQL" tanpa versi.</li>
+<li><strong>Kenyataan:</strong> Laravel 13, PHP 8.3+, MySQL/MariaDB, Blade, Tailwind CSS v4,<br>
+  Vite, GD.</li>
+<li><strong>Teks pengganti:</strong></li>
+</ul>
+<blockquote>
+<p>"Sistem dibangun dengan Laravel 13 di atas PHP 8.3 atau lebih baru, basis data<br>
+MySQL/MariaDB, antarmuka Blade dengan Tailwind CSS v4, serta Vite untuk<br>
+pengemasan aset. Pengolahan gambar menggunakan pustaka GD. Lingkungan XAMPP<br>
+digunakan hanya pada pengembangan lokal."</p>
+</blockquote>
+<ul>
+<li><strong>Alasan:</strong> versi menentukan reproduksibilitas.</li>
+</ul>
+<h3>3.7 Batasan "vendor tidak dibahas mendalam" sudah tidak tepat</h3>
+<ul>
+<li><strong>Lokasi:</strong> Batasan Masalah (dua tempat: daftar batasan pelanggan dan bagian<br>
+  sistem).</li>
+<li><strong>Sekarang:</strong> "Sistem tidak membahas pengelolaan vendor secara mendalam."</li>
+<li><strong>Kenyataan:</strong> ada alur persetujuan kerja sama vendor, alasan penolakan, dan<br>
+  audit.</li>
+<li><strong>Teks pengganti:</strong></li>
+</ul>
+<blockquote>
+<p>"Sistem mengelola data vendor dan persetujuan kerja sama vendor, tetapi belum<br>
+mencakup kontrak, SLA, riwayat harga, maupun evaluasi kinerja vendor."</p>
+</blockquote>
+<ul>
+<li><strong>Alasan:</strong> batasan tetap ada, tetapi jujur dan tidak merendahkan sistem.</li>
+</ul>
+<h3>3.8 Vendor bukan aktor pada sequence diagram</h3>
+<ul>
+<li><strong>Lokasi:</strong> BAB III — Sequence Diagram Vendor Management.</li>
+<li><strong>Sekarang:</strong> "interaksi antara Admin/Staff, sistem, database, dan <strong>vendor</strong>".</li>
+<li><strong>Kenyataan:</strong> vendor tidak punya akun; mereka data yang dikelola.</li>
+<li><strong>Teks pengganti:</strong></li>
+</ul>
+<blockquote>
+<p>"Sequence diagram menggambarkan interaksi antara Admin/Staff, sistem, dan<br>
+basis data. Vendor tidak memiliki akun; data vendor merupakan objek yang<br>
+dikelola, bukan aktor yang berinteraksi."</p>
+</blockquote>
+<h3>3.9 Login pertama &amp; 2FA belum ada di alur</h3>
+<ul>
+<li><strong>Lokasi:</strong> BAB III — Sequence Diagram Login; BAB III — Penggunaan Program.</li>
+<li><strong>Kenyataan:</strong> akun baru wajib mengganti password saat login pertama; Web<br>
+  Manager wajib 2FA.</li>
+<li><strong>Teks pengganti (satu langkah tambahan di sequence):</strong></li>
+</ul>
+<blockquote>
+<p>"Setelah kredensial valid, sistem memeriksa status akun. Bila akun masih<br>
+memakai password awal, pengguna diarahkan ke layar ganti password sebelum<br>
+dapat membuka dasbor. Untuk akun Web Manager, sistem meminta kode 2FA sebelum<br>
+dasbor dapat diakses."</p>
+</blockquote>
+<hr>
+<h2>4 · Enam bagian yang harus ditambahkan ke laporan</h2>
+<p>Sistem sudah punya; laporan belum menuliskannya. Setiap butir memuat paragraf<br>
+siap salin.</p>
+<h3>4.1 Matriks peran dan izin (BAB III)</h3>
+<blockquote>
+<p>"Hak akses diatur per peran dan, untuk Staff, per sub-kelas. Setiap sub-kelas<br>
+memiliki izin baca dan tulis yang terpisah untuk modul Event, Vendor,<br>
+Anggaran, Laporan, dan Konten. Izin tersebut ditetapkan oleh Manager pada layar<br>
+Kelola Staff. Manager tidak dapat mengubah akun Owner maupun memberikan izin<br>
+melebihi izinnya sendiri; Owner tidak dapat diubah oleh peran lain."</p>
+</blockquote>
+<p><strong>Tabel yang bisa disalin:</strong> lihat Bagian 1.2 (enam peran) dan 1.3 (status).</p>
+<h3>4.2 Alur persetujuan, snapshot, dan audit log (BAB III — sub-bab baru)</h3>
+<blockquote>
+<p>"Anggaran, kerja sama vendor, dan konten situs tidak langsung berlaku. Ketiganya<br>
+berstatus Menunggu Persetujuan sampai Owner menyetujui atau menolak. Setiap<br>
+keputusan disertai alasan penolakan bila ditolak.</p>
+<p>Setiap persetujuan menghasilkan <strong>snapshot</strong>: salinan angka pada saat<br>
+disetujui. Laporan yang dibaca Owner diambil dari snapshot tersebut, bukan dari<br>
+data yang masih dapat berubah, sehingga Manager tidak dapat mengubah laporan<br>
+yang sudah dilihat Owner.</p>
+<p>Seluruh perubahan data tercatat pada <strong>audit log</strong> yang bersifat append-only —<br>
+baris yang sudah ditulis tidak dapat diubah atau dihapus oleh peran mana pun,<br>
+termasuk Web Manager. Audit log mencatat pelaku, aksi, entitas, dan waktu."</p>
+</blockquote>
+<h3>4.3 Modul kelola pemesanan (BAB III)</h3>
+<blockquote>
+<p>"Pemesanan dari halaman publik masuk ke modul Kelola Pemesanan dengan status<br>
+Diajukan. Manager dapat mengonfirmasi, menolak, atau menandai selesai, serta<br>
+menambahkan catatan internal. Pemesanan yang dikonfirmasi dapat dijadikan<br>
+event, sehingga data pelanggan tidak perlu diketik ulang."</p>
+</blockquote>
+<h3>4.4 Pustaka media dan kompresi gambar (BAB III — implementasi)</h3>
+<blockquote>
+<p>"Setiap gambar yang diunggah disimpan dalam bentuk asli dan dibuatkan varian<br>
+tampilan agar halaman cepat dimuat: hero 1080 px, katalog 720 px, gambar<br>
+pratinjau 1200 px, dan 1080 px untuk kebutuhan lain. Format keluaran JPEG<br>
+kualitas 78, atau WebP bila gambar sumber memiliki transparansi. Berkas asli<br>
+tetap tersimpan dan dapat diunduh melalui tautan 'Berkas asli'."</p>
+</blockquote>
+<h3>4.5 Situs publik yang lebih lengkap (BAB III — daftar layar)</h3>
+<blockquote>
+<p>"Selain katalog dan galeri, situs publik memuat halaman promosi, testimoni,<br>
+artikel (blog), area layanan untuk keperluan SEO, FAQ, halaman legal (syarat,<br>
+privasi, izin), kalkulator perkiraan tenda, formulir pemesanan, dan formulir<br>
+konsultasi. Seluruh halaman tersedia dalam dua bahasa, Indonesia dan Inggris."</p>
+</blockquote>
+<h3>4.7 Portal vendor (BAB III)</h3>
+<blockquote>
+<p>"Vendor tidak lagi dihubungi melalui WhatsApp atau telepon. Ketika sebuah event<br>
+membutuhkan vendor, penugasan itu muncul pada portal vendor miliknya. Pada<br>
+halaman <code>/vendor</code>, vendor melihat nama event, tanggal, lokasi, dan kebutuhan<br>
+yang ditugaskan kepadanya, lalu menekan Konfirmasi atau Tidak bisa beserta<br>
+alasannya. Jawaban vendor ditampilkan berdampingan dengan persetujuan<br>
+staff/Owner, bukan menggantikannya.</p>
+<p>Akun vendor dibuat oleh Manager dari data vendor dengan email, nomor telepon,<br>
+dan password awal; vendor wajib mengganti password pada login pertama. Portal<br>
+hanya menampilkan penugasan milik vendor tersebut — tidak ada anggaran, tidak<br>
+ada vendor lain, dan tidak ada modul internal."</p>
+</blockquote>
+<h3>4.6 Mode tinjauan untuk Web Manager (BAB III — nilai tambah)</h3>
+<blockquote>
+<p>"Web Manager dapat membuka dasbor Owner, Manager, dan Client dalam mode<br>
+tinjauan. Pada mode ini data disamarkan: nama entitas diganti label netral<br>
+(Event A, Vendor A) dan seluruh nominal diganti tanda masking, sementara<br>
+persentase, jumlah, dan proporsi grafik tetap ditampilkan. Dengan demikian<br>
+antarmuka dapat dievaluasi tanpa membuka data operasional."</p>
+</blockquote>
+<hr>
+<h2>5 · Dua hal yang <strong>belum ada</strong> di sistem — jangan diklaim</h2>
+<p>Penting. Bila laporan menyebut dua hal ini sebagai fitur yang sudah jadi,<br>
+laporan tidak akan lolos verifikasi.</p>
+<h3>5.1 Harga per vendor</h3>
+<p>Sistem mencatat harga pada <strong>kebutuhan event</strong>, bukan pada vendor. Relasi vendor<br>
+ke event tidak menyimpan nominal. Konsekuensinya: dua vendor dengan penawaran<br>
+berbeda untuk kebutuhan yang sama belum punya tempat penyimpanan.<br>
+<strong>Cara menyebut di laporan:</strong> masukkan ke "Saran Pengembangan" — "sistem dapat<br>
+dikembangkan agar mencatat harga penawaran dari masing-masing vendor pada relasi<br>
+vendor–event".</p>
+<h3>5.2 Kolom pemakaian vendor di daftar vendor</h3>
+<p>Jumlah event tempat vendor dipakai <strong>bisa</strong> dilihat, tetapi harus membuka detail<br>
+vendor satu per satu (bagian "Event terkait"). Belum ada kolom ringkas di daftar.<br>
+<strong>Cara menyebut:</strong> "daftar vendor yang pernah digunakan tersedia pada halaman<br>
+detail vendor".</p>
+<hr>
+<h2>6 · Pemetaan model data</h2>
+<table>
+<thead>
+<tr>
+<th>Tabel di laporan</th>
+<th>Di sistem</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Event (ID_Event, Nama, Tanggal, Lokasi, Deskripsi)</td>
+<td><code>events</code> (+ <code>status_event</code>)</td>
+<td>✓ cocok; sistem menambah status</td>
+</tr>
+<tr>
+<td>Vendor (ID_Vendor, Nama, Jenis, Kontak)</td>
+<td><code>vendors</code> (+ <code>alamat</code>, <code>status_vendor</code>)</td>
+<td>✓ cocok; sistem menambah dua kolom</td>
+</tr>
+<tr>
+<td>Kebutuhan (ID_Kebutuhan, ID_Event, nama, Jumlah, Harga)</td>
+<td><code>kebutuhan_events</code></td>
+<td>✓ cocok</td>
+</tr>
+<tr>
+<td>Event_Vendor</td>
+<td><code>event_vendors</code> (+ status, alasan)</td>
+<td>✓ cocok; sistem menambah persetujuan</td>
+</tr>
+<tr>
+<td>Budget_Event</td>
+<td><code>budget_events</code> (+ kategori, status)</td>
+<td>✓ cocok</td>
+</tr>
+<tr>
+<td>Pengeluaran</td>
+<td><code>pengeluaran</code></td>
+<td>✓ cocok</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>approval_snapshots</code>, <code>audit_logs</code></td>
+<td>+ tambahan sistem (Bagian 4.2)</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>orders</code>, <code>order_items</code></td>
+<td>+ tambahan sistem (Bagian 4.3)</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>media</code>, <code>konten_situs</code>, <code>site_settings</code>, <code>catalog_items</code>, <code>gallery_albums</code>, <code>promotions</code>, <code>testimonials</code>, <code>users</code></td>
+<td>+ tambahan sistem (situs &amp; akun)</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>7 · Pemetaan layar</h2>
+<table>
+<thead>
+<tr>
+<th>Layar di laporan</th>
+<th>Rute sistem</th>
+<th>Verdict</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Login</td>
+<td><code>/signin</code></td>
+<td>✓ (email, lihat 3.1)</td>
+</tr>
+<tr>
+<td>Dashboard</td>
+<td><code>/dashboard</code>, <code>/client</code>, <code>/owner</code>, <code>/admin</code></td>
+<td>✓ empat dasbor per peran</td>
+</tr>
+<tr>
+<td>Event Management</td>
+<td><code>/events</code></td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Tambah/Edit Event</td>
+<td><code>/events/create</code>, <code>/events/{id}/edit</code></td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Vendor Management</td>
+<td><code>/vendors</code></td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Tambah/Edit Vendor</td>
+<td><code>/vendors/create</code>, <code>/vendors/{id}/edit</code></td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Budgeting Event</td>
+<td><code>/budgets</code></td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Tambah/Edit Anggaran</td>
+<td><code>/budgets/create</code></td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Pencatatan Pengeluaran</td>
+<td><code>/budgets/{id}/pengeluaran/create</code></td>
+<td>✓</td>
+</tr>
+<tr>
+<td>Laporan</td>
+<td><code>/reports</code>, <code>/owner/reports</code></td>
+<td>✓ (+ ekspor CSV, cetak)</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>/inquiries</code></td>
+<td>+ Bagian 4.3</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>/admin/*</code></td>
+<td>+ pengelolaan situs</td>
+</tr>
+<tr>
+<td>—</td>
+<td><code>/kalkulator</code>, <code>/booking</code>, <code>/consultation</code>, <code>/faq</code>, <code>/areas</code>, <code>/blog</code></td>
+<td>+ Bagian 4.5</td>
+</tr>
+</tbody>
+</table>
+<hr>
+<h2>8 · Angka dan screenshot</h2>
+<ul>
+<li>Laporan memakai contoh <strong>Rp10.000.000 / Rp8.500.000 / 85%</strong>.</li>
+<li>Data demo di sistem memakai <strong>Rp80.000.000 / Rp48.000.000 / 60%</strong>.</li>
+</ul>
+<p>Keduanya benar — yang satu contoh domain, yang lain data demo — tetapi<br>
+screenshot yang diambil dari sistem akan berbeda dari teks laporan.</p>
+<p><strong>Saran:</strong> sebelum mengambil screenshot, masukkan satu event dengan angka contoh<br>
+laporan (anggaran Rp10.000.000, pengeluaran Rp8.500.000), lalu ambil gambar dari<br>
+event itu. Dengan begitu teks dan gambar konsisten.</p>
+<hr>
+<h2>9 · Checklist untuk penulis laporan</h2>
+<ul>
+<li>☐ 3.1 Ganti "username" → "email" (dua tempat).</li>
+<li>☐ 3.2 Tambahkan paragraf enam peran + padanan Admin/Pimpinan.</li>
+<li>☐ 3.3 Tambahkan kalimat penjelasan kode E001/V001.</li>
+<li>☐ 3.4 Tambahkan lima status event.</li>
+<li>☐ 3.5 Tambahkan paragraf pengujian otomatis (1.115 lulus).</li>
+<li>☐ 3.6 Perbarui daftar teknologi dengan versi.</li>
+<li>☐ 3.7 Persempit batasan vendor.</li>
+<li>☐ 3.8 Hapus vendor dari daftar aktor sequence diagram.</li>
+<li>☐ 3.9 Tambahkan langkah ganti password awal dan 2FA.</li>
+<li>☐ 4.1 Matriks peran dan izin.</li>
+<li>☐ 4.2 Alur persetujuan + snapshot + audit log.</li>
+<li>☐ 4.3 Modul kelola pemesanan.</li>
+<li>☐ 4.4 Pustaka media dan kompresi.</li>
+<li>☐ 4.5 Daftar situs publik yang lengkap.</li>
+<li>☐ 4.6 Mode tinjauan Web Manager.</li>
+<li>☐ 4.7 Portal vendor (konfirmasi ketersediaan lewat akun vendor).</li>
+<li>☐ 5.1 &amp; 5.2 Pindahkan harga-per-vendor dan kolom pemakaian ke "Saran<br>
+      Pengembangan" — jangan diklaim sebagai fitur.</li>
+<li>☐ 8 Samakan angka contoh sebelum screenshot.</li>
+<li>☐ Periksa ulang: setiap angka di laporan dapat ditunjukkan di sistem.</li>
+</ul>
+<hr>
+<h2>10 · Bila butuh bukti saat presentasi</h2>
+<table>
+<thead>
+<tr>
+<th>Yang ditanyakan penguji</th>
+<th>Yang ditunjukkan</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>"Mana bukti audit tidak bisa diubah?"</td>
+<td><code>audit_logs</code>, dan tidak ada aksi ubah/hapus untuk peran mana pun</td>
+</tr>
+<tr>
+<td>"Bagaimana laporan Owner terlindungi?"</td>
+<td><code>approval_snapshots</code> + halaman laporan Owner</td>
+</tr>
+<tr>
+<td>"Mana pembatasan hak akses?"</td>
+<td>layar Kelola Staff (izin per modul) + 403 saat peran salah mengakses</td>
+</tr>
+<tr>
+<td>"Mana bukti pengujian?"</td>
+<td><code>php artisan test</code> → 1.115 lulus</td>
+</tr>
+<tr>
+<td>"Mana pemesanan dari pelanggan?"</td>
+<td><code>/booking</code> → muncul di <code>/inquiries</code></td>
+</tr>
+<tr>
+<td>"Mana kompresi gambar?"</td>
+<td>berkas varian di folder media + tautan "Berkas asli"</td>
+</tr>
+<tr>
+<td>"Mana versi dua bahasa?"</td>
+<td>tombol ID/EN di header, seluruh halaman berubah</td>
+</tr>
+<tr>
+<td>"Mana bukti vendor bisa konfirmasi sendiri?"</td>
+<td>masuk sebagai akun vendor → <code>/vendor</code> → Konfirmasi</td>
+</tr>
+</tbody>
+</table></body></html>

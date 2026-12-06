@@ -1,0 +1,15 @@
+# storage/.htaccess — deny everything below the private storage dir except
+# the public media folder (app/public), which the web server must serve.
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Media under app/public is allowed through (real files exist on disk).
+    RewriteRule ^app/public/ - [L]
+    # Everything else under storage/ is forbidden.
+    RewriteRule ^ - [F,L]
+</IfModule>
+
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

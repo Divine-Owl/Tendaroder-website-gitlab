@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Arsitektur Sistem Website PT Tenda Roder Indonesia</title>
+<style>
+@page { size: A4; margin: 19mm 17mm; }
+html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+body {
+  font-family: 'DejaVu Serif', serif;
+  font-size: 12.5pt;
+  line-height: 1.85;
+  text-align: justify;
+  color: #4A443C;
+  background: #FFFFFF;
+  margin: 0;
+}
+h1, h2, h3, h4 { font-family: 'DejaVu Sans', sans-serif; color: #4A443C; }
+h1 { font-size: 24pt; line-height: 1.2; margin: 0 0 8pt; letter-spacing: -0.01em; }
+h2 { font-size: 15pt; margin: 24pt 0 9pt; padding-bottom: 4pt; border-bottom: 1px solid #D8D2C5; page-break-after: avoid; }
+h3 { font-size: 12.5pt; margin: 17pt 0 6pt; page-break-after: avoid; }
+h4 { font-size: 12pt; margin: 13pt 0 5pt; page-break-after: avoid; }
+p { margin: 0 0 10pt; orphans: 3; widows: 3; }
+ul, ol { margin: 0 0 10pt; padding-left: 20pt; }
+li { margin: 0 0 3.5pt; }
+strong { font-weight: 700; }
+code {
+  font-family: 'DejaVu Sans Mono', monospace;
+  font-size: 10pt;
+  background: #F4F1EA;
+  padding: 0 2pt;
+  border-radius: 2pt;
+}
+pre {
+  font-family: 'DejaVu Sans Mono', monospace;
+  font-size: 9.5pt;
+  line-height: 1.5;
+  background: #F4F1EA;
+  border: 1px solid #E2DCCE;
+  padding: 8pt 10pt;
+  margin: 0 0 12pt;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+pre code { background: transparent; padding: 0; }
+.srcblock { margin: 0 0 12pt; page-break-inside: avoid; }
+.srchead {
+  font-family: 'DejaVu Sans Mono', monospace;
+  font-size: 7.5pt;
+  letter-spacing: 0.02em;
+  color: #F7F5F0;
+  background: #4A443C;
+  padding: 3pt 9pt;
+  border-radius: 2pt 2pt 0 0;
+}
+pre.src {
+  font-family: 'DejaVu Sans Mono', monospace;
+  font-size: 8.6pt;
+  line-height: 1.45;
+  background: #F7F5F0;
+  border: 1px solid #E2DCCE;
+  border-left: 2pt solid #C9BFA8;
+  border-radius: 0 0 2pt 2pt;
+  padding: 7pt 9pt;
+  margin: 0;
+  white-space: pre-wrap;
+  overflow-wrap: break-word;
+}
+pre.src code { background: transparent; padding: 0; font-size: inherit; }
+table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0 0 13pt;
+  font-size: 10.2pt;
+  line-height: 1.6;
+  page-break-inside: auto;
+}
+th, td {
+  border: 1px solid #D8D2C5;
+  padding: 5pt 7pt;
+  text-align: left;
+  vertical-align: top;
+}
+th { background: #F4F1EA; font-family: 'DejaVu Sans', sans-serif; font-weight: 600; }
+tr { page-break-inside: avoid; }
+hr { border: none; border-top: 1px solid #D8D2C5; margin: 22pt 0; }
+a { color: #4A443C; text-decoration: underline; }
+
+.titleblock { margin: 0 0 18pt; padding-bottom: 14pt; border-bottom: 2px solid #4A443C; }
+.titleblock .doctype { font-family: 'DejaVu Sans', sans-serif; font-size: 9pt; text-transform: uppercase; letter-spacing: 0.18em; color: #7A7266; margin-bottom: 6pt; }
+.titleblock h1 { font-size: 24pt; }
+.titleblock .subtitle { font-family: 'DejaVu Sans', sans-serif; font-size: 11pt; color: #6B6459; margin-top: 4pt; }
+.titleblock .meta { font-family: 'DejaVu Sans', sans-serif; font-size: 9pt; color: #7A7266; margin-top: 10pt; }
+
+.toc { margin: 0 0 16pt; }
+.toc h2 { border-bottom: 2px solid #4A443C; }
+.toc ol { padding-left: 16pt; }
+.toc li { margin-bottom: 2pt; }
+
+/* Mermaid diagrams (rendered to SVG before PDF generation) */
+.mermaid { margin: 10pt 0 4pt; text-align: center; page-break-inside: avoid; }
+.mermaid svg { max-width: 100%; height: auto; }
+.figure-caption { font-family: 'DejaVu Sans', sans-serif; font-size: 9pt; color: #7A7266; text-align: center; margin: 0 0 14pt; }
+</style>
+</head>
+<body>
+<div class="titleblock">
+  <div class="doctype">PT Tenda Roder Indonesia — Dokumentasi</div>
+  <h1>Arsitektur Sistem Website PT Tenda Roder Indonesia</h1>
+  <div class="subtitle">Versi 2026-11-07 — Arsitektur-Sistem-Website-Tenda-Roder-2026-11-07</div>
+  <div class="meta">Sumber: Arsitektur-Sistem-Website-Tenda-Roder-2026-11-07.md · Dibuat docs/Arsitektur-Sistem-Website-Tenda-Roder-2026-11-07.md</div>
+</div>
+<h1>Arsitektur Sistem Website PT Tenda Roder Indonesia</h1>
+<p>Dokumen arsitektur — versi 2026-11-07, mencerminkan implementasi terkini pada cabang <code>main</code> (head <code>d508a94</code>).</p>
+<h2>Daftar Isi</h2>
+<ol>
+<li>Ringkasan dan Tujuan Arsitektur</li>
+<li>Tumpukan Teknologi</li>
+<li>Struktur Repositori</li>
+<li>Model Data</li>
+<li>Model Izin dan Peran</li>
+<li>Situs Publik: Routing, Lokal, dan Gerbang</li>
+<li>Pipa Media dan Varian Tampilan</li>
+<li>Alur Pemesanan</li>
+<li>Pelaporan dan Audit</li>
+<li>Deployment: Bundle cPanel Merged-Root</li>
+<li>Build dan Pengujian</li>
+<li>Catatan Keamanan</li>
+<li>Pipeline Middleware dan Urutan Eksekusi</li>
+<li>Kamus Data Terperinci</li>
+<li>Perbedaan Spesifikasi vs Implementasi</li>
+<li>Inventaris Pengujian dan Perintah Konsol</li>
+<li>Variabel Lingkungan</li>
+<li>Integrasi CI dan Toolchain</li>
+<li>Inventaris Controller</li>
+<li>Kamus Data Tambahan</li>
+<li>Alur Persetujuan Terperinci</li>
+<li>Tabel Pembatasan (Rate Limiting)</li>
+<li>Peta File Kunci</li>
+<li>Inventaris Rute Lengkap</li>
+<li>Diagram Arsitektur Lapisan</li>
+<li>Diagram Deployment cPanel</li>
+<li>ERD Ringkas</li>
+<li>Alur Hidup Permintaan</li>
+<li>Indeks File Kunci</li>
+<li>Glosarium</li>
+<li>Studi Kasus Berjalan: Seminar Teknologi</li>
+<li>Prinsip Desain</li>
+<li>Panduan Menjalankan Lokal</li>
+<li>FAQ Teknis Siswa</li>
+</ol>
+<hr/>
+<h2>1. Ringkasan dan Tujuan Arsitektur</h2>
+<p>Situs PT Tenda Roder Indonesia adalah aplikasi web modular dengan satu tujuan: menyatukan tiga proses bisnis inti — Event Management, Vendor Management, dan Budgeting Event — ke dalam satu platform yang melayani publik (katalog, galeri, booking, konsultasi) sekaligus menjadi alat kerja internal (staff, manager, owner) dan platform teknis (web manager).</p>
+<p>Prinsip arsitektur yang dianut:</p>
+<ul>
+<li><strong>Satu sumber kebenaran domain</strong> — fakta bisnis bersumber dari <code>Report.md</code>; <code>concept/</code> berisi spesifikasi; kode adalah kebenaran implementasi terkini.</li>
+<li><strong>Peran dan izin terkunci</strong> — matriks izin diberlakukan di sisi server pada setiap permintaan (policy + gate + middleware), bukan hanya dengan menyembunyikan menu.</li>
+<li><strong>Auditability penuh</strong> — semua aksi penting tercatat dalam log audit append-only; semua persetujuan dibekukan dalam snapshot immutable.</li>
+<li><strong>Pemisahan data bisnis vs platform</strong> — Web Manager mengelola platform (konten, media, akun, konfigurasi) tetapi tidak menulis data operasional; Owner read-only terhadap data operasional.</li>
+<li><strong>Tanpa pembayaran online</strong> — booking menghasilkan inquiry (order) yang ditindaklanjuti tim; harga katalog bersifat contoh.</li>
+</ul>
+<p>Arsitektur diimplementasikan sebagai aplikasi Laravel monolitik (satu aplikasi, banyak peran) dengan basis data MySQL/MariaDB, sesi berbasis database (tanpa Redis), dan media lokal yang dilayani lewat rute Laravel (bukan symlink storage).</p>
+<h2>2. Tumpukan Teknologi</h2>
+<table><thead><tr><th>Lapisan</th><th>Teknologi</th><th>Keterangan</th></tr></thead><tbody><tr><td>Backend framework</td><td><strong>Laravel 13</strong> (composer: <code>laravel/framework ^13.17</code>; terpasang v13.38.0)</td><td>PHP skeleton modern; routing, Eloquent, migration, testing, Blade</td></tr><tr><td>Bahasa</td><td><strong>PHP ≥ 8.3</strong> (mesin dev: PHP 8.5.12)</td><td>Konstrain composer <code>^8.3</code>; deploy cPanel memilih PHP 8.3+</td></tr><tr><td>Template</td><td><strong>Blade + Tailwind CSS</strong></td><td>Semua view Blade; Tailwind dirakit Vite; palet "Warm Sand" terkunci</td></tr><tr><td>Aset frontend</td><td><strong>Vite</strong> (<code>vite.config.js</code>)</td><td>Build <code>npm run build</code> → <code>public/build/</code></td></tr><tr><td>Basis data</td><td><strong>MySQL / MariaDB</strong></td><td>Koneksi default <code>mysql</code>; sesi/cache/queue berbasis database</td></tr><tr><td>Image processing</td><td><strong>GD</strong> (PHP ext)</td><td><code>DisplayVariant</code> memakai <code>imagecreatefromstring</code>/<code>imagejpeg</code>/<code>imagewebp</code></td></tr><tr><td>2FA</td><td><strong>pragmarx/google2fa</strong> + bacon/bacon-qr-code</td><td>TOTP untuk akun Web Manager</td></tr><tr><td>Formatting &amp; lint</td><td><strong>Laravel Pint</strong> (PHP-CS-Fixer)</td><td><code>vendor/bin/pint</code></td></tr><tr><td>Testing</td><td><strong>PHPUnit 12</strong></td><td>1030 pass / 4 skipped (2026-11-07)</td></tr><tr><td>Deploy</td><td>Bundle cPanel <strong>merged-root tanpa shell</strong></td><td><code>deploy/cpanel-root/</code>; <code>install.php</code> one-shot</td></tr></tbody></table>
+<div class="srcblock">
+<div class="srchead">composer.json</div>
+<pre class="src"><code>    "require": {
+        "php": "^8.3",
+        "bacon/bacon-qr-code": "^3.1",
+        "laravel/framework": "^13.17",
+        "laravel/tinker": "^3.0",
+        "pragmarx/google2fa": "^9.1",
+        "symfony/polyfill-iconv": "^1.43"
+    },</code></pre>
+</div>
+<p>Catatan: spesifikasi awal menyebut "Laravel 12"; repositori saat ini memakai Laravel 13 (v13.38.0). Dokumen ini mengikuti kode.</p>
+<h2>3. Struktur Repositori</h2>
+<pre><code>Tendaroder/
+├── Report.md                  # sumber kebenaran bisnis (laporan kerja praktik)
+├── PRODUCT.md, Pamphlet.md, README.md
+├── concept/                   # spesifikasi konsep (13 dokumen + pages/)
+├── app/
+│   ├── Audit/                 # AuditLogger, AuditLogBuilder
+│   ├── Approvals/             # ApprovalSnapshotRecorder
+│   ├── Budget/                # BudgetSummary (satu rumah aritmetika anggaran)
+│   ├── Console/Commands/      # CreateOwnerCommand, DisplayVariantsCommand
+│   ├── Content/               # ContentType map, ContentList
+│   ├── Enums/                 # Role, Module, StaffSubclass, status, dll.
+│   ├── Http/Controllers/      # Auth, Public, Client, Dashboard, Event, Vendor,
+│   │                          #   Budget, Order, Content, Manager, Owner,
+│   │                          #   Reports, WebManager, Locale, Theme
+│   ├── Http/Middleware/       # Locale, SecurityHeaders, akses akun, idle dll.
+│   ├── Http/Requests/         # validasi per aksi
+│   ├── Models/                # Eloquent models (+ Concerns/GovernedContent)
+│   ├── Policies/              # UserPolicy (guard per peran)
+│   ├── Services/              # TwoFactorService, SessionTerminator
+│   ├── Support/               # DisplayVariant, Rupiah, Tanggal, Sitemap,
+│   │                          #   RedirectMap, DataExporter, BackupDumper, dll.
+│   └── Providers/
+├── routes/web.php             # seluruh rute web (terkomentar ekstensif)
+├── database/
+│   ├── migrations/            # 28+ migrasi (0001…2026_11_06)
+│   ├── seeders/               # DemoSeeder (legacy), DemoOperationalSeeder,
+│   │                          #   DemoPublicSeeder, DatabaseSeeder
+│   ├── factories/
+│   └── dumps/                 # sql.zip, database-backup.zip
+├── resources/views/           # Blade views (public/, client/, staff/, web-manager/, …)
+├── lang/{id,en}/              # string validasi/lokal
+├── public/                    # index.php, aset build, img/, favicon
+├── deploy/                    # bundle cPanel merged-root, install.php, docs
+├── scripts/build-cpanel-bundle.sh
+├── tests/                     # PHPUnit Feature/Unit
+└── .env.example               # template produksi (tanpa secret)</code></pre>
+<h2>4. Model Data</h2>
+<h3>4.1 Daftar migrasi dan tabel</h3>
+<table><thead><tr><th>#</th><th>Migrasi</th><th>Tabel</th><th>Isi utama</th></tr></thead><tbody><tr><td>0001</td><td><code>0001_01_01_000000_create_users_table</code></td><td><code>users</code>, <code>password_reset_tokens</code>, <code>sessions</code></td><td>akun, peran, status, sub-kelas, izin modul</td></tr><tr><td>0002</td><td><code>0001_01_01_000001_create_cache_table</code></td><td><code>cache</code>, <code>cache_locks</code></td><td>cache database</td></tr><tr><td>0003</td><td><code>0001_01_01_000002_create_jobs_table</code></td><td><code>jobs</code>, <code>job_batches</code>, <code>failed_jobs</code></td><td>antrian database</td></tr><tr><td>0004</td><td><code>0001_01_01_000003_create_audit_logs_table</code></td><td><code>audit_logs</code></td><td>log audit append-only</td></tr><tr><td>0005</td><td><code>0001_01_01_000004_add_two_factor_columns_to_users_table</code></td><td><code>users</code> (+)</td><td><code>two_factor_secret</code> (terenkripsi), <code>two_factor_confirmed_at</code></td></tr><tr><td>0006</td><td><code>0001_01_01_000005_create_events_table</code></td><td><code>events</code></td><td>event operasional</td></tr><tr><td>0007</td><td><code>0001_01_01_000006_create_kebutuhan_events_table</code></td><td><code>kebutuhan_events</code></td><td>kebutuhan per event</td></tr><tr><td>0008</td><td><code>0001_01_01_000007_create_vendors_table</code></td><td><code>vendors</code></td><td>vendor</td></tr><tr><td>0009</td><td><code>0001_01_01_000008_create_event_vendors_table</code></td><td><code>event_vendors</code></td><td>relasi event-vendor (3 status)</td></tr><tr><td>0010</td><td><code>0001_01_01_000009_create_budget_events_table</code></td><td><code>budget_events</code></td><td>baris anggaran</td></tr><tr><td>0011</td><td><code>0001_01_01_000010_create_pengeluaran_table</code></td><td><code>pengeluaran</code></td><td>pengeluaran</td></tr><tr><td>0012</td><td><code>0001_01_01_000011_create_approval_snapshots_table</code></td><td><code>approval_snapshots</code></td><td>snapshot persetujuan immutable</td></tr><tr><td>0013</td><td><code>0001_01_01_000012_create_media_table</code></td><td><code>media</code></td><td>pustaka media</td></tr><tr><td>0014</td><td><code>0001_01_01_000013_create_konten_situs_table</code></td><td><code>konten_situs</code></td><td>area layanan &amp; artikel blog (bilingual)</td></tr><tr><td>0015</td><td><code>0001_01_01_000014_create_site_settings_table</code></td><td><code>site_settings</code></td><td>kunci/nilai konfigurasi</td></tr><tr><td>0016</td><td><code>0001_01_01_000015_create_catalog_items_table</code></td><td><code>catalog_items</code></td><td>item katalog (governed)</td></tr><tr><td>0017</td><td><code>0001_01_01_000016_create_catalog_packages_table</code></td><td><code>catalog_packages</code></td><td>ukuran paket</td></tr><tr><td>0018</td><td><code>0001_01_01_000017_create_gallery_albums_table</code></td><td><code>gallery_albums</code></td><td>album galeri (governed)</td></tr><tr><td>0019</td><td><code>0001_01_01_000018_create_gallery_album_media_table</code></td><td><code>gallery_album_media</code></td><td>join album-media</td></tr><tr><td>0020</td><td><code>0001_01_01_000019_add_harus_ganti_password_to_users_table</code></td><td><code>users</code> (+)</td><td><code>harus_ganti_password</code></td></tr><tr><td>0021</td><td><code>0001_01_01_000020_create_promotions_table</code></td><td><code>promotions</code></td><td>promo (governed)</td></tr><tr><td>0022</td><td><code>0001_01_01_000021_create_testimonials_table</code></td><td><code>testimonials</code></td><td>testimoni (governed)</td></tr><tr><td>0023</td><td><code>0001_01_01_000022_create_orders_table</code></td><td><code>orders</code></td><td>inquiry booking/konsultasi</td></tr><tr><td>0024</td><td><code>0001_01_01_000023_create_order_items_table</code></td><td><code>order_items</code></td><td>baris order</td></tr><tr><td>0025</td><td><code>2026_11_03_000000_add_is_aio_to_users_table</code></td><td><code>users</code> (+)</td><td><code>is_aio</code> (flag dev review)</td></tr><tr><td>0026</td><td><code>2026_11_05_000001_change_catalog_packages_tier_to_string</code></td><td><code>catalog_packages</code>, <code>order_items</code></td><td>tier → string (ukuran sebagai tier)</td></tr><tr><td>0027</td><td><code>2026_11_05_000002_add_harga_m2_to_catalog_items</code></td><td><code>catalog_items</code> (+)</td><td><code>harga_m2</code> (rupiah/m²)</td></tr><tr><td>0028</td><td><code>2026_11_06_000001_add_og_folder_to_media</code></td><td><code>media</code> (+)</td><td>folder <code>og</code> (gambar share OG)</td></tr></tbody></table>
+<div class="srcblock">
+<div class="srchead">database/migrations/0001_01_01_000023_create_order_items_table.php</div>
+<pre class="src"><code>    public function up(): void
+    {
+        // spec schema — concept/pages/booking.md:20-23
+        Schema::create('order_items', function (Blueprint $table) {
+            $table->id();
+            // The line belongs to its order.
+            $table->foreignId('order_id')->constrained('orders')->cascadeOnDelete();
+            // The checked line's package, when it is still there.
+            $table->foreignId('catalog_package_id')->nullable()->constrained('catalog_packages')->nullOnDelete();
+            // The snapshot of the item's name at submission: the line shows
+            // what the Client saw, not what the catalogue says today.
+            $table->string('nama_item');
+            $table->enum('tier', ['Basic', 'Standard', 'Premium'])->nullable();
+            // The snapshot of the example price the Client saw — a whole
+            // rupiah amount.
+            $table->unsignedBigInteger('harga_contoh')->nullable();
+            // The queue sets the real quantity when it creates the event.
+            $table->unsignedSmallInteger('jumlah')->default(1);
+            $table->timestamps();
+        });
+    }</code></pre>
+</div>
+<div class="srcblock">
+<div class="srchead">app/Models/Media.php</div>
+<pre class="src"><code>#[Fillable([
+    'nama',
+    'path',
+    'disk',
+    'mime_type',
+    'ekstensi',
+    'ukuran',
+    'jenis',
+    'folder',
+    'alt_text',
+    'label_contoh',
+    'lebar',
+    'tinggi',
+    'diunggah_oleh',
+])]
+...
+    protected function casts(): array
+    {
+        return [
+            'jenis' => MediaKind::class,
+            'folder' => MediaFolder::class,
+            'ukuran' => 'integer',
+            'label_contoh' => 'boolean',
+            'lebar' => 'integer',
+            'tinggi' => 'integer',
+            'diunggah_oleh' => 'integer',
+            'deleted_at' => 'datetime',
+        ];
+    }</code></pre>
+</div>
+<h3>4.2 Model domain (dari Report.md) dan kolom kunci</h3>
+<ul>
+<li><strong>Event</strong> (<code>events</code>): <code>id</code>, <code>nama_event</code>, <code>tanggal_event</code> (index), <code>lokasi</code>, <code>deskripsi</code>, <code>status_event</code> (Direncanakan/Dalam Persiapan/Berlangsung/Selesai/Ditolak), <code>client_id</code> (nullable, FK users nullOnDelete), softDeletes. Relasi: hasMany <code>kebutuhan_events</code>, hasMany <code>budget_events</code>, belongsTo client.</li>
+<li><strong>Kebutuhan_Event</strong> (<code>kebutuhan_events</code>): <code>id</code>, <code>event_id</code> (FK cascade), <code>nama_kebutuhan</code>, <code>jumlah</code> (unsigned int), <code>harga</code> (unsigned bigint, rupiah), softDeletes.</li>
+<li><strong>Vendor</strong> (<code>vendors</code>): <code>id</code>, <code>nama_vendor</code>, <code>jenis_vendor</code>, <code>alamat</code>, <code>kontak</code>, <code>status_vendor</code> (Aktif/Nonaktif), softDeletes.</li>
+<li><strong>Event_Vendor</strong> (<code>event_vendors</code>): <code>id</code>, <code>event_id</code>, <code>vendor_id</code>, <code>kebutuhan_event_id</code> (tiga FK restrict), <code>status_vendor</code> (Menunggu Persetujuan/Disetujui/Ditolak), <code>alasan_penolakan</code>, softDeletes. Relasi many-to-many event↔vendor melalui kebutuhan.</li>
+<li><strong>Budget_Event</strong> (<code>budget_events</code>): <code>id</code>, <code>event_id</code> (FK cascade), <code>nama_anggaran</code>, <code>kategori_biaya</code>, <code>anggaran</code> (unsigned bigint), <code>keterangan</code>, <code>status_budget</code> (Menunggu Persetujuan/Disetujui/Ditolak), <code>catatan_penolakan</code>, softDeletes.</li>
+<li><strong>Pengeluaran</strong> (<code>pengeluaran</code>): <code>id</code>, <code>budget_event_id</code> (FK cascade), <code>tanggal_pengeluaran</code>, <code>jumlah</code>, <code>keterangan</code>, softDeletes. Ringkasan dihitung oleh <code>BudgetSummary</code> (anggaran − realisasi = sisa; persentase dalam persepuluhan persen; status batas Dalam Batas/Melebihi).</li>
+</ul>
+<h3>4.3 Tabel pendukung sistem</h3>
+<ul>
+<li><strong>audit_logs</strong> (append-only): <code>id</code>, <code>timestamp</code>, <code>actor_id</code> (FK), <code>actor_role</code>, <code>action</code> (buat/ubah/hapus/setujui/tolak/revoke/daftar/masuk/keluar/impor/ekspor/backup), <code>entity</code> (event/vendor/budget/konten/media/akun/konfigurasi), <code>entity_id</code>, <code>before_value</code> (JSON), <code>after_value</code> (JSON). Model <code>AuditLog</code> menimpa semua jalur mutasi instance (update/save/delete/forceDelete/increment) dengan <code>LogicException</code>; builder <code>AuditLogBuilder</code> menutup operasi massal. Satu-satunya jalur tulis adalah <code>AuditLogger::record()</code>.</li>
+<li><strong>approval_snapshots</strong> (immutable): <code>id</code>, <code>entity_type</code> ('budget'|'event_vendor'|'content'), <code>entity_id</code> (tanpa FK — menunjuk tiga tabel), <code>data_frozen</code> (JSON), <code>approved_at</code>, <code>approved_by</code> (FK restrict). Model menimpa update/delete; satu-satunya jalur tulis adalah <code>ApprovalSnapshotRecorder::record()</code>.</li>
+<li><strong>media</strong>: <code>id</code>, <code>nama</code>, <code>path</code> (unik, <code>media/{folder}/{ulid}.{ext}</code>), <code>disk</code> ('media'), <code>mime_type</code>, <code>ekstensi</code>, <code>ukuran</code>, <code>jenis</code> (Gambar/Video/Dokumen), <code>folder</code> (hero/katalog/galeri/promo/og/tentang), <code>alt_text</code>, <code>label_contoh</code> (bool, default true), <code>lebar</code>, <code>tinggi</code>, <code>diunggah_oleh</code> (FK restrict), softDeletes.</li>
+<li><strong>catalog_items / catalog_packages</strong>: item katalog (governed: <code>status</code>, <code>penulis_id</code>, <code>disetujui_oleh</code>, <code>disetujui_pada</code>, <code>catatan_penolakan</code>); paket adalah ukuran (tier string) dengan <code>harga</code> rupiah; <code>harga_m2</code> per m²; <code>urutan</code> untuk urutan editorial. Item adalah unit governance — paket mengikuti item.</li>
+<li><strong>gallery_albums / gallery_album_media</strong>: album (governed; <code>event_id</code> untuk album terekam, atau field typed untuk album mandiri); join dengan <code>urutan</code> (0 = sampul) dan <code>keterangan</code>; unik per (album, media).</li>
+<li><strong>promotions</strong>, <strong>testimonials</strong>: governed content, dengan <code>urutan</code>.</li>
+<li><strong>orders / order_items</strong>: satu antrian berjenis <code>pemesanan</code>/<code>konsultasi</code>; status Diajukan/Dikonfirmasi/Ditolak/Selesai; <code>event_id</code> setelah order menjadi event; <code>order_items</code> membekukan nama/tier/harga contoh yang dilihat client. Tidak ada soft delete (antrian tidak dihapus).</li>
+<li><strong>konten_situs</strong>: area layanan &amp; artikel blog (jenis <code>area</code>/<code>artikel</code>); bilingual (judul/ringkasan/isi/meta ID + EN); <code>slug</code> unik per jenis (URL <code>/areas/{slug}</code> vs <code>/blog/{slug}</code>); <code>event_id</code> (studi kasus), <code>media_id</code> (hero/OG), <code>parent_id</code>; status draft/menunggu/disetujui/ditolak.</li>
+<li><strong>site_settings</strong>: kunci/nilai (<code>kunci</code> unik, <code>kelompok</code> dari SettingGroup, <code>nilai</code> JSON). Default hidup di <code>SiteSetting::DEFAULTS</code>.</li>
+</ul>
+<h2>5. Model Izin dan Peran</h2>
+<h3>5.1 Subsystem peran</h3>
+<ul>
+<li>Enum <code>Role</code>: <code>client</code>, <code>staff</code>, <code>manager</code>, <code>owner</code>, <code>web_manager</code>.</li>
+<li>Enum <code>StaffSubclass</code>: <code>admin_event</code>, <code>keuangan</code>, <code>vendor</code>, <code>marketing</code>.</li>
+<li>Enum <code>Module</code>: <code>event</code>, <code>vendor</code>, <code>budgeting</code>, <code>content</code>.</li>
+<li>Kolom <code>users.izin_modul</code> (JSON) menyimpan toggle per modul per staff: <code>{event: {read, write}, vendor: {…}, budgeting: {…}, content: {…}, laporan: {read}}</code>.</li>
+</ul>
+<h3>5.2 Authorization</h3>
+<ul>
+<li><strong><code>User::moduleCapability(Module, 'read'|'write')</code></strong> — satu sumber kebenaran capability per modul, sesuai <code>match</code> peran: Manager = read+write semua modul; Owner = read saja; Web Manager = read semua modul + write hanya Content; Staff = ikuti toggle (write mengimplikasikan read); Client = false.</li>
+<li><strong><code>User::reportAccess()</code></strong> — pintu masuk permukaan laporan: Manager/Owner/Web Manager via peran; Staff via <code>izin_modul['laporan']['read']</code>.</li>
+<li><strong><code>UserPolicy</code></strong> (didaftarkan untuk <code>User</code>) — guard per peran:</li>
+<li><code>manageStaff</code>: hanya Manager, target harus Staff.</li>
+<li><code>manageManagers</code>: hanya Owner, target harus Manager.</li>
+<li><code>manageWebManager</code>: hanya Owner, target harus Web Manager.</li>
+<li><code>approve</code>: hanya Owner.</li>
+<li><code>managePlatform</code>: hanya Web Manager (atau <code>is_aio</code> — bend dev review, off default).</li>
+<li><code>manageAccounts</code>: hanya Web Manager, target Client/Staff/Manager (bukan Owner/Web Manager lain).</li>
+<li><strong>Gate di controller</strong>: setiap aksi memanggil <code>Gate::authorize(...)</code> di sisi server — mis. <code>managePlatform</code> + <code>read-module</code>/<code>write-module</code> untuk panel <code>/admin</code>; <code>approve</code> untuk pusat persetujuan; <code>read-module</code>/<code>write-module</code> untuk modul operasional; <code>manageStaff</code>/<code>manageManagers</code>/<code>manageAccounts</code> untuk administrasi akun.</li>
+</ul>
+<div class="srcblock">
+<div class="srchead">app/Policies/UserPolicy.php</div>
+<pre class="src"><code>    public function manageStaff(User $actor, ?User $target = null): bool
+    {
+        if ($actor->role() !== Role::Manager) {
+            return false;
+        }
+
+        return $target === null || $target->role() === Role::Staff;
+    }
+...
+    public function managePlatform(User $actor): bool
+    {
+        // The dev-review AIO flag deliberately lets a flagged account into the
+        // platform console too (a recorded bend of the locked matrix for
+        // review; off by default).
+        return $actor->role() === Role::WebManager || $actor->is_aio;
+    }
+...
+    public function manageAccounts(User $actor, ?User $target = null): bool
+    {
+        if ($actor->role() !== Role::WebManager) {
+            return false;
+        }
+
+        return $target === null
+            || in_array($target->role(), [Role::Client, Role::Staff, Role::Manager], true);
+    }</code></pre>
+</div>
+<h3>5.3 Aturan kunci</h3>
+<ul>
+<li>Manager tidak dapat menyentuh akun Owner, akun Manager lain, atau Web Manager; tidak dapat memberi izin di atas levelnya sendiri (ditegakkan di <code>UserPolicy::manageStaff</code> dan pilihan sub-kelas).</li>
+<li>Owner read-only terhadap data operasional; perubahan hanya lewat persetujuan dan administrasi akun.</li>
+<li>Web Manager memegang platform; meskipun memegang write Content, permukaan <code>/admin</code> menuntut peran platform, sehingga Manager/Marketing dengan write konten tetap mendapat 403 di <code>/admin</code> (ruling R23).</li>
+<li>Setiap perubahan izin tercatat di audit log.</li>
+</ul>
+<h2>6. Situs Publik: Routing, Lokal, dan Gerbang</h2>
+<h3>6.1 Routing</h3>
+<p>Semua rute web terdefinisi di <code>routes/web.php</code> (komentar ekstensif). Kategori:</p>
+<ul>
+<li><strong>Auth</strong>: <code>GET/POST /signin</code> (rate limit 10/menit, nama rute <code>login</code>), <code>POST /logout</code>, <code>GET/POST /register</code> (rate limit 10/menit), <code>GET/POST /two-factor/enrol</code>, <code>GET/POST /two-factor/challenge</code> (masing-masing throttle sendiri), <code>GET/POST /password/awal</code>.</li>
+<li><strong>Role landing</strong>: <code>/client</code> (ClientDashboardController; 401 guest / 403 non-Client), <code>/dashboard</code> (DashboardController; Staff+Manager), <code>/owner</code> (OwnerDashboardController), <code>/admin</code> (WebDashboardController).</li>
+<li><strong>Operasional</strong> (auth + gate per aksi): <code>/events…</code> (CRUD event + kebutuhan + vendor relation), <code>/vendors…</code>, <code>/budgets…</code> (+ <code>/budgets/{budget}/pengeluaran…</code>), <code>/manager/budgets/{budget}/approve</code> (Manager+Owner setujui anggaran), <code>/inquiries…</code> (antrian order: confirm/reject/create-event/complete/notes), <code>/manager/staff…</code>, <code>/owner/managers…</code>, <code>/owner/web-manager…</code>, <code>/owner/approvals…</code> (vendor/budget/content approve+reject), <code>/owner/reports…</code> (+print/CSV), <code>/owner/audit</code>, <code>/reports…</code> (+print/CSV).</li>
+<li><strong>Workspace konten</strong>: <code>/content/{type}…</code> (catalog, promotion, testimonial, gallery, area, artikel; + placeholder stakeholder/permit).</li>
+<li><strong>Web Manager</strong>: <code>/admin/media…</code>, <code>/admin/content…</code> (+history/restore), <code>/admin/site</code>, <code>/admin/seo…</code> (robots/redirects), <code>/admin/users…</code> (+permissions/password/revoke/reactivate), <code>/admin/maintenance…</code> (cache/backup/export/mode), <code>/admin/audit</code>.</li>
+<li><strong>Publik</strong>: <code>/</code>, <code>/catalogue</code>, <code>/gallery</code>, <code>/gallery/{album}</code>, <code>/promotions</code>, <code>/testimonials</code>, <code>/about</code>, <code>/contact</code>, <code>/terms</code>, <code>/privacy</code>, <code>/permits</code>, <code>/how</code>, <code>/faq</code>, <code>/areas</code>, <code>/areas/{slug}</code>, <code>/blog</code>, <code>/blog/{slug}</code>.</li>
+<li><strong>Pilihan</strong>: <code>/set-locale/{locale}</code> (id|en, cookie), <code>/set-theme</code> (dark/light, cookie).</li>
+<li><strong>Gerbang</strong>: <code>GET /booking</code>, <code>POST /booking</code> (throttle 10), <code>GET /consultation</code>, <code>POST /consultation</code> (throttle 10).</li>
+<li><strong>Teknis SEO</strong>: <code>/sitemap.xml</code>, <code>/robots.txt</code>.</li>
+<li><strong>Media</strong>: <code>GET /media/{path}</code> dan <code>GET /storage/{path}</code> — streaming satu fungsi <code>$streamMedia</code> yang melayani dari dua basis (<code>storage/app/public</code> dan <code>storage/app/public/media</code>) dengan MIME map dan <code>Cache-Control: public, max-age=86400</code>; menolak traversal (<code>..</code>, leading <code>/</code>).</li>
+<li><strong>Demo shortcuts</strong>: <code>/staff.php</code>, <code>/manager.php</code>, <code>/owner.php</code> (redirect berdasarkan auth state).</li>
+<li><strong>Health</strong>: <code>/up</code>.</li>
+</ul>
+<h3>6.2 Lokal dan tema</h3>
+<ul>
+<li><code>LocaleMiddleware</code> (web group): membaca cookie <code>tendaroder-locale</code>; jika <code>id</code>/<code>en</code>, memanggil <code>app()-&gt;setLocale()</code>; membagikan <code>$locale</code> ke view. Toggle publik adalah tautan no-JS <code>/set-locale/{locale}</code>.</li>
+<li><code>ThemeController</code>: cookie tema dark/light; <code>?theme=dark|light</code>.</li>
+<li>Copy bilingual hidup di array <code>COPY</code> per controller (pasangan <code>id</code>/<code>en</code>); helper <code>tval()</code> memilih baris sesuai lokal; fail field menyimpan "stable rule key" agar teman Inggris bertahan saat pesan Indonesia diubah kata-katanya.</li>
+</ul>
+<h3>6.3 Gerbang booking/konsultasi</h3>
+<p>Gate adalah layar, bukan middleware: <code>GET /booking</code> tetap terbuka; controller menjawab <code>guest</code> dengan view gate (menyimpan <code>url.intended</code>), dan <code>role</code> (akun non-Client) dengan pesan khusus. <code>POST /booking</code> menolak guest dengan redirect ke sign-in, dan request authorization (StoreBookingRequest) menjawab 403 untuk non-Client.</p>
+<div class="srcblock">
+<div class="srchead">routes/web.php — set-locale, booking, consultation</div>
+<pre class="src"><code>Route::get('/set-locale/{locale}', [LocaleController::class, 'set'])
+    ->whereIn('locale', ['id', 'en'])
+    ->name('locale.set');
+
+Route::get('/booking', [BookingController::class, 'create'])->name('booking');
+
+Route::post('/booking', [BookingController::class, 'store'])
+    ->middleware('throttle:10,1,booking')
+    ->name('booking.store');
+
+Route::get('/consultation', [ConsultationController::class, 'create'])->name('consultation.create');
+
+Route::post('/consultation', [ConsultationController::class, 'store'])
+    ->middleware('throttle:10,1,consultation')
+    ->name('consultation.store');</code></pre>
+</div>
+<div class="srcblock">
+<div class="srchead">routes/web.php — $streamMedia</div>
+<pre class="src"><code>$streamMedia = static function (string $path) {
+    $path = str_replace('\\', '/', $path);
+    if (str_contains($path, '..') || str_starts_with($path, '/')) {
+        abort(404);
+    }
+
+    // Resolve against both candidate bases: app/public/{p} and
+    // app/public/media/{p} (media paths carry a leading media/media/ tail).
+    $bases = [storage_path('app/public'), storage_path('app/public/media')];
+    $real = false;
+    foreach ($bases as $base) {
+        $candidate = realpath($base.'/'.$path);
+        if ($candidate !== false && is_file($candidate) && str_starts_with($candidate, $base)) {
+            $real = $candidate;
+            break;
+        }
+    }
+
+    if ($real === false) {
+        abort(404);
+    }
+
+    $mime = [
+        'jpg' => 'image/jpeg', 'jpeg' => 'image/jpeg', 'png' => 'image/png',
+        'webp' => 'image/webp', 'gif' => 'image/gif', 'avif' => 'image/avif',
+        'svg' => 'image/svg+xml', 'ico' => 'image/x-icon', 'pdf' => 'application/pdf',
+        'woff2' => 'font/woff2', 'woff' => 'font/woff', 'ttf' => 'font/ttf',
+        'mp4' => 'video/mp4', 'webm' => 'video/webm', 'mp3' => 'audio/mpeg',
+        'wav' => 'audio/wav', 'zip' => 'application/zip', 'csv' => 'text/csv',
+    ];
+    $ext = strtolower(pathinfo($real, PATHINFO_EXTENSION));
+
+    return response()->file($real, [
+        'Content-Type' => $mime[$ext] ?? 'application/octet-stream',
+        'Cache-Control' => 'public, max-age=86400',
+    ]);
+};</code></pre>
+</div>
+<div class="srcblock">
+<div class="srchead">app/Http/Middleware/LocaleMiddleware.php</div>
+<pre class="src"><code>    public function handle(Request $request, Closure $next): Response
+    {
+        $locale = $request->cookie('tendaroder-locale');
+
+        if (in_array($locale, ['id', 'en'], true)) {
+            app()->setLocale($locale);
+        }
+
+        View::share('locale', app()->getLocale());
+
+        return $next($request);
+    }</code></pre>
+</div>
+<h2>7. Pipa Media dan Varian Tampilan</h2>
+<h3>7.1 Folder dan kapsul</h3>
+<p>Enum <code>MediaFolder</code> mendefinisikan enam folder; masing-masing memiliki kapsul resolusi (long edge) yang didefinisikan pada <code>DisplayVariant::CAPS</code>:</p>
+<table><thead><tr><th>Folder</th><th>Kapsul (piksel)</th><th>Penggunaan</th></tr></thead><tbody><tr><td><code>hero</code></td><td>1080</td><td>gambar hero beranda</td></tr><tr><td><code>katalog</code></td><td>720</td><td>foto item katalog (4:5)</td></tr><tr><td><code>og</code></td><td>1200</td><td>gambar Open Graph share</td></tr><tr><td><code>galeri</code></td><td>1080</td><td>album galeri</td></tr><tr><td><code>promo</code></td><td>1080</td><td>promo</td></tr><tr><td><code>tentang</code></td><td>1080</td><td>halaman tentang</td></tr></tbody></table>
+<h3>7.2 Varian tampilan (<code>{stem}-display.{ext}</code>)</h3>
+<ul>
+<li>Varian adalah file sibling <code>{stem}-display.{ext}</code> di folder yang sama; keberadaannya berbasis file (tanpa kolom DB).</li>
+<li>Konversi: sumber jpg/jpeg → JPEG kualitas 78; sumber png/webp → WebP kualitas 78; GIF/SVG tidak memiliki varian (fallback ke original).</li>
+<li>Skala proporsional: jika sisi panjang melebihi kapsul, kedua sisi diskalakan dengan faktor sama sehingga sisi panjang tepat di kapsul; sumber yang sudah di dalam kapsul tidak diubah; kedua dimensi di-floor ke minimal 1.</li>
+<li><code>DisplayVariant::ensure(Media)</code> mengembalikan false (tanpa error keras) saat sumber tidak dapat didekode/dienkode; <code>Media::url()</code> memilih varian bila ada, jika tidak original.</li>
+</ul>
+<h3>7.3 Kontrak URL</h3>
+<ul>
+<li><code>Media::url()</code> = <code>/media/</code> + path baris verbatim (tidak ada strip). Varian: <code>/media/media/{folder}/{stem}-display.{ext}</code>; original: <code>/media/media/{folder}/{stem}.{ext}</code>.</li>
+<li>Rute stream <code>/media/{path}</code> menyelesaikan tail terhadap root disk media (dan fallback <code>storage/app/public</code> untuk path warisan).</li>
+<li>Unggahan &amp; replace menulis varian dalam transaksi file di luar transaksi DB (kegagalan varian tidak menggagalkan simpan; dicatat log warning).</li>
+<li>Command <strong><code>media:display-variants</code></strong> melakukan backfill untuk semua baris gambar; <code>--force</code> menghapus varian lama sebelum menulis ulang.</li>
+</ul>
+<h3>7.4 Detail media</h3>
+<p>Layar detail media (<code>/admin/media/{media}</code>) menampilkan metadata, pratinjau, riwayat audit, dan tautan <strong>"Berkas asli / Original file"</strong> (original) — situs publik memakai varian terkompresi; tautan ini menuju file asli.</p>
+<div class="srcblock">
+<div class="srchead">app/Support/DisplayVariant.php — CAPS, pathFor(), ensure()</div>
+<pre class="src"><code>    public const CAPS = [
+        'hero' => 1080,
+        'katalog' => 720,
+        'og' => 1200,
+        'galeri' => 1080,
+        'promo' => 1080,
+        'tentang' => 1080,
+    ];
+
+    public static function pathFor(Media $media): string
+    {
+        return dirname($media->path)
+            .'/'
+            .pathinfo($media->path, PATHINFO_FILENAME)
+            .'-display.'
+            .self::targetExtension($media->ekstensi);
+    }
+
+    public static function ensure(Media $media): bool
+    {
+        $sourceExt = strtolower($media->ekstensi);
+
+        if (! in_array($sourceExt, ['jpg', 'jpeg', 'png', 'webp'], true)) {
+            return false;
+        }
+
+        $disk = Storage::disk('media');
+
+        // The decode is @-guarded, so a corrupt or truncated file yields false
+        // instead of a hard error; url() then falls back to the original.
+        $source = @imagecreatefromstring(@file_get_contents($disk->path($media->path)));
+
+        if ($source === false) {
+            return false;
+        }
+
+        $w = imagesx($source);
+        $h = imagesy($source);
+        $cap = self::CAPS[$media->folder->value] ?? self::CAPS['hero'];
+
+        [$targetW, $targetH] = self::targetDimensions($w, $h, $cap);
+
+        if ($targetW === $w && $targetH === $h) {
+            $canvas = $source;
+        } else {
+            $canvas = @imagecreatetruecolor($targetW, $targetH);
+
+            if ($canvas === false) {
+                imagedestroy($source);
+
+                return false;
+            }
+
+            if ($sourceExt === 'png' || $sourceExt === 'webp') {
+                imagealphablending($canvas, false);
+                imagesavealpha($canvas, true);
+            }
+
+            if (! @imagecopyresampled($canvas, $source, 0, 0, 0, 0, $targetW, $targetH, $w, $h)) {
+                imagedestroy($canvas);
+                imagedestroy($source);
+
+                return false;
+            }
+        }
+
+        $target = $disk->path(self::pathFor($media));
+
+        $ok = match ($sourceExt) {
+            'jpg', 'jpeg' => @imagejpeg($canvas, $target, 78),
+            default => @imagewebp($canvas, $target, 78),
+        };
+
+        imagedestroy($source);
+
+        if ($canvas !== $source) {
+            imagedestroy($canvas);
+        }
+
+        return $ok;
+    }</code></pre>
+</div>
+<div class="srcblock">
+<div class="srchead">app/Models/Media.php — url(), variantPath(), hasVariant(), normalizeUrl()</div>
+<pre class="src"><code>    public function url(): string
+    {
+        return $this->hasVariant() ? $this->variantUrl() : $this->originalUrl();
+    }
+
+    public function variantPath(): string
+    {
+        return DisplayVariant::pathFor($this);
+    }
+
+    public function hasVariant(): bool
+    {
+        return Storage::disk('media')->exists($this->variantPath());
+    }
+
+    private function normalizeUrl(string $path): string
+    {
+        return '/media/'.$path;
+    }</code></pre>
+</div>
+<div class="srcblock">
+<div class="srchead">app/Console/Commands/DisplayVariantsCommand.php — handle()</div>
+<pre class="src"><code>    public function handle(): int
+    {
+        $force = (bool) $this->option('force');
+        $written = 0;
+        $skipped = 0;
+        $failed = 0;
+
+        Media::query()
+            ->where('jenis', MediaKind::Gambar)
+            ->chunkById(200, function ($rows) use ($force, &$written, &$skipped, &$failed): void {
+                foreach ($rows as $media) {
+                    if ($media->hasVariant()) {
+                        if (! $force) {
+                            $skipped++;
+
+                            continue;
+                        }
+
+                        // Under --force a stale variant is removed before it is
+                        // regenerated, so ensure() always starts from scratch.
+                        Storage::disk('media')->delete($media->variantPath());
+                    }
+
+                    // A failed ensure() is counted, never raised.
+                    if (DisplayVariant::ensure($media)) {
+                        $written++;
+                    } else {
+                        $failed++;
+                    }
+                }
+            });
+
+        $this->info("{$written} varias ditulis, {$skipped} dilewati, {$failed} gagal.");
+        $this->line("{$written} variants written, {$skipped} skipped, {$failed} failed.");
+
+        return self::SUCCESS;
+    }</code></pre>
+</div>
+<div class="srcblock">
+<div class="srchead">app/Http/Controllers/WebManager/MediaController.php — store() dan replace()</div>
+<pre class="src"><code>        // The display variant is a file write like the upload itself, so it
+        // stays outside the transaction: a variant that cannot be written
+        // must not fail the store. The row keeps its original until the
+        // variant exists, and the failure is logged.
+        try {
+            DisplayVariant::ensure($media);
+        } catch (\Throwable $exception) {
+            Log::warning('Could not write the display variant for a stored media.', [
+                'media_id' => $media->getKey(),
+                'exception' => $exception->getMessage(),
+            ]);
+        }
+...
+        // A replace can change the extension, so this version's display
+        // variant may carry a different format than the previous one's. The
+        // stale variant is removed while the row still names the old format,
+        // and the new one is written after the row moves on.
+        $variant = $media->variantPath();
+
+        if ($disk->exists($variant)) {
+            $disk->delete($variant);
+        }
+...
+        // The variant rewrite follows the same policy as the store: it is a
+        // file write outside the transaction, so a failure must not fail the
+        // replace. The site falls back to the new original until the variant
+        // exists, and the failure is logged.
+        try {
+            DisplayVariant::ensure($media);
+        } catch (\Throwable $exception) {
+            Log::warning('Could not rewrite the display variant for a replaced media.', [
+                'media_id' => $media->getKey(),
+                'exception' => $exception->getMessage(),
+            ]);
+        }</code></pre>
+</div>
+<h2>8. Alur Pemesanan</h2>
+<ol>
+<li><strong>Gate</strong>: guest melihat layar gerbang (ID/EN). POST menolak guest; request authorization menolak non-Client (403).</li>
+<li><strong>Form Client</strong>: dropdown jenis acara (17 jenis), tanggal acara, lokasi, checklist paket katalog yang disetujui (nama + perkiraan total), keterangan opsional; email/telepon dibaca dari akun (tidak dari payload).</li>
+<li><strong>Transaksi atomik</strong>: <code>BookingController::store</code> (dan <code>ConsultationController::store</code>) membungkus dalam <code>DB::transaction</code>: buat <code>Order</code> (jenis, client_id, field), refresh, buat <code>OrderItem</code> per paket (membekukan nama/tier/harga contoh), dan tulis baris audit (<code>buat</code>/<code>event</code>) — semuanya commit bersama atau tidak sama sekali.</li>
+<li><strong>Redirect</strong>: ke dashboard client dengan flash <code>order_created</code> (toast menampilkan ID order); inquiry baru berstatus Diajukan.</li>
+<li><strong>Penindaklanjutan</strong>: <code>OrderController</code> (antrian <code>/inquiries</code>) — confirm, reject (dengan alasan), create-event (membuat Event dari order, menghubungkan <code>event_id</code>), complete, dan catatan internal (baris <code>ubah</code> dengan payload <code>catatan</code>).</li>
+</ol>
+<div class="srcblock">
+<div class="srchead">app/Http/Controllers/Public/BookingController.php — store()</div>
+<pre class="src"><code>        $order = DB::transaction(function () use ($booking, $client): Order {
+            $order = Order::create([
+                // The kind comes from the route the request came through, and
+                // the Client is the signed-in account: neither is ever read
+                // from the payload.
+                'jenis' => OrderKind::Pemesanan,
+                'client_id' => $client->id,
+                'jenis_acara' => JenisAcara::from((string) $booking->input('jenis_acara')),
+                'tanggal_acara' => (string) $booking->input('tanggal_acara'),
+                'lokasi' => (string) $booking->input('lokasi'),
+                'keterangan' => $booking->input('keterangan'),
+            ]);
+
+            // The status is the column's own default, and a column default is
+            // the database's: the model instance does not know it until the
+            // row is read back. The audit row carries the stored status, so
+            // the instance is refreshed before the payload is built.
+            $order->refresh();
+
+            foreach ($booking->packages() as $package) {
+                // The line freezes what the Client saw: the name, the tier and
+                // the price of the package as it stands now.
+                $order->items()->create([
+                    'catalog_package_id' => $package->id,
+                    'nama_item' => $package->item->nama,
+                    'tier' => $package->tier,
+                    'harga_contoh' => $package->harga,
+                    'jumlah' => 1,
+                ]);
+            }
+
+            // The vocabulary is closed: a creation is `buat` on the `event`
+            // entity, keyed by the order's own id.
+            AuditLogger::record($client, 'buat', 'event', $order->id, null, $this->orderPayload($order));
+
+            return $order;
+        });</code></pre>
+</div>
+<h2>9. Pelaporan dan Audit</h2>
+<h3>9.1 Laporan operasional</h3>
+<p><code>ReportController</code> (<code>/reports</code>): tiga tab (event, vendor, budgeting) berbasis data terkini; pintu masuk toggle <code>laporan</code>; gate <code>read-module</code> per modul; filter status/periode; print view (<code>/reports/print</code>) dan CSV (<code>/reports/export.csv</code>) untuk seluruh himpunan terfilter (bukan satu halaman); setiap ekspor/cetak dicatat di audit.</p>
+<h3>9.2 Laporan Owner (snapshot)</h3>
+<p><code>OwnerReportController</code> (<code>/owner/reports</code>): Owner-only (guard peran); membaca snapshot persetujuan (<code>approved_at</code> cutoff <code>?as_of=</code>), plus kolom variance terhadap data terkini; print view dan CSV serupa.</p>
+<h3>9.3 Audit log</h3>
+<ul>
+<li><code>AuditLogger::record(User, action, entity, entityId, before, after)</code> — satu-satunya jalur tulis; memvalidasi vocabular tertutup (aksi dan entitas dari konstanta <code>AuditLog</code>).</li>
+<li><code>AuditLog</code> model: override <code>update</code>/<code>performUpdate</code>/<code>delete</code>/<code>forceDelete</code>/<code>incrementOrDecrement*</code> → <code>LogicException</code>; <code>AuditLogBuilder</code> menutup operasi massal; tidak ada kolom timestamps (pakai <code>timestamp</code>).</li>
+<li>Owner: <code>/owner/audit</code> (filter aktor/entitas/periode). Web Manager: <code>/admin/audit</code> (read-only; tidak ada rute POST).</li>
+</ul>
+<h3>9.4 Snapshot persetujuan</h3>
+<p><code>ApprovalSnapshotRecorder::record(approver, entityType, entityId, dataFrozen)</code> — tulis hanya pada saat persetujuan, dalam transaksi yang sama dengan perubahan status. Snapshot immutable (override update/delete). Entity types: <code>budget</code>, <code>event_vendor</code>, <code>content</code>. Laporan Owner membaca snapshot.</p>
+<div class="srcblock">
+<div class="srchead">app/Audit/AuditLogger.php — record()</div>
+<pre class="src"><code>    public static function record(
+        User $actor,
+        string $action,
+        string $entity,
+        ?int $entityId = null,
+        ?array $before = null,
+        ?array $after = null,
+    ): AuditLog {
+        if (! in_array($action, AuditLog::ACTIONS, true)) {
+            throw new InvalidArgumentException("Unknown audit action [{$action}].");
+        }
+
+        if (! in_array($entity, AuditLog::ENTITIES, true)) {
+            throw new InvalidArgumentException("Unknown audit entity [{$entity}].");
+        }
+
+        return AuditLog::create([
+            'timestamp' => now(),
+            'actor_id' => $actor->getKey(),
+            'actor_role' => $actor->role()->value,
+            'action' => $action,
+            'entity' => $entity,
+            'entity_id' => $entityId,
+            'before_value' => $before,
+            'after_value' => $after,
+        ]);
+    }</code></pre>
+</div>
+<div class="srcblock">
+<div class="srchead">app/Approvals/ApprovalSnapshotRecorder.php — record()</div>
+<pre class="src"><code>    public const ENTITY_TYPES = ['budget', 'event_vendor', 'content'];
+
+    public static function record(User $approver, string $entityType, int $entityId, array $dataFrozen): ApprovalSnapshot
+    {
+        if (! in_array($entityType, self::ENTITY_TYPES, true)) {
+            throw new InvalidArgumentException("Unknown snapshot entity type [{$entityType}].");
+        }
+
+        return ApprovalSnapshot::create([
+            'entity_type' => $entityType,
+            'entity_id' => $entityId,
+            'data_frozen' => $dataFrozen,
+            'approved_at' => now(),
+            'approved_by' => $approver->getKey(),
+        ]);
+    }</code></pre>
+</div>
+<div class="srcblock">
+<div class="srchead">app/Http/Controllers/Reports/Data/OwnerBudgetReport.php — frozenRows() dan latest()</div>
+<pre class="src"><code>    public function frozenRows(): array
+    {
+        $rows = [];
+
+        foreach ($this->latest() as $snapshot) {
+            $frozen = Snapshot::frozen($snapshot, self::DEFAULTS);
+
+            if ($this->filters->event !== null && $this->eventId($snapshot, $frozen) !== $this->filters->event) {
+                continue;
+            }
+
+            $rows[] = [
+                'snapshot' => $snapshot,
+                'event' => $this->eventName($snapshot, $frozen),
+                'name' => (string) $frozen['nama_anggaran'],
+            ];
+        }
+
+        usort($rows, static fn (array $a, array $b): int => [$a['event'], $a['name'], $a['snapshot']->entity_id]
+            <=> [$b['event'], $b['name'], $b['snapshot']->entity_id]);
+
+        return array_map(static fn (array $row): ApprovalSnapshot => $row['snapshot'], $rows);
+    }
+
+    private function latest(): array
+    {
+        return $this->latest ??= Snapshot::latestPerEntity('budget', $this->asOf);
+    }</code></pre>
+</div>
+<h2>10. Deployment: Bundle cPanel Merged-Root</h2>
+<h3>10.1 Struktur bundle</h3>
+<p><code>scripts/build-cpanel-bundle.sh</code> merakit <code>deploy/cpanel-root/</code> (dan zip <code>deploy/Tendaroder-cpanel-ROOT.zip</code>):</p>
+<ul>
+<li>Semua kode aplikasi (app, bootstrap, config, routes, resources, database, lang, tests) minus artefak dev/docs.</li>
+<li>Aset publik dipindah ke root (<code>build/</code>, <code>img/</code>, <code>favicon.*</code>, index.php) — <strong>merged root</strong>: document root = root akun (tanpa subfolder <code>public/</code>).</li>
+<li><code>vendor/</code> penuh; <code>storage/app/public/</code> berisi media demo (tanpa symlink).</li>
+<li><code>.htaccess</code> root (menolak <code>.env</code>, <code>.git</code>, <code>*.sql</code>, <code>composer.*</code>, <code>vendor/</code>, <code>node_modules/</code>, private <code>storage/(framework|logs)/</code>) dan <code>.htaccess</code> storage (menolak semua kecuali <code>app/public</code>).</li>
+<li><code>install.php</code> one-shot + <code>database/dumps/install.sql</code> (dump plain-SQL).</li>
+<li><code>.env.example</code> saja — bundle <strong>tidak pernah membawa <code>.env</code> dev</strong> (aturan deploy).</li>
+</ul>
+<h3>10.2 Urutan deploy</h3>
+<ol>
+<li><strong>Backup</strong> database live.</li>
+<li><strong>Hapus folder media lama single-tree</strong> <code>{hero, katalog, og}</code> di <code>storage/app/public</code> bila ada — folder ini menyimpan original berukuran besar (mis. 14 MB); jika tidak dihapus, situs akan menyajikan original alih-alih varian tampilan.</li>
+<li><strong>Extract</strong> bundle di root akun.</li>
+<li><strong>Jalankan <code>install.php</code></strong> sekali: isi kredensial MySQL, impor SQL, tulis <code>DB_*</code> ke <code>.env</code>, lalu hapus diri sendiri.</li>
+<li>Pilih PHP 8.3+, aktifkan HTTPS, verifikasi (per <code>.htaccess</code>, media, login per peran).</li>
+</ol>
+<p>Catatan penting: jangan deploy <code>.env</code> dev (berisi URL ngrok, <code>APP_DEBUG</code> lokal, kredensial DB lokal, dan <code>DEMO_AUTO_LOGIN</code>); bundle menyediakan <code>.env.example</code> dan installer menulis nilai host asli. Akun dev (<code>prames…</code> AIO) dan seeder demo harus dihapus/nonaktifkan sebelum go-live.</p>
+<div class="srcblock">
+<div class="srchead">scripts/build-cpanel-bundle.sh — EXCLUDES, mysqldump, .env.example</div>
+<pre class="src"><code>EXCLUDES=(
+  --exclude=.git
+  --exclude=node_modules
+  --exclude=.env
+  --exclude=Tendaroder.zip
+  --exclude=vendor.zip
+  --exclude=docs
+  --exclude=.superpowers
+  --exclude=deploy
+  --exclude=storage/logs
+  --exclude=storage/app/*            # re-add only public below
+  --exclude=storage/framework/cache/data
+  --exclude=.cache
+  --exclude=vendor/vendor
+  --exclude=/public                  # merged root: assets already moved up
+  # --- dev/config/docs bloat (review F4) ---
+  --exclude=concept
+  --exclude=/Report.md
+  --exclude=/AGENTS.md
+  --exclude=/Pamphlet.md
+  --exclude=/PRODUCT.md
+  --exclude=/package.json
+  --exclude=/package-lock.json
+  --exclude=/vite.config.js
+  --exclude=/phpunit.xml
+  --exclude=tests
+  --exclude=scripts
+  --exclude=/README.md
+)
+...
+export MYSQL_PWD="$(grep -E '^DB_PASSWORD=' "$ROOT/.env" | head -1 | cut -d= -f2-)"
+DBUSER="$(grep -E '^DB_USERNAME=' "$ROOT/.env" | head -1 | cut -d= -f2-)"
+mysqldump --no-tablespaces --single-transaction --default-character-set=utf8mb4 \
+  -u "$DBUSER" -h 127.0.0.1 -P 3306 "$DB_NAME" > "$DEST/database/dumps/install.sql"
+...
+# 8) config template only: the bundle ships .env.example, never the repo .env
+cp "$ROOT/.env.example" "$DEST/.env.example"</code></pre>
+</div>
+<div class="srcblock">
+<div class="srchead">deploy/install.php — envWrite() dan PDO connect/import</div>
+<pre class="src"><code>function envWrite(string $file, array $env): void {
+    $out = '';
+    foreach (file($file, FILE_IGNORE_NEW_LINES) as $line) {
+        $line = rtrim($line);
+        if ($line === '' || str_starts_with(trim($line), '#') || !str_contains($line, '=')) {
+            $out .= $line . "\n";
+            continue;
+        }
+        [$k] = explode('=', $line, 2);
+        $k = trim($k);
+        $out .= isset($env[$k]) ? $k . '=' . $env[$k] . "\n" : $line . "\n";
+        unset($env[$k]);
+    }
+    foreach ($env as $k => $v) $out .= $k . '=' . $v . "\n";
+    file_put_contents($file, $out);
+}
+...
+    if (!$errors) {
+        try {
+            // connect server-level first so we can create the database if needed
+            $pdo = new PDO("mysql:host=$host;port=$port;charset=utf8mb4", $user, $pass, [
+                PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION,
+                PDO::ATTR_TIMEOUT => 10,
+            ]);
+            $pdo->exec("CREATE DATABASE IF NOT EXISTS `" . str_replace('`', '', $name) . "` CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci");
+            $pdo->exec("USE `" . str_replace('`', '', $name) . "`");
+        } catch (Throwable $e) {
+            $errors[] = 'Connection failed: ' . $e->getMessage();
+        }
+    }
+
+    if (!$errors && is_file($SQL_FILE)) {
+        try {
+            $sql = file_get_contents($SQL_FILE);
+            // Execute the dump in one call, exactly as phpMyAdmin would —
+            // the dump's own SET FOREIGN_KEY_CHECKS=0 preamble then applies.
+            $pdo->exec($sql);
+            $applied = 1;
+        } catch (Throwable $e) {
+            $errors[] = 'Import failed: ' . $e->getMessage();
+        }
+    }</code></pre>
+</div>
+<div class="srcblock">
+<div class="srchead">deploy/cpanel-root-htaccess.txt — blok deny</div>
+<pre class="src"><code>    # Deny sensitive paths outright.
+    RewriteRule ^\.env$ - [F,L]
+    RewriteRule ^\.env\..+$ - [F,L]
+    RewriteRule ^\.git(/|$) - [F,L]
+    RewriteRule \.sql$ - [F,L]
+    RewriteRule ^composer\.(json|lock)$ - [F,L]
+    RewriteRule ^(vendor|node_modules|scripts)/ - [F,L]
+    RewriteRule ^storage/(framework|logs)/ - [F,L]
+    RewriteRule ^storage/\.htaccess$ - [F,L]
+    RewriteRule ^artisan$ - [F,L]
+    RewriteRule ^database/dumps/ - [F,L]
+    RewriteRule ^(app|bootstrap|config|database|lang|resources|routes|tests|concept)/ - [F,L]
+
+&lt;FilesMatch "^(\.env|\.env\..+|.*\.sql|composer\.(json|lock))$"&gt;
+    Require all denied
+&lt;/FilesMatch&gt;</code></pre>
+</div>
+<h2>11. Build dan Pengujian</h2>
+<ul>
+<li><strong>Aset</strong>: <code>npm run build</code> (Vite) → <code>public/build/</code>.</li>
+<li><strong>Tes</strong>: <code>php artisan test</code> (PHPUnit 12). Jumlah: 1030 pass / 4 skipped (2026-11-07). Cakupan mencakup role matrix, audit, budget, media/display variant, 2FA, session security, content, deployment-related behavior.</li>
+<li><strong>Format</strong>: <code>vendor/bin/pint</code> (Laravel Pint).</li>
+<li><strong>Migrasi/seeding</strong>: <code>php artisan migrate --force</code>; seeder demo (<code>DemoOperationalSeeder</code>, <code>DemoPublicSeeder</code>) dijalankan pada DB preview (<code>DB_DATABASE=test_preview_main</code>); <code>DemoSeeder</code> adalah versi legacy.</li>
+</ul>
+<div class="srcblock">
+<div class="srchead">package.json — scripts</div>
+<pre class="src"><code>    "scripts": {
+        "build": "vite build",
+        "dev": "vite"
+    },</code></pre>
+</div>
+<h2>12. Catatan Keamanan</h2>
+<ul>
+<li><strong>CSRF</strong>: Laravel default; semua form POST memakai token CSRF.</li>
+<li><strong>Validasi</strong>: form request per aksi; payload tidak pernah bisa mengatur kolom governance (status/disetujui/pembuat) atau kredensial (kolom <code>is_aio</code>, <code>two_factor_secret</code>, <code>harus_ganti_password</code> tidak fillable).</li>
+<li><strong>Rate limiting</strong>: sign-in 10/menit/IP; register 10/menit; booking/consultation 10/menit; 2FA 5 tebakan/menit per (IP, akun) + backstop 20/menit per akun; pesan 429 bilingual.</li>
+<li><strong>Password</strong>: hashing bcrypt (BCRYPT_ROUNDS=12) via cast <code>hashed</code>; sesi database; <code>SESSION_SECURE_COOKIE</code>; tanpa fitur lupa password email (reset hanya oleh Web Manager).</li>
+<li><strong>Sesi</strong>: database driver; perpanjangan; pemutusan saat akun dinonaktifkan (<code>EnsureAccountIsActive</code> membaca status ulang per permintaan); idle timeout Web Manager 30 menit (<code>EnforceIdleTimeout</code>); regenerasi session id saat login.</li>
+<li><strong>2FA</strong>: secret dienkripsi at rest (<code>encrypted</code> cast); enrolmen menghasilkan secret di halaman milik Web Manager; challenge rate-limited; pending state hanya menyimpan id pengguna.</li>
+<li><strong>Security headers</strong> (global <code>SecurityHeaders</code>): <code>X-Content-Type-Options: nosniff</code>, <code>X-Frame-Options: SAMEORIGIN</code>, <code>Referrer-Policy: strict-origin-when-cross-origin</code>, <code>Permissions-Policy: geolocation=(), microphone=(), camera=()</code>.</li>
+<li><strong>Media streaming</strong>: traversal ditolak; MIME map tertutup; cache publik 86400 dtk.</li>
+<li><strong>Imutabilitas</strong>: audit logs dan approval snapshots menolak mutasi di tingkat model/builder.</li>
+<li><strong>Maintenance mode</strong>: berbasis <code>site_settings</code> (bukan <code>php artisan down</code>); akun masuk tetap dapat mengakses untuk mematikannya.</li>
+</ul>
+<h2>13. Pipeline Middleware dan Urutan Eksekusi</h2>
+<p>Pipeline dimulai dari <code>bootstrap/app.php</code>. Urutan efektif untuk permintaan web:</p>
+<ol>
+<li><strong>Global (<code>$middleware-&gt;append</code>)</strong> — berjalan untuk setiap respons, termasuk jalur yang tidak cocok rute:</li>
+</ol>
+<ul>
+<li><code>RedirectOldSite</code> — 301 untuk URL situs lama (GET/HEAD saja; path dengan ekstensi dan path terpesan dilewati; map dibaca dari cache).</li>
+<li><code>SecurityHeaders</code> — menyetel header keamanan pada setiap respons.</li>
+</ul>
+<ol>
+<li><strong>Web group (<code>$middleware-&gt;web(append: …)</code>)</strong> — ditambahkan setelah middleware bawaan Laravel (mulai sesi, decrypt cookie, Substitusi Binding, dsb.), dalam urutan:</li>
+</ol>
+<ul>
+<li><code>EnsureSiteIsNotUnderMaintenance</code> — blok tamu saat mode pemeliharaan aktif; akun masuk dan jalur <code>signin</code>/<code>two-factor/*</code>/<code>up</code>/<code>storage/*</code>/<code>build/*</code>/<code>favicon.ico</code> tetap terbuka.</li>
+<li><code>EnsureAccountIsActive</code> — baca ulang status akun dari DB per permintaan; akun nonaktif diakhiri sesinya.</li>
+<li><code>EnforceIdleTimeout</code> — khusus Web Manager: sesi berakhir setelah 30 menit tanpa aktivitas (<code>TIMEOUT_SECONDS = 1800</code>; kunci <code>last_activity_at</code> di payload sesi).</li>
+<li><code>ForceInitialPasswordChange</code> — akun berflag <code>harus_ganti_password</code> diarahkan ke <code>/password/awal</code>; rute <code>password.awal.*</code>, <code>logout</code>, <code>two-factor.*</code> dikecualikan.</li>
+<li><code>LocaleMiddleware</code> — terapkan cookie <code>tendaroder-locale</code>; bagikan <code>$locale</code> ke view.</li>
+</ul>
+<p>Catatan urutan: maintenance dijalankan setelah sesi mulai (agar mode dapat dimatikan dari <code>/admin/maintenance</code>); <code>EnsureAccountIsActive</code> dijalankan sebelum <code>EnforceIdleTimeout</code> dan <code>ForceInitialPasswordChange</code>.</p>
+<div class="srcblock">
+<div class="srchead">bootstrap/app.php — withMiddleware()</div>
+<pre class="src"><code>    ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->trustProxies(
+            at: '*',
+            headers: Request::HEADER_X_FORWARDED_FOR
+                | Request::HEADER_X_FORWARDED_HOST
+                | Request::HEADER_X_FORWARDED_PROTO
+                | Request::HEADER_X_FORWARDED_PORT,
+        );
+
+        // Maintenance → account-status → forced password change (urutan web).
+        $middleware->web(append: [
+            EnsureSiteIsNotUnderMaintenance::class,
+            EnsureAccountIsActive::class,
+            EnforceIdleTimeout::class,
+            ForceInitialPasswordChange::class,
+        ]);
+
+        // Global: old-site redirect and security headers on every response.
+        $middleware->append(RedirectOldSite::class);
+        $middleware->append(SecurityHeaders::class);
+
+        // Lokal dibaca dari cookie, jadi hidup di grup web (setelah sesi).
+        $middleware->web(append: [
+            LocaleMiddleware::class,
+        ]);
+    })</code></pre>
+</div>
+<h2>14. Kamus Data Terperinci</h2>
+<h3>14.1 <code>users</code> (+) kolom tambahan</h3>
+<table><thead><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>id</code></td><td>bigint PK</td><td>—</td></tr><tr><td><code>nama</code></td><td>string</td><td>nama tampilan</td></tr><tr><td><code>email</code></td><td>string unique</td><td>akun</td></tr><tr><td><code>telepon</code></td><td>string unique</td><td>kontak</td></tr><tr><td><code>password</code></td><td>string</td><td>hash bcrypt (cast <code>hashed</code>)</td></tr><tr><td><code>two_factor_secret</code></td><td>text nullable</td><td>secret 2FA terenkripsi (cast <code>encrypted</code>)</td></tr><tr><td><code>two_factor_confirmed_at</code></td><td>timestamp nullable</td><td>menandai enrolmen selesai</td></tr><tr><td><code>peran</code></td><td>enum</td><td>client/staff/manager/owner/web_manager</td></tr><tr><td><code>status</code></td><td>enum</td><td>aktif/nonaktif</td></tr><tr><td><code>harus_ganti_password</code></td><td>boolean</td><td>flag kata sandi awal</td></tr><tr><td><code>is_aio</code></td><td>boolean</td><td>flag dev review (off default, bukan fillable)</td></tr><tr><td><code>sub_kelas_staff</code></td><td>enum nullable</td><td>admin_event/keuangan/vendor/marketing</td></tr><tr><td><code>izin_modul</code></td><td>json nullable</td><td>toggle per modul</td></tr><tr><td><code>created_at</code>/<code>updated_at</code></td><td>timestamp</td><td>—</td></tr></tbody></table>
+<h3>14.2 <code>orders</code> dan <code>order_items</code></h3>
+<table><thead><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>jenis</code></td><td>enum</td><td>pemesanan/konsultasi</td></tr><tr><td><code>client_id</code></td><td>FK users</td><td>pemilik order</td></tr><tr><td><code>status</code></td><td>enum</td><td>Diajukan/Dikonfirmasi/Ditolak/Selesai</td></tr><tr><td><code>jenis_acara</code>, <code>tanggal_acara</code>, <code>lokasi</code></td><td>enum/date/string</td><td>fakta booking (nullable)</td></tr><tr><td><code>topik</code>, <code>preferensi_waktu</code></td><td>string</td><td>fakta konsultasi (nullable)</td></tr><tr><td><code>keterangan</code></td><td>text</td><td>informasi tambahan</td></tr><tr><td><code>alasan_penolakan</code></td><td>text</td><td>alasan tolak</td></tr><tr><td><code>event_id</code></td><td>FK events nullable</td><td>event hasil "Buat Event"</td></tr></tbody></table>
+<p><code>order_items</code>: <code>order_id</code> (FK cascade), <code>catalog_package_id</code> (nullable), <code>nama_item</code>, <code>tier</code>, <code>harga_contoh</code>, <code>jumlah</code>.</p>
+<h3>14.3 <code>media</code></h3>
+<table><thead><tr><th>Kolom</th><th>Tipe</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>path</code></td><td>string unique</td><td><code>media/{folder}/{ulid}.{ext}</code></td></tr><tr><td><code>disk</code></td><td>string</td><td><code>media</code></td></tr><tr><td><code>mime_type</code>, <code>ekstensi</code>, <code>ukuran</code></td><td>string/string/bigint</td><td>fakta berkas</td></tr><tr><td><code>jenis</code></td><td>enum</td><td>gambar/video/dokumen</td></tr><tr><td><code>folder</code></td><td>enum</td><td>hero/katalog/galeri/promo/og/tentang</td></tr><tr><td><code>alt_text</code></td><td>string</td><td>teks alternatif</td></tr><tr><td><code>label_contoh</code></td><td>boolean</td><td>default true</td></tr><tr><td><code>lebar</code>, <code>tinggi</code></td><td>unsigned int</td><td>dimensi</td></tr><tr><td><code>diunggah_oleh</code></td><td>FK users</td><td>pengunggah</td></tr></tbody></table>
+<h3>14.4 <code>audit_logs</code> dan <code>approval_snapshots</code></h3>
+<p><code>audit_logs</code>: <code>timestamp</code>, <code>actor_id</code> (FK users), <code>actor_role</code>, <code>action</code> (12 nilai), <code>entity</code> (7 nilai), <code>entity_id</code>, <code>before_value</code>/<code>after_value</code> (JSON).</p>
+<p><code>approval_snapshots</code>: <code>entity_type</code> ('budget'/'event_vendor'/'content'), <code>entity_id</code> (tanpa FK), <code>data_frozen</code> (JSON), <code>approved_at</code>, <code>approved_by</code> (FK users restrict).</p>
+<h3>14.5 Relasi utama (ringkas)</h3>
+<ul>
+<li><code>events</code> 1—N <code>kebutuhan_events</code>; 1—N <code>budget_events</code>; N—N <code>vendors</code> melalui <code>event_vendors</code> (dengan <code>kebutuhan_event_id</code>).</li>
+<li><code>budget_events</code> 1—N <code>pengeluaran</code>.</li>
+<li><code>orders</code> 1—N <code>order_items</code>; N—1 <code>events</code> (setelah konversi).</li>
+<li><code>konten_situs</code> self-referensi (<code>parent_id</code>) untuk hierarki area; N—1 <code>events</code> (studi kasus); N—1 <code>media</code> (hero/OG).</li>
+<li><code>gallery_albums</code> N—N <code>media</code> melalui <code>gallery_album_media</code> (<code>urutan</code> = sampul).</li>
+<li><code>catalog_items</code> 1—N <code>catalog_packages</code>.</li>
+<li><code>media</code> 1—N skema konten (katalog, album, konten_situs) via <code>media_id</code>.</li>
+</ul>
+<h2>15. Perbedaan Spesifikasi vs Implementasi</h2>
+<p>Catatan penyimpangan/perkembangan antara spesifikasi (<code>concept/</code>) dan implementasi terkini:</p>
+<ul>
+<li><strong>Framework</strong>: spesifikasi awal menyebut Laravel 12; kode memakai <strong>Laravel 13</strong> (v13.38.0) dengan PHP ≥ 8.3.</li>
+<li><strong>Tier katalog</strong>: spesifikasi/lama memakai tier tetap Basic/Standard/Premium; keputusan pengguna 2026-11-05 mengubahnya — <strong>ukuran adalah tier</strong> (mis. 4×6, 6×12, 10×20), kolom <code>tier</code> menjadi string, dan ditambahkan <code>harga_m2</code> (Konvensional 45k, Serut 55k, Transparan 80k).</li>
+<li><strong>Email akun utama demo</strong>: <code>@tendaroder.test</code> → <code>@tendaroderindonesia.my.id</code> (owner/manager/web manager); seeder <code>DemoOperationalSeeder</code> memiliki <code>reconcileLegacyEmails()</code> untuk memigrasi email lama.</li>
+<li><strong>Rahasia 2FA demo</strong>: dokumen lama mencetak secret TOTP tetap; implementasi sekarang genera secret pada enrolmen pertama (tidak ada secret tetap).</li>
+<li><strong>Laporan</strong>: toggle <code>laporan</code> menjadi pintu masuk permukaan laporan (mengoreksi drift spesifikasi <code>02:89</code> yang hanya mengandalkan baca modul).</li>
+<li><strong>Backdoor dev</strong>: akun <code>prames…</code> (AIO, <code>is_aio=1</code>) hadir hanya pada dump deploy; bukan bagian matriks izin normal dan harus dihapus sebelum produksi.</li>
+</ul>
+<h2>16. Inventaris Pengujian dan Perintah Konsol</h2>
+<h3>16.1 Suite pengujian</h3>
+<p>PHPUnit (1030 pass / 4 skipped, 2026-11-07). Topik utama:</p>
+<ul>
+<li><strong>Authz</strong>: <code>RoleMatrixTest</code> — matriks peran×modul.</li>
+<li><strong>Auth</strong>: <code>LoginTest</code>, <code>RegisterTest</code>, <code>TwoFactorTest</code>, <code>SessionSecurityTest</code>, <code>AccountCreationBackstopTest</code>.</li>
+<li><strong>Audit</strong>: <code>AuditLoggerTest</code> — vocabular tertutup, append-only.</li>
+<li><strong>Budget</strong>: <code>BudgetCalculationsTest</code>, <code>BudgetPlanTest</code>, <code>BudgetReportTest</code>, <code>BudgetSchemaTest</code>, <code>PengeluaranTest</code>, <code>EventBudgetTabTest</code>.</li>
+<li><strong>Event/Vendor</strong>: <code>EventDomainTest</code>, <code>EventFormTest</code>, <code>EventDetailTest</code>, <code>EventDeleteTest</code>, <code>EventVendorTest</code>.</li>
+<li><strong>Client</strong>: <code>ClientDashboardTest</code> — scoping per client.</li>
+<li><strong>Content</strong>: <code>ContentControllerTest</code>, <code>LinkSweepTest</code>.</li>
+<li><strong>Media</strong>: <code>MediaLibraryTest</code>, <code>MediaUploadTest</code>, <code>DisplayVariantTest</code>, <code>Console/DisplayVariantsCommandTest</code>.</li>
+<li><strong>Lainnya</strong>: <code>DemoLoginTest</code>, <code>DashboardTest</code>, <code>CreateOwnerCommandTest</code>, dll.</li>
+</ul>
+<div class="srcblock">
+<div class="srchead">tests/Feature/Media/DisplayVariantTest.php — test_the_url_prefers_the_variant_when_one_exists</div>
+<pre class="src"><code>    public function test_the_url_prefers_the_variant_when_one_exists(): void
+    {
+        $media = $this->rowWithImage(MediaFolder::Katalog, 2000, 1500);
+
+        $this->assertTrue(DisplayVariant::ensure($media));
+
+        $this->assertNotSame($media->originalUrl(), $media->url());
+        $this->assertStringEndsWith('-display.jpg', $media->url());
+        $this->assertStringContainsString('/media/katalog/', $media->url());
+        // The original is still reachable at its own URL.
+        $this->assertStringNotContainsString('-display', $media->originalUrl());
+    }</code></pre>
+</div>
+<h3>16.2 Perintah konsol</h3>
+<table><thead><tr><th>Perintah</th><th>Kegunaan</th></tr></thead><tbody><tr><td><code>php artisan media:display-variants</code></td><td>Backfill varian tampilan; <code>--force</code> menulis ulang</td></tr><tr><td><code>php artisan db:seed --class=DemoOperationalSeeder</code></td><td>Data operasional demo</td></tr><tr><td><code>php artisan db:seed --class=DemoPublicSeeder</code></td><td>Data publik demo</td></tr><tr><td><code>php artisan db:seed --class=DemoSeeder</code></td><td>Seeder legacy (referensi <code>PackageTier</code> yang tidak lagi ada)</td></tr><tr><td><code>php artisan create:owner</code></td><td>Membuat akun Owner pertama</td></tr></tbody></table>
+<h3>16.3 Skrip composer</h3>
+<ul>
+<li><code>composer setup</code> — install, <code>.env</code>, key, migrate, npm build.</li>
+<li><code>composer test</code> — <code>php artisan config:clear</code> + <code>php artisan test</code>.</li>
+<li><code>composer dev</code> — <code>php artisan dev</code>.</li>
+<li><code>vendor/bin/pint</code> — format kode.</li>
+</ul>
+<h3>16.4 Daftar periksa verifikasi deploy</h3>
+<ol>
+<li><code>https://domain/</code> menampilkan situs ber-gaya (bukan judul Laravel).</li>
+<li><code>/signin</code> menampilkan formulir.</li>
+<li>Gambar media dimuat (contoh: <code>/media/media/hero/…</code>) — pastikan yang dimuat adalah varian (ukuran kecil), bukan original.</li>
+<li><code>/.env</code> menolak akses (403/404).</li>
+<li>Login per peran; backup + ekspor berfungsi.</li>
+<li><code>php artisan about</code> (bila shell tersedia) menunjukkan <code>Environment: production</code>.</li>
+</ol>
+<h2>17. Variabel Lingkungan</h2>
+<p>Variabel utama (<code>.env.example</code>):</p>
+<table><thead><tr><th>Variabel</th><th>Nilai/template</th><th>Keterangan</th></tr></thead><tbody><tr><td><code>APP_NAME</code></td><td><code>PT Tenda Roder Indonesia</code></td><td>nama aplikasi</td></tr><tr><td><code>APP_ENV</code></td><td><code>production</code></td><td>lingkungan</td></tr><tr><td><code>APP_KEY</code></td><td>(diisi installer)</td><td>kunci aplikasi</td></tr><tr><td><code>APP_DEBUG</code></td><td><code>false</code></td><td>jangan true di produksi</td></tr><tr><td><code>APP_URL</code></td><td><code>https://…</code></td><td>kanonikal</td></tr><tr><td><code>APP_LOCALE</code> / <code>APP_FALLBACK_LOCALE</code></td><td><code>id</code> / <code>en</code></td><td>bahasa default</td></tr><tr><td><code>APP_DEMO</code></td><td><code>false</code> (default)</td><td>label "contoh" pada mode demo</td></tr><tr><td><code>DB_CONNECTION/DB_HOST/DB_PORT/DB_DATABASE/DB_USERNAME/DB_PASSWORD</code></td><td>mysql/…</td><td>kredensial host</td></tr><tr><td><code>SESSION_DRIVER</code></td><td><code>database</code></td><td>sesi database</td></tr><tr><td><code>CACHE_STORE</code></td><td><code>database</code></td><td>cache database</td></tr><tr><td><code>QUEUE_CONNECTION</code></td><td><code>database</code></td><td>antrian database</td></tr><tr><td><code>SESSION_LIFETIME</code></td><td><code>120</code></td><td>menit</td></tr><tr><td><code>SESSION_SECURE_COOKIE</code></td><td><code>true</code></td><td>HTTPS</td></tr><tr><td><code>MAIL_MAILER</code></td><td><code>log</code></td><td>mail log (sementara)</td></tr><tr><td><code>BCRYPT_ROUNDS</code></td><td><code>12</code></td><td>iterasi bcrypt</td></tr></tbody></table>
+<h2>18. Integrasi CI dan Toolchain</h2>
+<ul>
+<li><strong>Git</strong>: repositori Git lokal; cabang kerja <code>main</code>; alur mengikuti aturan proyek (tidak push otomatis dari sesi dokumentasi).</li>
+<li><strong>GitLab CI</strong>: <code>.gitlab-ci.yml</code> menyiapkan SAST (keamanan aplikasi statis) — disiapkan sebagai langkah lanjutan.</li>
+<li><strong>Composer scripts</strong>: <code>setup</code>, <code>dev</code>, <code>test</code> (menjalankan <code>php artisan config:clear</code> lalu <code>php artisan test</code>); <code>vendor/bin/pint</code> untuk format.</li>
+<li><strong>Vite</strong>: <code>vite.config.js</code>; <code>npm run build</code> menghasilkan aset di <code>public/build/</code>.</li>
+</ul>
+<h2>19. Inventaris Controller</h2>
+<table><thead><tr><th>Area</th><th>Controller</th><th>Tanggung jawab utama</th></tr></thead><tbody><tr><td>Auth</td><td><code>LoginController</code>, <code>RegisterController</code>, <code>TwoFactorController</code>, <code>InitialPasswordController</code></td><td>masuk/daftar, 2FA, ganti password awal</td></tr><tr><td>Publik</td><td><code>HomeController</code>, <code>CatalogueController</code>, <code>GalleryController</code>, <code>PromotionController</code>, <code>TestimonialController</code>, <code>AreaController</code>, <code>BlogController</code>, <code>PageController</code>, <code>SitemapController</code>, <code>BookingController</code>, <code>ConsultationController</code></td><td>situs publik, gerbang, SEO teknis</td></tr><tr><td>Client</td><td><code>ClientDashboardController</code></td><td>dashboard client (scoping per client)</td></tr><tr><td>Dashboard</td><td><code>DashboardController</code></td><td>dashboard Staff/Manager</td></tr><tr><td>Event</td><td><code>EventController</code></td><td>CRUD event + kebutuhan</td></tr><tr><td>Vendor</td><td><code>VendorController</code>, <code>EventVendorController</code></td><td>CRUD vendor + relasi</td></tr><tr><td>Budget</td><td><code>BudgetController</code>, <code>PengeluaranController</code></td><td>anggaran + pengeluaran + approve Manager</td></tr><tr><td>Order</td><td><code>OrderController</code></td><td>antrian inquiry (confirm/reject/create-event/complete/notes)</td></tr><tr><td>Content</td><td><code>ContentController</code></td><td>workspace usulan konten</td></tr><tr><td>Manager</td><td><code>StaffController</code></td><td>kelola akun staff</td></tr><tr><td>Owner</td><td><code>OwnerDashboardController</code>, <code>ApprovalController</code>, <code>ManagerController</code>, <code>WebManagerController</code></td><td>ringkasan, persetujuan, kelola Manager/Web Manager</td></tr><tr><td>Reports</td><td><code>ReportController</code>, <code>OwnerReportController</code>, <code>AuditLogController</code></td><td>laporan, print/CSV, audit</td></tr><tr><td>Web Manager</td><td><code>DashboardController</code>, <code>MediaController</code>, <code>ContentController</code>, <code>SiteSettingController</code>, <code>SeoController</code>, <code>UserController</code>, <code>MaintenanceController</code>, <code>AuditController</code></td><td>platform</td></tr><tr><td>Preferensi</td><td><code>LocaleController</code>, <code>ThemeController</code></td><td>bahasa/tema</td></tr></tbody></table>
+<h2>20. Kamus Data Tambahan</h2>
+<h3>20.1 <code>events</code>, <code>kebutuhan_events</code>, <code>vendors</code>, <code>event_vendors</code></h3>
+<p><code>events</code>: <code>nama_event</code> (string), <code>tanggal_event</code> (date, index), <code>lokasi</code> (string), <code>deskripsi</code> (text), <code>status_event</code> (enum), <code>client_id</code> (FK users nullable, nullOnDelete), softDeletes.</p>
+<p><code>kebutuhan_events</code>: <code>event_id</code> (FK events, cascade), <code>nama_kebutuhan</code> (string), <code>jumlah</code> (unsignedInteger), <code>harga</code> (unsignedBigInteger), softDeletes.</p>
+<p><code>vendors</code>: <code>nama_vendor</code> (string), <code>jenis_vendor</code> (string), <code>alamat</code> (text), <code>kontak</code> (string), <code>status_vendor</code> (enum, index), softDeletes.</p>
+<p><code>event_vendors</code>: <code>event_id</code>, <code>vendor_id</code>, <code>kebutuhan_event_id</code> (tiga FK restrict), <code>status_vendor</code> (enum, default Menunggu Persetujuan), <code>alasan_penolakan</code> (text), softDeletes.</p>
+<h3>20.2 <code>budget_events</code>, <code>pengeluaran</code></h3>
+<p><code>budget_events</code>: <code>event_id</code> (FK cascade), <code>nama_anggaran</code>, <code>kategori_biaya</code>, <code>anggaran</code> (unsignedBigInteger), <code>keterangan</code> (text), <code>status_budget</code> (enum, default Menunggu Persetujuan), <code>catatan_penolakan</code> (text), softDeletes.</p>
+<p><code>pengeluaran</code>: <code>budget_event_id</code> (FK cascade), <code>tanggal_pengeluaran</code> (date, index), <code>jumlah</code> (unsignedBigInteger), <code>keterangan</code> (text), softDeletes.</p>
+<h3>20.3 Konten governance: <code>catalog_items</code>, <code>catalog_packages</code>, <code>gallery_albums</code>, <code>gallery_album_media</code>, <code>promotions</code>, <code>testimonials</code></h3>
+<p><code>catalog_items</code>: <code>nama</code>, <code>slug</code> (unik), <code>deskripsi</code>, <code>kapasitas</code>, <code>ketersediaan</code> (enum), <code>harga_m2</code> (unsignedBigInteger nullable), <code>media_id</code> (FK media nullable), <code>urutan</code> (unsignedSmallInteger), <code>status</code>, <code>penulis_id</code>, <code>disetujui_oleh</code>, <code>disetujui_pada</code>, <code>catatan_penolakan</code>, softDeletes.</p>
+<p><code>catalog_packages</code>: <code>catalog_item_id</code> (FK cascade), <code>tier</code> (string), <code>harga</code> (unsignedBigInteger), <code>keterangan</code>; unik (item, tier).</p>
+<p><code>gallery_albums</code>: <code>event_id</code> (nullable), <code>nama_acara</code>, <code>jenis_acara</code> (enum, index), <code>tanggal_acara</code>, <code>lokasi</code>, <code>keterangan</code>, <code>status</code>, <code>penulis_id</code>, <code>disetujui_oleh</code>, <code>disetujui_pada</code>, <code>catatan_penolakan</code>, softDeletes.</p>
+<p><code>gallery_album_media</code>: <code>gallery_album_id</code> (FK cascade), <code>media_id</code> (FK cascade), <code>urutan</code>, <code>keterangan</code>; unik (album, media).</p>
+<p><code>promotions</code>: <code>judul</code>, <code>potongan</code> (50), <code>keterangan</code>, <code>mulai</code>, <code>selesai</code> (date), <code>urutan</code>, <code>status</code>, <code>penulis_id</code>, <code>disetujui_oleh</code>, <code>disetujui_pada</code>, <code>catatan_penolakan</code>, softDeletes.</p>
+<p><code>testimonials</code>: <code>kutipan</code> (text), <code>pemberi</code> (string), <code>konteks</code> (string), <code>urutan</code>, <code>status</code>, <code>penulis_id</code>, <code>disetujui_oleh</code>, <code>disetujui_pada</code>, <code>catatan_penolakan</code>, softDeletes.</p>
+<h3>20.4 <code>konten_situs</code> dan <code>site_settings</code></h3>
+<p><code>konten_situs</code>: <code>jenis</code> (area/artikel), <code>slug</code> (unik per jenis), <code>judul</code>, <code>ringkasan</code>, <code>isi</code>, <code>jenis_artikel</code> (nullable), <code>event_id</code> (nullable), <code>parent_id</code> (self, nullable), <code>status</code>, <code>penulis_id</code>, <code>media_id</code> (nullable), meta ID/EN (judul/ringkasan/isi/meta_title/meta_description + _en), <code>disetujui_oleh</code>, <code>disetujui_pada</code>, <code>catatan_penolakan</code>, timestamps.</p>
+<p><code>site_settings</code>: <code>kunci</code> (unik), <code>kelompok</code> (SettingGroup), <code>nilai</code> (JSON), timestamps.</p>
+<h2>21. Alur Persetujuan Terperinci</h2>
+<h3>21.1 Anggaran (budget)</h3>
+<ol>
+<li>Staff (dengan izin tulis budgeting) atau Manager membuat baris anggaran → status <strong>Menunggu Persetujuan</strong>.</li>
+<li>Manager (<code>/manager/budgets/{budget}/approve</code>) atau Owner (<code>/owner/approvals/budget/{budget}/approve</code>) menyetujui → dalam satu transaksi: status menjadi <strong>Disetujui</strong>, <code>ApprovalSnapshotRecorder</code> membekukan data (<code>anggaran</code>, <code>realisasi</code>, <code>sisa</code>, <code>status_batas</code>, nama event), dan <code>AuditLogger</code> menulis aksi <code>setujui</code> (entity <code>budget</code>).</li>
+<li>Penolakan: status <strong>Ditolak</strong> + <code>catatan_penolakan</code>; tidak ada snapshot (tidak ada status disetujui yang dibekukan).</li>
+<li>Kondisi: baris harus masih berstatus Menunggu; snapshot kedua tidak pernah ditulis.</li>
+</ol>
+<h3>21.2 Kerja sama vendor (event_vendor)</h3>
+<ol>
+<li>Staff/Manager menghubungkan vendor ke kebutuhan event → status <strong>Menunggu Persetujuan</strong>.</li>
+<li>Owner (<code>/owner/approvals/vendor/{eventVendor}/approve</code>) menyetujui → status <strong>Disetujui</strong>, snapshot entity <code>event_vendor</code> (membawa nama event, vendor, kebutuhan, status), audit <code>setujui</code> (entity <code>vendor</code>).</li>
+<li>Penolakan: status <strong>Ditolak</strong> + alasan.</li>
+</ol>
+<h3>21.3 Konten (content)</h3>
+<ol>
+<li>Staff Marketing membuat usulan melalui workspace <code>/content/{type}</code> → status <strong>Menunggu</strong>.</li>
+<li>Owner (<code>/owner/approvals/content/{type}/{id}/approve</code>) menyetujui → status <strong>Disetujui</strong>, field persetujuan diisi, audit <code>setujui</code> (entity <code>konten</code>); konten tayang di situs publik.</li>
+<li>Penolakan: status <strong>Ditolak</strong> + alasan.</li>
+</ol>
+<h2>22. Tabel Pembatasan (Rate Limiting)</h2>
+<table><thead><tr><th>Rute/aksi</th><th>Limit</th><th>Kunci limiter</th></tr></thead><tbody><tr><td><code>POST /signin</code></td><td>10/menit/IP</td><td><code>signin</code></td></tr><tr><td><code>POST /register</code></td><td>10/menit/IP</td><td><code>register</code></td></tr><tr><td><code>POST /booking</code></td><td>10/menit/IP</td><td><code>booking</code></td></tr><tr><td><code>POST /consultation</code></td><td>10/menit/IP</td><td><code>consultation</code></td></tr><tr><td><code>POST /two-factor/enrol</code></td><td>6/menit/IP</td><td><code>two-factor-enrol</code></td></tr><tr><td><code>POST /two-factor/challenge</code></td><td>6/menit/IP</td><td><code>two-factor-challenge</code></td></tr><tr><td>Tebakan kode 2FA</td><td>5/menit per (IP, akun)</td><td><code>two_factor:&lt;ip&gt;:&lt;id&gt;</code></td></tr><tr><td>Backstop kode 2FA</td><td>20/menit per akun</td><td><code>two_factor_account:&lt;id&gt;</code></td></tr></tbody></table>
+<p>Pesan 429 ditangani secara global (bilingual ID/EN) melalui <code>ThrottleRequestsException</code> render hook.</p>
+<h2>23. Peta File Kunci</h2>
+<table><thead><tr><th>Aspek</th><th>File</th></tr></thead><tbody><tr><td>Rute</td><td><code>routes/web.php</code></td></tr><tr><td>Pipeline middleware</td><td><code>bootstrap/app.php</code></td></tr><tr><td>Keamanan akun</td><td><code>app/Http/Middleware/{EnsureAccountIsActive,EnforceIdleTimeout,ForceInitialPasswordChange,EnsureSiteIsNotUnderMaintenance,SecurityHeaders,LocaleMiddleware}.php</code></td></tr><tr><td>Model izin</td><td><code>app/Models/User.php</code>, <code>app/Policies/UserPolicy.php</code>, <code>app/Enums/{Role,Module,StaffSubclass}.php</code></td></tr><tr><td>Audit</td><td><code>app/Audit/AuditLogger.php</code>, <code>app/Audit/AuditLogBuilder.php</code>, <code>app/Models/AuditLog.php</code></td></tr><tr><td>Snapshot</td><td><code>app/Approvals/ApprovalSnapshotRecorder.php</code>, <code>app/Models/ApprovalSnapshot.php</code></td></tr><tr><td>Anggaran</td><td><code>app/Budget/BudgetSummary.php</code>, <code>app/Http/Controllers/Budget/</code></td></tr><tr><td>Media</td><td><code>app/Support/DisplayVariant.php</code>, <code>app/Models/Media.php</code>, <code>app/Http/Controllers/WebManager/MediaController.php</code>, <code>app/Console/Commands/DisplayVariantsCommand.php</code></td></tr><tr><td>Konten</td><td><code>app/Content/ContentType.php</code>, <code>app/Http/Controllers/Content/ContentController.php</code></td></tr><tr><td>Persetujuan Owner</td><td><code>app/Http/Controllers/Owner/ApprovalController.php</code></td></tr><tr><td>Deployment</td><td><code>scripts/build-cpanel-bundle.sh</code>, <code>deploy/install.php</code>, <code>deploy/README-cpanel-root.md</code></td></tr><tr><td>Data demo</td><td><code>database/seeders/DemoOperationalSeeder.php</code>, <code>database/seeders/DemoPublicSeeder.php</code>, <code>database/seeders/DemoSeeder.php</code></td></tr></tbody></table>
+<h2>24. Inventaris Rute Lengkap</h2>
+<p>Rute utama (nama rute di dalam tanda kurung):</p>
+<p><strong>Auth &amp; akun</strong></p>
+<ul>
+<li><code>GET/POST /signin</code> (<code>login</code>), <code>POST /logout</code> (<code>logout</code>), <code>GET/POST /register</code> (<code>register</code>)</li>
+<li><code>GET/POST /two-factor/enrol</code> (<code>auth.two-factor.enrol</code>), <code>GET/POST /two-factor/challenge</code> (<code>auth.two-factor.challenge</code>)</li>
+<li><code>GET/POST /password/awal</code> (<code>password.awal.edit/update</code>)</li>
+</ul>
+<p><strong>Role landing</strong></p>
+<ul>
+<li><code>GET /client</code> (<code>client.dashboard</code>), <code>GET /dashboard</code> (<code>dashboard</code>), <code>GET /owner</code> (<code>owner.dashboard</code>), <code>GET /admin</code> (<code>admin.dashboard</code>)</li>
+</ul>
+<p><strong>Event</strong></p>
+<ul>
+<li><code>GET /events</code> (<code>events.index</code>), <code>GET/POST /events/create</code> (<code>events.create/store</code>), <code>GET /events/{event}</code> (<code>events.show</code>)</li>
+<li><code>GET/POST /events/{event}/edit</code> (<code>events.edit/update</code>), <code>GET/POST /events/{event}/delete</code> (<code>events.delete/destroy</code>)</li>
+<li><code>GET/POST /events/{event}/kebutuhan/create</code> (<code>events.kebutuhan.create/store</code>), <code>GET/POST /events/{event}/kebutuhan/{kebutuhan}/edit</code> (<code>events.kebutuhan.edit/update</code>), <code>POST /events/{event}/kebutuhan/{kebutuhan}/delete</code> (<code>events.kebutuhan.destroy</code>)</li>
+<li><code>GET/POST /events/{event}/vendor/create</code> (<code>events.vendor.create/store</code>), <code>GET/POST /events/{event}/vendor/{eventVendor}/edit</code> (<code>events.vendor.edit/update</code>), <code>POST /events/{event}/vendor/{eventVendor}/delete</code> (<code>events.vendor.destroy</code>)</li>
+</ul>
+<p><strong>Vendor</strong></p>
+<ul>
+<li><code>GET /vendors</code> (<code>vendors.index</code>), <code>GET/POST /vendors/create</code> (<code>vendors.create/store</code>), <code>GET /vendors/{vendor}</code> (<code>vendors.show</code>), <code>GET/POST /vendors/{vendor}/edit</code> (<code>vendors.edit/update</code>), <code>POST /vendors/{vendor}/delete</code> (<code>vendors.destroy</code>)</li>
+</ul>
+<p><strong>Anggaran</strong></p>
+<ul>
+<li><code>GET /budgets</code> (<code>budgets.index</code>), <code>GET/POST /budgets/create</code> (<code>budgets.create/store</code>), <code>GET/POST /budgets/{budget}/edit</code> (<code>budgets.edit/update</code>), <code>POST /budgets/{budget}/delete</code> (<code>budgets.destroy</code>)</li>
+<li><code>GET/POST /budgets/{budget}/pengeluaran/create</code> (<code>budgets.pengeluaran.create/store</code>), <code>GET/POST /budgets/{budget}/pengeluaran/{pengeluaran}/edit</code> (<code>budgets.pengeluaran.edit/update</code>), <code>POST /budgets/{budget}/pengeluaran/{pengeluaran}/delete</code> (<code>budgets.pengeluaran.destroy</code>)</li>
+<li><code>POST /manager/budgets/{budget}/approve</code> (<code>manager.budgets.approve</code>)</li>
+</ul>
+<p><strong>Antrian order</strong></p>
+<ul>
+<li><code>GET /inquiries</code> (<code>inquiries.index</code>), <code>GET /inquiries/{order}</code> (<code>inquiries.show</code>)</li>
+<li><code>POST /inquiries/{order}/confirm</code> (<code>inquiries.confirm</code>), <code>POST /inquiries/{order}/reject</code> (<code>inquiries.reject</code>), <code>POST /inquiries/{order}/create-event</code> (<code>inquiries.create-event</code>), <code>POST /inquiries/{order}/complete</code> (<code>inquiries.complete</code>), <code>POST /inquiries/{order}/notes</code> (<code>inquiries.notes</code>)</li>
+</ul>
+<p><strong>Manager</strong></p>
+<ul>
+<li><code>GET /manager/staff</code> (<code>manager.staff.index</code>), <code>GET/POST /manager/staff/create</code> (<code>manager.staff.create</code>), <code>POST /manager/staff/{user}/revoke</code> (<code>manager.staff.revoke</code>), <code>POST /manager/staff/{user}/reactivate</code> (<code>manager.staff.reactivate</code>), <code>GET/POST /manager/staff/{user}/permissions</code> (<code>manager.staff.permissions.edit/update</code>)</li>
+</ul>
+<p><strong>Owner</strong></p>
+<ul>
+<li><code>GET /owner/managers</code> (<code>owner.managers.index</code>), <code>GET/POST /owner/managers/create</code> (<code>owner.managers.create</code>), <code>POST /owner/managers/{user}/revoke</code> (<code>owner.managers.revoke</code>), <code>POST /owner/managers/{user}/reactivate</code> (<code>owner.managers.reactivate</code>)</li>
+<li><code>GET /owner/web-manager</code> (<code>owner.web-manager.index</code>), <code>GET/POST /owner/web-manager/create</code> (<code>owner.web-manager.create</code>), <code>POST /owner/web-manager/{user}/revoke</code> (<code>owner.web-manager.revoke</code>)</li>
+<li><code>GET /owner/approvals</code> (<code>owner.approvals.index</code>), <code>POST /owner/approvals/vendor/{eventVendor}/approve|reject</code>, <code>POST /owner/approvals/budget/{budget}/approve|reject</code>, <code>POST /owner/approvals/content/{type}/{id}/approve|reject</code></li>
+<li><code>GET /owner/reports</code> (<code>owner.reports.index</code>), <code>GET /owner/reports/print</code> (<code>owner.reports.print</code>), <code>GET /owner/reports/export.csv</code> (<code>owner.reports.export.csv</code>)</li>
+<li><code>GET /owner/audit</code> (<code>owner.audit.index</code>)</li>
+</ul>
+<p><strong>Laporan</strong></p>
+<ul>
+<li><code>GET /reports</code> (<code>reports.index</code>), <code>GET /reports/print</code> (<code>reports.print</code>), <code>GET /reports/export.csv</code> (<code>reports.export.csv</code>)</li>
+</ul>
+<p><strong>Workspace konten</strong></p>
+<ul>
+<li><code>GET /content</code> (<code>content.index</code>), <code>GET/POST /content/{type}/create</code> (<code>content.create/store</code>), <code>GET/POST /content/{type}/{id}/edit</code> (<code>content.edit/update</code>), <code>GET/POST /content/{type}/{id}/delete</code> (<code>content.delete/destroy</code>)</li>
+</ul>
+<p><strong>Web Manager</strong></p>
+<ul>
+<li>Media: <code>GET /admin/media</code> (<code>admin.media.index</code>), <code>GET/POST /admin/media/create</code>, <code>GET /admin/media/{media}</code> (<code>admin.media.show</code>), <code>GET/POST /admin/media/{media}/edit</code>, <code>GET/POST /admin/media/{media}/replace</code>, <code>GET/POST /admin/media/{media}/delete</code></li>
+<li>Konten: <code>GET /admin/content</code>, <code>GET/POST /admin/content/create</code>, <code>GET /admin/content/{konten}</code>, <code>GET/POST /admin/content/{konten}/edit</code>, <code>GET /admin/content/{konten}/history</code>, <code>POST /admin/content/{konten}/restore/{log}</code>, <code>GET/POST /admin/content/{konten}/delete</code></li>
+<li>Pengaturan: <code>GET/POST /admin/site</code> (<code>admin.site/update</code>); SEO: <code>GET /admin/seo</code>, <code>POST /admin/seo/robots</code>, redirects CRUD + impor/ekspor</li>
+<li>Pengguna: <code>GET /admin/users</code>, <code>GET/POST /admin/users/create</code>, <code>GET/POST /admin/users/{user}/permissions</code>, <code>GET/POST /admin/users/{user}/password</code>, <code>POST /admin/users/{user}/revoke|reactivate</code></li>
+<li>Pemeliharaan: <code>GET /admin/maintenance</code>, <code>POST /admin/maintenance/cache|backup|export|mode</code>; audit: <code>GET /admin/audit</code></li>
+</ul>
+<p><strong>Publik &amp; preferensi</strong></p>
+<ul>
+<li><code>GET /</code> (<code>home</code>), <code>/catalogue</code> (<code>catalogue.index</code>), <code>/gallery</code> (<code>gallery.index</code>), <code>/gallery/{album}</code>, <code>/promotions</code>, <code>/testimonials</code>, <code>/about</code>, <code>/contact</code>, <code>/terms</code>, <code>/privacy</code>, <code>/permits</code>, <code>/how</code>, <code>/faq</code>, <code>/areas</code>, <code>/areas/{slug}</code>, <code>/blog</code>, <code>/blog/{slug}</code></li>
+<li><code>GET /booking</code> (<code>booking</code>), <code>POST /booking</code> (<code>booking.store</code>), <code>GET /consultation</code> (<code>consultation.create</code>), <code>POST /consultation</code> (<code>consultation.store</code>)</li>
+<li><code>GET /set-locale/{locale}</code> (<code>locale.set</code>), <code>GET /set-theme</code> (<code>theme.set</code>)</li>
+<li><code>GET /sitemap.xml</code> (<code>seo.sitemap</code>), <code>GET /robots.txt</code> (<code>seo.robots</code>)</li>
+<li><code>GET /media/{path}</code> (<code>media.file</code>), <code>GET /storage/{path}</code> (<code>storage.file</code>)</li>
+<li>Demo shortcuts: <code>/staff.php</code>, <code>/manager.php</code>, <code>/owner.php</code>; health: <code>/up</code></li>
+</ul>
+
+<h2>25. Diagram Arsitektur Lapisan</h2>
+<p>Satu permintaan web mengalir melewati lapisan-lapisan berikut: <strong>Browser → Route → Middleware (grup web) → Controller → Model/Basis data dan Storage media</strong>. Blade menghasilkan tampilan; aset CSS/JS datang dari build Vite (<code>public/build/</code>).</p>
+<div class="mermaid">
+flowchart TB
+    subgraph klien["Klien"]
+        Browser([Peramban / Browser])
+    end
+
+    subgraph laravel["Aplikasi Laravel (server)"]
+        direction TB
+        route[/Route&lt;br/&gt;routes/web.php/]
+        subgraph mw["Middleware — grup web"]
+            mw_sec[SecurityHeaders]
+            mw_sess[StartSession]
+            mw_ck[EncryptCookies]
+            mw_loc[LocaleMiddleware]
+        end
+        ctrl[Controller]
+        model[Model Eloquent&lt;br/&gt;app/Models]
+        db[(Basis data&lt;br/&gt;MySQL / MariaDB)]
+        media[Storage media&lt;br/&gt;storage/app/public/media]
+        blade[View Blade]
+        asset[Aset Vite&lt;br/&gt;public/build]
+    end
+
+    Browser --> route
+    route --> mw
+    mw --> ctrl
+    ctrl --> model
+    model --> db
+    ctrl --> media
+    ctrl --> blade
+    blade --> asset
+</div>
+<div class="figure-caption">Gambar 25. Alur lapisan satu permintaan web.</div>
+<p>Catatan: <code>SecurityHeaders</code> terpasang global; <code>StartSession</code> dan <code>EncryptCookies</code> adalah middleware bawaan Laravel; <code>LocaleMiddleware</code> ditambahkan ke grup web (lihat §13). Blade ikut saat controller meminta view; aset (<code>public/build/</code>) diminta oleh browser secara terpisah setelah HTML dimuat.</p>
+
+<h2>26. Diagram Deployment cPanel</h2>
+<p>Host cPanel memakai <strong>merged root</strong>: dokumen root sama dengan root akun, sehingga <code>index.php</code>, <code>.htaccess</code>, <code>build/</code>, <code>storage/app/public/media</code>, <code>bootstrap/</code>, dan <code>vendor/</code> hidup di satu tingkat. <code>install.php</code> (one-shot) menulis kredensial MySQL ke <code>.env</code> dan mengimpor SQL. <code>storage/framework</code> harus dapat ditulis; <code>.env</code> dan <code>vendor/</code> dilarang diakses lewat web.</p>
+<div class="mermaid">
+flowchart TB
+    subgraph host["Host cPanel — dokumen root = root akun (merged root)"]
+        direction TB
+        idx[index.php]
+        hta[.htaccess]
+        bld[build/ — aset Vite]
+        med[storage/app/public/media — berkas &amp; varian]
+        bts[bootstrap/ — auto-loading]
+        vend[vendor/ — dependensi Composer]
+        frw[storage/framework — dapat ditulis (sesi/cache/views)]
+        n1[.env — dilarang diakses web]
+        n2[vendor/ — dilarang diakses web]
+    end
+
+    inst[install.php — one-shot]
+    dbs[(MySQL Database)]
+
+    idx --> inst
+    inst --> dbs
+    n1 -. "ditolak .htaccess (403)" .-> hta
+    n2 -. "ditolak .htaccess (403)" .-> hta
+</div>
+<div class="figure-caption">Gambar 26. Deployment bundle cPanel merged-root.</div>
+
+<h2>27. ERD Ringkas</h2>
+<p>Entitas di bawah memakai <strong>nama tabel sesuai kode</strong>. Hanya relasi kunci yang ditampilkan; detail kolom ada di §4 dan §14.</p>
+<div class="mermaid">
+erDiagram
+    users ||--o{ orders : "memesan"
+    users ||--o{ events : "sebagai client (nullable)"
+    users ||--o{ media : "mengunggah (diunggah_oleh)"
+    users ||--o{ audit_logs : "aktor"
+    users ||--o{ approval_snapshots : "approver"
+    orders ||--|{ order_items : "berisi baris"
+    orders }o--o| events : "menjadi event"
+    events ||--o{ kebutuhan_events : "memiliki kebutuhan"
+    events ||--o{ budget_events : "memiliki anggaran"
+    events ||--o{ event_vendors : "memakai vendor"
+    vendors ||--o{ event_vendors : "terhubung ke event"
+    kebutuhan_events ||--o{ event_vendors : "untuk kebutuhan ini"
+    budget_events ||--o{ pengeluaran : "direalisasikan"
+</div>
+<div class="figure-caption">Gambar 27. ERD ringkas (relasi kunci).</div>
+
+<h2>28. Alur Hidup Permintaan</h2>
+
+<h3>28.1 Memuat halaman publik (<code>GET /</code>)</h3>
+<div class="mermaid">
+sequenceDiagram
+    actor B as Browser
+    participant R as Route
+    participant M as Middleware (grup web)
+    participant C as HomeController
+    participant V as View Blade
+    participant A as Aset (public/build)
+
+    B->>R: GET /
+    R->>M: teruskan permintaan
+    M->>M: mulakan sesi, decrypt cookie, lokal, header aman
+    M->>C: panggil controller
+    C-->>V: render view (data beranda)
+    V-->>B: HTML
+    B->>A: minta CSS/JS
+    A-->>B: berkas aset (Vite build)
+</div>
+<div class="figure-caption">Gambar 28.1. Memuat halaman publik.</div>
+
+<h3>28.2 Submit booking (<code>POST /booking</code>)</h3>
+<div class="mermaid">
+sequenceDiagram
+    actor B as Browser (Client masuk)
+    participant R as Route
+    participant Q as StoreBookingRequest
+    participant C as BookingController
+    participant D as Database (transaksi)
+    participant L as AuditLogger
+    participant P as Dashboard Client
+
+    B->>R: POST /booking (form)
+    R->>Q: validasi &amp; otorisasi (non-Client → 403)
+    Q->>C: lolos validasi
+    C->>D: mulai DB::transaction
+    C->>D: buat Order (jenis, client_id, fakta)
+    C->>D: buat OrderItem per paket (membekukan nama/tier/harga)
+    C->>L: catat 'buat' entity 'event' (id order)
+    D->>C: commit bersama
+    C->>P: redirect + flash order_created
+</div>
+<div class="figure-caption">Gambar 28.2. Submit booking (transaksi atomik).</div>
+
+<h3>28.3 Unggah media (<code>POST /admin/media/create</code>)</h3>
+<div class="mermaid">
+sequenceDiagram
+    actor W as Web Manager
+    participant C as MediaController
+    participant F as Disk media (storage/app/public/media)
+    participant D as Database
+    participant V as DisplayVariant
+    participant L as AuditLogger
+
+    W->>C: POST /admin/media/create (form)
+    C->>F: simpan berkas asli (path media/{folder}/{ulid}.{ext})
+    C->>D: buat baris Media
+    C->>V: DisplayVariant::ensure(media)
+    V->>F: tulis {stem}-display.{ext} (di luar transaksi DB)
+    V-->>C: ok, atau false → dicatat warning
+    C->>L: catat 'buat' entity 'media'
+</div>
+<div class="figure-caption">Gambar 28.3. Unggah media dan pembuatan varian.</div>
+
+<h2>29. Indeks File Kunci</h2>
+<table><thead><tr><th>Konsep</th><th>Jalur file</th><th>Tujuan</th></tr></thead><tbody>
+<tr><td>Rute web</td><td><code>routes/web.php</code></td><td>Mendefinisikan semua URL, middleware per rute, throttle, gerbang</td></tr>
+<tr><td>Pipeline aplikasi</td><td><code>bootstrap/app.php</code></td><td>Registrasi middleware global + grup web</td></tr>
+<tr><td>Controller publik</td><td><code>app/Http/Controllers/Public/</code></td><td>Home, Catalogue, Gallery, Area, Blog, Booking, Consultation</td></tr>
+<tr><td>Dashboard &amp; role landing</td><td><code>app/Http/Controllers/{Client,Owner,WebManager}/</code></td><td>Landing per peran</td></tr>
+<tr><td>Model media</td><td><code>app/Models/Media.php</code></td><td>Baris media; kontrak URL <code>/media/</code></td></tr>
+<tr><td>Varian tampilan</td><td><code>app/Support/DisplayVariant.php</code></td><td>Kapsul resolusi, konversi gambar (GD)</td></tr>
+<tr><td>Perintah backfill varian</td><td><code>app/Console/Commands/DisplayVariantsCommand.php</code></td><td><code>media:display-variants</code></td></tr>
+<tr><td>Middleware lokal</td><td><code>app/Http/Middleware/LocaleMiddleware.php</code></td><td>Mengaplikasikan cookie bahasa id/en</td></tr>
+<tr><td>Middleware keamanan</td><td><code>app/Http/Middleware/SecurityHeaders.php</code></td><td>Header aman pada setiap respons</td></tr>
+<tr><td>Audit</td><td><code>app/Audit/AuditLogger.php</code></td><td>Satu-satunya jalur tulis log audit</td></tr>
+<tr><td>Snapshot persetujuan</td><td><code>app/Approvals/ApprovalSnapshotRecorder.php</code></td><td>Membekukan data saat approve</td></tr>
+<tr><td>Ringkasan anggaran</td><td><code>app/Budget/BudgetSummary.php</code></td><td>Hitungan anggaran/realisasi/persen</td></tr>
+<tr><td>Policy izin</td><td><code>app/Policies/UserPolicy.php</code></td><td>Guard per peran</td></tr>
+<tr><td>Migrasi</td><td><code>database/migrations/</code></td><td>Skema tabel (<code>users</code> … <code>media</code>)</td></tr>
+<tr><td>Seeder demo</td><td><code>database/seeders/DemoOperationalSeeder.php</code>, <code>DemoPublicSeeder.php</code></td><td>Data contoh</td></tr>
+<tr><td>Dump SQL</td><td><code>database/dumps/sql.zip</code></td><td>Impor alternatif (tanpa artisan)</td></tr>
+<tr><td>View publik</td><td><code>resources/views/public/</code></td><td>Blade situs publik</td></tr>
+<tr><td>Aset build</td><td><code>public/build/</code></td><td>Hasil <code>npm run build</code> (Vite)</td></tr>
+<tr><td>Konfigurasi disk</td><td><code>config/filesystems.php</code></td><td>Disk <code>media</code>, <code>local</code></td></tr>
+<tr><td>Installer deploy</td><td><code>deploy/install.php</code></td><td>One-shot: MySQL, <code>.env</code>, hapus diri</td></tr>
+<tr><td>Skrip bundle</td><td><code>scripts/build-cpanel-bundle.sh</code></td><td>Merakit bundle cPanel merged-root</td></tr>
+<tr><td>Template lingkungan</td><td><code>.env.example</code></td><td>Templat variabel lingkungan (tanpa secret)</td></tr>
+<tr><td>Pengujian</td><td><code>tests/Feature/</code></td><td>PHPUnit (fitur per modul)</td></tr>
+</tbody></table>
+
+<h2>30. Glosarium</h2>
+<table><thead><tr><th>Istilah</th><th>Definisi</th></tr></thead><tbody>
+<tr><td>Route</td><td>Peta URL ke kode: "saat pengguna membuka <code>/events</code>, jalankan controller ini".</td></tr>
+<tr><td>Controller</td><td>Kelas PHP yang mengatur satu permintaan: membaca input, memanggil model, memilih view.</td></tr>
+<tr><td>Model</td><td>Perwakilan satu tabel database di kode (Eloquent); berisi aturan data dan relasi.</td></tr>
+<tr><td>Migration</td><td>Skrip yang membuat/mengubah struktur tabel database secara terversi.</td></tr>
+<tr><td>Seeder</td><td>Skrip pengisi data contoh (demo) ke database.</td></tr>
+<tr><td>Blade</td><td>Mesin template Laravel: file view dengan sintaks <code>{{ }}</code>.</td></tr>
+<tr><td>Middleware</td><td>Lapisan filter yang berjalan sebelum/sesudah controller (mis. sesi, header aman).</td></tr>
+<tr><td>Session</td><td>Data sementara per pengguna (login) yang disimpan di server (di sini: database).</td></tr>
+<tr><td>Cookie</td><td>Potongan data kecil yang disimpan browser (mis. pilihan bahasa).</td></tr>
+<tr><td><code>.env</code></td><td>File konfigurasi lingkungan (kunci aplikasi, kredensial database) — tidak pernah dibagikan.</td></tr>
+<tr><td>artisan</td><td>Perintah CLI Laravel (<code>php artisan …</code>) untuk tugas seperti migrasi dan serve.</td></tr>
+<tr><td>Composer</td><td>Manajer paket PHP (menginstal Laravel dan dependensinya).</td></tr>
+<tr><td>npm / Vite</td><td>Toolchain aset frontend: <code>npm run build</code> menghasilkan CSS/JS di <code>public/build/</code>.</td></tr>
+<tr><td>DB / query</td><td>Basis data; pertanyaan untuk membaca/menulis data.</td></tr>
+<tr><td>Transaksi</td><td>Blok operasi database yang commit bersama atau dibatalkan semua (atomik).</td></tr>
+<tr><td>Kapsul (cap)</td><td>Batas piksel sisi panjang untuk varian gambar per folder.</td></tr>
+<tr><td>Varian tampilan (display variant)</td><td>Salinan gambar terkompresi (<code>{stem}-display.{ext}</code>) untuk disajikan ke publik.</td></tr>
+<tr><td>Kontrak URL</td><td>Aturan URL baku untuk media: <code>/media/</code> + path baris.</td></tr>
+<tr><td>Gerbang (gate)</td><td>Layar penjelas sebelum login yang mengarahkan guest ke sign-in (mis. <code>/booking</code>).</td></tr>
+<tr><td>Snapshot persetujuan</td><td>Data beku yang direkam saat persetujuan; tidak bisa diubah.</td></tr>
+<tr><td>Audit log append-only</td><td>Catatan aksi yang hanya bisa ditambah, tidak pernah diubah/dihapus.</td></tr>
+<tr><td>Dual-bahasa</td><td>Konten tersedia dalam Indonesia (id) dan Inggris (en); dipilih lewat cookie.</td></tr>
+</tbody></table>
+
+<h2>31. Studi Kasus Berjalan: Seminar Teknologi</h2>
+<p>Contoh dari <code>Report.md</code>: event <strong>E001 Seminar Teknologi</strong> (<code>10-10-2026</code>, Tangerang) memiliki <strong>anggaran Rp10.000.000</strong>, <strong>pengeluaran Rp8.500.000</strong>, sisa <strong>Rp1.500.000</strong>, dan <strong>persentase penggunaan 85%</strong>. Berikut seluruh alurnya dalam sistem.</p>
+<ol>
+<li><strong>Pembuatan event</strong> — Staff (sub-kelas admin_event, dengan toggle tulis event) atau Manager membuat event E001: nama, tanggal, lokasi, deskripsi; status awal <em>Direncanakan</em>. Setiap aksi tercatat di audit log.</li>
+<li><strong>Kebutuhan</strong> — Staff menambahkan kebutuhan ke <code>kebutuhan_events</code>: tenda, sound system, kursi, meja, konsumsi. Masing-masing dengan jumlah dan harga perkiraan.</li>
+<li><strong>Vendor</strong> — Vendor dihubungkan ke kebutuhan lewat <code>event_vendors</code> (mis. CV Maju Jaya → tenda, Sound Pro → sound system, Catering Jaya → konsumsi, Dekorasi Indah → dekorasi). Relasi berstatus <em>Menunggu Persetujuan</em>; Owner menyetujui → status <em>Disetujui</em> + snapshot <code>event_vendor</code> + audit <code>setujui</code>.</li>
+<li><strong>Anggaran &amp; pengeluaran</strong> — Manager/Staff membuat baris <code>budget_events</code> (anggaran per kategori) lalu mencatat <code>pengeluaran</code> (realisasi). <strong>Ringkasan dihitung oleh <code>BudgetSummary</code> dari data, bukan hardcoded</strong>: total anggaran = Σ anggaran baris = Rp10.000.000; total realisasi = Σ jumlah pengeluaran = Rp8.500.000; sisa = 10.000.000 − 8.500.000 = Rp1.500.000; persentase = (8.500.000 ÷ 10.000.000) × 100 = <strong>85%</strong>. Tambah pengeluaran baru → persentase berubah mengikuti data.</li>
+<li><strong>Persetujuan</strong> — Manager (<code>/manager/budgets/{budget}/approve</code>) atau Owner menyetujui baris anggaran. Dalam satu transaksi: status → <em>Disetujui</em>, <code>ApprovalSnapshotRecorder</code> <strong>membekukan</strong> data (<code>anggaran</code>, <code>realisasi</code>, <code>sisa</code>, <code>status_batas</code>, nama event), dan audit mencatat <code>setujui</code>.</li>
+<li><strong>Laporan Owner</strong> — <code>OwnerReportController</code> membaca <strong>snapshot terbaru per entitas</strong> (<code>approved_at</code> cutoff), bukan data hangat. Karena snapshot immutable, laporan Owner tetap menampilkan angka persetujuan yang disahkan meskipun data hangat kemudian diubah (mis. pengeluaran dihapus atau ditambah setelah approve).</li>
+<li><strong>Audit</strong> — seluruh langkah (buat/ubah/approve) membentuk jejak append-only; Owner/Web Manager bisa memeriksa di <code>/owner/audit</code> / <code>/admin/audit</code>.</li>
+</ol>
+<p><strong>Angka 85% bukan nilai tersimpan.</strong> Ia dihitung saat diminta dari data <code>budget_events</code> + <code>pengeluaran</code>. <strong>Snapshot membuat laporan Owner kebal</strong> terhadap perubahan data hangat: apa yang dilihat Owner adalah keadaan yang dibekukan pada saat persetujuan.</p>
+
+<h2>32. Prinsip Desain</h2>
+<ul>
+<li><strong>Audit immutable</strong> — log hanya bertambah; tidak ada jalur mengubah/menghapus. Alasannya: kepercayaan dan jejak pertanggungjawaban, bahkan terhadap admin sendiri.</li>
+<li><strong>Varian gambar + kapsul</strong> — setiap folder punya batas piksel; situs publik menyajikan varian terkompresi, original tetap tersimpan. Alasannya: halaman cepat, hemat bandwidth.</li>
+<li><strong>Kontrak URL <code>/media/</code> + path</strong> — URL media stabil dan deterministik tanpa symlink storage. Alasannya: mudah dicache, mudah diverifikasi.</li>
+<li><strong>Gerbang booking</strong> — <code>/booking</code> terbuka untuk menjelaskan alur, tetapi <code>POST</code> menolak guest dan non-Client. Alasannya: menolak spam, memaksa login wajar.</li>
+<li><strong>Pemisahan MVC</strong> — route/controller/model/view terpisah. Alasannya: mudah dicari, diuji, diganti.</li>
+<li><strong>Dual-bahasa</strong> — copy per controller (array <code>COPY</code> id/en + helper <code>tval()</code>). Alasannya: melayani audiens Indonesia dan Inggris tanpa duplikasi view.</li>
+<li><strong>Placeholder jujur</strong> — harga katalog dan label diberi tanda "contoh" (<code>label_contoh</code>, <code>APP_DEMO</code>). Alasannya: tidak menyesatkan calon client; situs bukan toko online.</li>
+</ul>
+
+<h2>33. Panduan Menjalankan Lokal</h2>
+<p>Prasyarat: <strong>PHP ≥ 8.3</strong>, <strong>Composer</strong>, <strong>Node.js/npm</strong>, dan <strong>MySQL/MariaDB</strong> berjalan di mesin Anda.</p>
+<ol>
+<li><code>composer install</code> — menginstal dependensi PHP (Laravel dan lainnya).</li>
+<li><code>cp .env.example .env</code> — salin templat lingkungan, lalu isi bagian <code>DB_*</code> (mis. <code>DB_DATABASE=tendaroder</code>, <code>DB_USERNAME=root</code>, <code>DB_PASSWORD=…</code>). Buat database <code>tendaroder</code> di MySQL bila belum ada.</li>
+<li><code>php artisan key:generate</code> — buat <code>APP_KEY</code> (perlu sebelum aplikasi berjalan).</li>
+<li><code>php artisan migrate --seed</code> — buat tabel lalu isi data contoh. Alternatif: impor <code>database/dumps/sql.zip</code> (unzip → impor <code>install.sql</code> via <code>mysql</code> atau phpMyAdmin).</li>
+<li><code>npm install</code> — menginstal dependensi frontend.</li>
+<li><code>npm run build</code> — merakit aset Vite ke <code>public/build/</code> (atau <code>npm run dev</code> selama pengembangan).</li>
+<li><code>php artisan serve</code> — server dev; buka <code>http://127.0.0.1:8000</code>.</li>
+<li><code>php artisan test</code> — verifikasi suite pengujian (1030 pass / 4 skipped).</li>
+</ol>
+<p><strong>Troubleshooting umum:</strong></p>
+<ul>
+<li><strong>Error 500</strong> — periksa <code>.env</code> (<code>APP_KEY</code> terisi? <code>DB_*</code> benar?) dan bersihkan cache bootstrap: <code>php artisan config:clear &amp;&amp; php artisan route:clear &amp;&amp; php artisan view:clear</code>.</li>
+<li><strong>Port sibuk</strong> — <code>php artisan serve --port=8001</code>.</li>
+<li><strong>CSS ketinggalan/tidak bergaya</strong> — jalankan ulang <code>npm run build</code>; pastikan memakai hasil build terbaru (bukan cache lama).</li>
+</ul>
+
+<h2>34. FAQ Teknis Siswa</h2>
+<h4>Apa bedanya route dan controller?</h4>
+<p>Route menghubungkan URL ke aksi (mis. <code>GET /events</code> → <code>EventController@index</code>). Controller berisi logika aksi itu: membaca input, memanggil model, mengembalikan view.</p>
+<h4>Kenapa audit tidak bisa diubah?</h4>
+<p>Karena <code>AuditLog</code> menolak semua operasi <code>update</code>/<code>delete</code> di tingkat model dan builder; satu-satunya jalur tulis adalah <code>AuditLogger::record()</code>. Ini menjamin jejak aksi tidak bisa dipalsukan, bahkan oleh admin.</p>
+<h4>Kenapa ada dua folder media?</h4>
+<p><code>storage/app/public</code> adalah basis storage warisan (mis. gambar lama), sedangkan <code>storage/app/public/media</code> adalah pustaka media baru. Rute <code>/media/{path}</code> dan <code>/storage/{path}</code> melayani keduanya lewat satu fungsi stream.</p>
+<h4>Apa itu middleware?</h4>
+<p>Lapisan filter yang berjalan sebelum controller: sesi, decrypt cookie, lokal, header keamanan, status akun, dll. Di sini ada di grup web (<code>bootstrap/app.php</code>).</p>
+<h4>Bagaimana varian gambar bekerja?</h4>
+<p>Saat unggah, <code>MediaController</code> menyimpan original lalu memanggil <code>DisplayVariant::ensure()</code>; file sibling <code>{stem}-display.{ext}</code> ditulis (resize ke kapsul folder, kualitas 78). <code>Media::url()</code> memilih varian bila ada, original jika tidak. Backfill: <code>php artisan media:display-variants</code>.</p>
+<h4>Apa maksud snapshot?</h4>
+<p>Snapshot adalah cuplikan data yang dibekukan saat persetujuan (<code>ApprovalSnapshotRecorder</code>). Setelah disetujui, isinya tidak berubah, sehingga laporan Owner memakai angka yang disahkan, bukan data yang berubah-ubah.</p>
+<h4>Bagaimana bahasa Indonesia/Inggris diaktifkan?</h4>
+<p><code>LocaleMiddleware</code> membaca cookie <code>tendaroder-locale</code>; tautan <code>/set-locale/{locale}</code> (id|en) mengganti cookie. Copy hidup di array <code>COPY</code> per controller; <code>tval()</code> memilih baris sesuai lokal.</p>
+<h4>Bagaimana cara menambahkan halaman baru?</h4>
+<p>Tambahkan rute di <code>routes/web.php</code> → buat controller (atau metode baru di controller publik) → buat view Blade di <code>resources/views/</code>. Data dipakai lewat model/query; bila perlu izin, gunakan <code>Gate::authorize(...)</code> di controller.</p>
+
+<script src="file:///tmp/opencode/mermaid-doc/node_modules/mermaid/dist/mermaid.min.js"></script>
+<script>
+  mermaid.initialize({
+    startOnLoad: true,
+    securityLevel: 'loose',
+    theme: 'base',
+    themeVariables: {
+      background: '#ffffff',
+      primaryColor: '#F7F5F0',
+      primaryTextColor: '#4A443C',
+      primaryBorderColor: '#C9BFA8',
+      lineColor: '#7A7266',
+      secondaryColor: '#F4F1EA',
+      tertiaryColor: '#F7F5F0',
+      clusterBkg: '#F4F1EA',
+      clusterBorder: '#D8D2C5',
+      fontSize: '14px',
+      fontFamily: 'DejaVu Sans'
+    }
+  });
+</script>
+
+</body>
+</html>

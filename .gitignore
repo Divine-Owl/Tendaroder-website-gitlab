@@ -1,0 +1,52 @@
+# Local agent/scratch workspace (superpowers SDD artifacts)
+/.superpowers/
+
+# Doc-build scratch (screenshots harness, stubs, PDF tooling)
+/.cache/
+
+# cPanel merged-root bundle artifacts (generated, not committed)
+/deploy/cpanel-root/
+/deploy/*.zip
+
+# Parallel lane worktrees (the orchestrator's lanes)
+/.worktrees/
+
+# Laravel
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+/storage/*.key
+/.env
+/.env.backup
+.env.production
+.phpunit.result.cache
+/database/*.sqlite
+Homestead.json
+Homestead.yaml
+npm-debug.log
+yarn-error.log
+
+# Laravel skeleton (v13.38.0) — merged, do not replace this file
+*.log
+.DS_Store
+.phpactor.json
+/.codex
+/.cursor/
+/.idea
+/.nova
+/.phpunit.cache
+/.vscode
+/.zed
+/auth.json
+/public/fonts-manifest.dev.json
+/public/storage
+/storage/pail
+_ide_helper.php
+Thumbs.db
+
+# commandcode CLI session state
+.commandcode/
+
+# Design artifacts — kept local, never shipped with the architecture.
+mockups/
