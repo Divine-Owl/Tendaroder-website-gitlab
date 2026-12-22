@@ -31,10 +31,23 @@ final class CatalogMedia
      */
     public static function store(UploadedFile $file, User $actor): Media
     {
+        return self::storeInFolder($file, $actor, MediaFolder::Katalog);
+    }
+
+    /**
+     * Store a JPEG or WebP image into any MediaFolder with rollback-safe
+     * cleanup if database insertion fails.
+     */
+    public static function storeInFolder(
+        UploadedFile $file,
+        User $actor,
+        MediaFolder $folder = MediaFolder::Katalog,
+        ?string $altText = null,
+    ): Media {
         $extension = self::extensionFor($file);
 
         $path = Storage::disk('media')->putFileAs(
-            'media/'.MediaFolder::Katalog->value,
+            'media/'.$folder->value,
             $file,
             Str::ulid().'.'.$extension,
         );
@@ -43,23 +56,32 @@ final class CatalogMedia
             throw new UnexpectedValueException('The uploaded file could not be stored.');
         }
 
-        [$lebar, $tinggi] = self::dimensions($path);
+        try {
+            return DB::transaction(function () use ($file, $actor, $folder, $altText, $path, $extension): Media {
+                [$lebar, $tinggi] = self::dimensions($path);
+                $fallbackAlt = Str::limit((string) ($altText ?: $file->getClientOriginalName()), 255, '');
 
-        return Media::create([
-            'nama' => $file->getClientOriginalName(),
-            'path' => $path,
-            'disk' => 'media',
-            'mime_type' => $file->getMimeType(),
-            'ekstensi' => $extension,
-            'ukuran' => $file->getSize(),
-            'jenis' => MediaKind::Gambar,
-            'folder' => MediaFolder::Katalog,
-            'alt_text' => $file->getClientOriginalName(),
-            'label_contoh' => false,
-            'lebar' => $lebar,
-            'tinggi' => $tinggi,
-            'diunggah_oleh' => $actor->getKey(),
-        ]);
+                return Media::create([
+                    'nama' => $file->getClientOriginalName(),
+                    'path' => $path,
+                    'disk' => 'media',
+                    'mime_type' => $file->getMimeType(),
+                    'ekstensi' => $extension,
+                    'ukuran' => $file->getSize(),
+                    'jenis' => MediaKind::Gambar,
+                    'folder' => $folder,
+                    'alt_text' => $fallbackAlt,
+                    'label_contoh' => false,
+                    'lebar' => $lebar,
+                    'tinggi' => $tinggi,
+                    'diunggah_oleh' => $actor->getKey(),
+                ]);
+            });
+        } catch (\Throwable $exception) {
+            Storage::disk('media')->delete($path);
+
+            throw $exception;
+        }
     }
 
     /**
@@ -131,7 +153,7 @@ final class CatalogMedia
     {
         $extension = $file->guessExtension();
 
-        if (! in_array($extension, ['jpg', 'jpeg', 'png', 'webp'], true)) {
+        if (! in_array($extension, ['jpg', 'jpeg', 'webp'], true)) {
             throw new UnexpectedValueException('The uploaded file is not an accepted image format.');
         }
 

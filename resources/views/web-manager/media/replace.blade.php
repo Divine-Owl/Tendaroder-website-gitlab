@@ -58,22 +58,30 @@
                     <div>
                         <label for="berkas" class="block text-[13px] uppercase tracking-[0.14em]">{{ $locale === 'en' ? 'New file' : 'Berkas baru' }}</label>
 
-                        <div class="mt-2 border border-hairline p-6">
-                            <input
-                                id="berkas"
-                                type="file"
-                                name="berkas"
-                                aria-invalid="{{ $errors->has('berkas') ? 'true' : 'false' }}"
-                                aria-describedby="berkas-error"
-                                accept="image/jpeg,image/png,image/webp"
-                                required
-                                class="w-full text-base file:mr-4 file:rounded-none file:border file:border-hairline file:bg-transparent file:px-3 file:py-2 file:text-[13px] file:uppercase file:tracking-[0.14em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                            />
+                        <div class="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <p class="text-[12px] uppercase tracking-[0.14em] text-ink-70">{{ $locale === 'en' ? 'Current' : 'Saat ini' }}</p>
+                                <figure class="mt-1 relative flex h-40 w-full items-center justify-center overflow-hidden border border-hairline bg-paper">
+                                    <img src="{{ $media->url() }}" alt="{{ $media->alt_text ?? '' }}" class="absolute inset-0 h-full w-full object-cover" />
+                                </figure>
+                            </div>
+                            <div>
+                                <p class="text-[12px] uppercase tracking-[0.14em] text-ink-70">{{ $locale === 'en' ? 'New preview' : 'Pratinjau baru' }}</p>
+                                <figure class="mt-1 relative flex h-40 w-full items-center justify-center overflow-hidden border border-hairline bg-paper">
+                                    <span id="replace-preview-empty" class="px-4 text-center text-[13px] uppercase tracking-[0.14em] text-ink-70">{{ $locale === 'en' ? 'Choose a file' : 'Pilih berkas' }}</span>
+                                </figure>
+                            </div>
                         </div>
-
-                        <p class="mt-2 text-base text-ink-70">
-                            {{ $locale === 'en' ? 'Upload a JPG, PNG or WebP image, at most 10 MB each.' : 'Unggah gambar JPG, PNG, atau WebP, maksimal 10 MB per gambar.' }}
-                        </p>
+                        <p id="replace-preview-meta" class="mt-1 text-sm text-ink-70"></p>
+                        <x-media-dropzone
+                            id="berkas"
+                            name="berkas"
+                            :multiple="false"
+                            :max-mb="10"
+                            :required="true"
+                            label-id="Seret & lepas berkas pengganti (JPG / WebP) atau klik"
+                            label-en="Drag & drop replacement image (JPG / WebP) or click"
+                        />
 
                         @if ($errors->has('berkas'))
                             @foreach ($errors->get('berkas') as $message)
@@ -127,5 +135,30 @@
                 </p>
             @endif
         </main>
+        <script>
+            (function () {
+                var input = document.getElementById('berkas');
+                var empty = document.getElementById('replace-preview-empty');
+                var meta = document.getElementById('replace-preview-meta');
+                var figure = empty ? empty.parentNode : null;
+                var img = null;
+                if (input && figure) {
+                    input.addEventListener('change', function () {
+                        var file = input.files && input.files[0];
+                        if (!file) return;
+                        var url = URL.createObjectURL(file);
+                        if (!img) {
+                            img = document.createElement('img');
+                            img.className = 'absolute inset-0 h-full w-full object-cover';
+                            figure.appendChild(img);
+                        }
+                        img.src = url;
+                        img.alt = file.name;
+                        if (empty) empty.classList.add('hidden');
+                        if (meta) meta.textContent = file.name + ' (' + (file.size / 1048576).toFixed(2) + ' MB)';
+                    });
+                }
+            })();
+        </script>
     </body>
 </html>

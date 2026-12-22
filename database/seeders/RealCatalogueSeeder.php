@@ -42,7 +42,7 @@ class RealCatalogueSeeder extends Seeder
             'deskripsi' => 'Tenda roder konvensional — model standar dengan atap miring. Pilih ukuran 4×6 (minimum) atau lebih besar.',
             'kapasitas' => 'Kapasitas 40–250 orang',
             'harga_m2' => 45_000,
-            'image' => 'Roder_Konvensional.png',
+            'image' => 'Roder_Konvensional.jpg',
             'kategori' => ['id' => 'Konvensional', 'en' => 'Conventional'],
         ],
         [
@@ -51,7 +51,7 @@ class RealCatalogueSeeder extends Seeder
             'deskripsi' => 'Tenda roder serut — atap bergelombang khas dengan rangka kokoh.',
             'kapasitas' => 'Kapasitas 40–250 orang',
             'harga_m2' => 55_000,
-            'image' => 'Roder_Serut.png',
+            'image' => 'Roder_Serut.jpg',
             'kategori' => ['id' => 'Serut', 'en' => 'Scalloped'],
         ],
         [
@@ -60,7 +60,7 @@ class RealCatalogueSeeder extends Seeder
             'deskripsi' => 'Tenda roder transparan — dinding dan atap transparan untuk pencahayaan alami.',
             'kapasitas' => 'Kapasitas 40–250 orang',
             'harga_m2' => 80_000,
-            'image' => 'Roder_Transparan.png',
+            'image' => 'Roder_Transparan.jpg',
             'kategori' => ['id' => 'Transparan', 'en' => 'Transparent'],
         ],
     ];
@@ -146,7 +146,7 @@ class RealCatalogueSeeder extends Seeder
             return $existing;
         }
 
-        $extension = pathinfo($file, PATHINFO_EXTENSION) ?: 'png';
+        $extension = strtolower(pathinfo($file, PATHINFO_EXTENSION) ?: 'jpg');
         $path = 'media/katalog/genuine/'.Str::ulid().'.'.$extension;
         Storage::disk('media')->put($path, file_get_contents($source));
 
@@ -156,7 +156,7 @@ class RealCatalogueSeeder extends Seeder
             'nama' => $file,
             'path' => $path,
             'disk' => 'media',
-            'mime_type' => $extension === 'png' ? 'image/png' : 'image/jpeg',
+            'mime_type' => $extension === 'webp' ? 'image/webp' : 'image/jpeg',
             'ekstensi' => $extension,
             'ukuran' => filesize($source),
             'jenis' => MediaKind::Gambar,

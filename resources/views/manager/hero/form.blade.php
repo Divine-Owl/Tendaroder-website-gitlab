@@ -29,8 +29,27 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('manager.hero.update') }}" class="mt-8">
+            <form method="POST" enctype="multipart/form-data" action="{{ route('manager.hero.update') }}" class="mt-8">
                 @csrf
+
+                <div class="mb-6 pb-6 border-b border-hairline">
+                    <p class="block text-[13px] uppercase tracking-[0.14em]">
+                        {{ tval(['id' => 'Unggah foto hero baru (langsung)', 'en' => 'Upload new hero photo (direct)']) }}
+                    </p>
+                    <x-media-dropzone
+                        id="hero_image"
+                        name="hero_image"
+                        :multiple="false"
+                        :max-mb="5"
+                        label-id="Seret & lepas foto hero (JPG / WebP) atau klik"
+                        label-en="Drag & drop hero photo (JPG / WebP) or click"
+                    />
+                    @if ($errors->has('hero_image'))
+                        @foreach ($errors->get('hero_image') as $message)
+                            <p id="hero_image-error" class="mt-2 text-sm text-rust">{{ $message }}</p>
+                        @endforeach
+                    @endif
+                </div>
 
                 <div>
                     <label for="hero_media_id" class="block text-[13px] uppercase tracking-[0.14em]">{{ tval($copy['label']) }}</label>
@@ -92,8 +111,28 @@
                         @endif
                     </p>
 
-                    @if ($mediaOptions->isEmpty())
-                        <p class="mt-2 text-sm text-ink-70">{{ tval(['id' => 'Belum ada media untuk dipilih.', 'en' => 'No media to choose from yet.']) }}</p>
+                    @if ($mediaOptions->isNotEmpty())
+                        <div class="mt-4">
+                            <p class="text-[12px] uppercase tracking-[0.14em] text-ink-70">{{ tval(['id' => 'Atau klik langsung dari pustaka media', 'en' => 'Or click directly from the media library']) }}</p>
+                            <div class="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3" id="hero-media-grid">
+                                @foreach ($mediaOptions as $media)
+                                    @php $isSelected = (string) old('hero_media_id', $current ?? '') === (string) $media->id; @endphp
+                                    <button
+                                        type="button"
+                                        data-hero-pick="{{ $media->id }}"
+                                        aria-pressed="{{ $isSelected ? 'true' : 'false' }}"
+                                        class="group flex flex-col overflow-hidden border text-left transition-colors focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink {{ $isSelected ? 'border-ink ring-1 ring-ink' : 'border-hairline hover:border-ink' }}"
+                                    >
+                                        <span class="relative block h-24 w-full bg-paper">
+                                            <img src="{{ $media->url() }}" alt="{{ $media->alt_text ?? $media->nama }}" loading="lazy" decoding="async" class="h-full w-full object-cover" />
+                                        </span>
+                                        <span class="truncate px-2 py-1.5 text-xs text-ink">{{ $media->nama }}</span>
+                                    </button>
+                                @endforeach
+                            </div>
+                        </div>
+                    @else
+                        <p class="mt-2 text-sm text-ink-70">{{ tval(['id' => 'Belum ada media untuk dipilih. Minta Web Manager mengunggah foto di Pustaka Media (/admin/media/create).', 'en' => 'No media to choose from yet. Ask the Web Manager to upload a photo in the Media Library (/admin/media/create).']) }}</p>
                     @endif
                 </div>
 
@@ -148,7 +187,30 @@
                     }
                 }
 
-                select.addEventListener('change', sync);
+                var cards = document.querySelectorAll('[data-hero-pick]');
+                function syncCards() {
+                    var val = select.value;
+                    cards.forEach(function (btn) {
+                        var active = btn.getAttribute('data-hero-pick') === val;
+                        btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+                        btn.classList.toggle('border-ink', active);
+                        btn.classList.toggle('ring-1', active);
+                        btn.classList.toggle('ring-ink', active);
+                        btn.classList.toggle('border-hairline', !active);
+                    });
+                }
+                cards.forEach(function (btn) {
+                    btn.addEventListener('click', function () {
+                        select.value = btn.getAttribute('data-hero-pick') || '';
+                        sync();
+                        syncCards();
+                    });
+                });
+
+                select.addEventListener('change', function () {
+                    sync();
+                    syncCards();
+                });
             })();
 
             document.querySelector('form')?.addEventListener('submit', function () {

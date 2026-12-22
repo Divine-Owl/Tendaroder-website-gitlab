@@ -46,7 +46,7 @@ trait HandlesMediaFields
      * The format is checked twice on purpose: `image` refuses a file that is
      * not an image at all, and `mimes` refuses the image formats the
      * specification does not accept (a GIF is an image, but the library takes
-     * JPG, PNG and WebP).
+     * JPG and WebP).
      *
      * @return list<mixed>
      */
@@ -56,7 +56,7 @@ trait HandlesMediaFields
             'required',
             'file',
             'image',
-            'mimes:jpg,jpeg,png,webp',
+            'mimes:jpg,jpeg,webp',
             'max:'.self::MAX_FILE_KILOBYTES,
         ];
     }

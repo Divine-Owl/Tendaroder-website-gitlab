@@ -222,6 +222,7 @@ Route::middleware('auth')->group(function (): void {
     Route::post('/owner/web-manager/create', [WebManagerController::class, 'store'])->name('owner.web-manager.create');
 
     Route::post('/owner/web-manager/{user}/revoke', [WebManagerController::class, 'revoke'])->name('owner.web-manager.revoke');
+    Route::post('/owner/web-manager/{user}/reset-two-factor', [WebManagerController::class, 'resetTwoFactor'])->name('owner.web-manager.reset-two-factor');
 });
 
 // Event — the operational module's entry screen (concept/05-event-management.md).

@@ -1,3 +1,4 @@
+@php $locale = $locale ?? app()->getLocale(); @endphp
 <!DOCTYPE html>
 <html lang="{{ app()->getLocale() }}" @class(['dark' => (string) request()->cookie('tendaroder-theme') === 'dark'])>
     <head>
@@ -24,9 +25,27 @@
                 {{ $locale === 'en' ? 'Scan this QR code with your authenticator app, then enter the code shown by that app.' : 'Pindai kode QR ini dengan aplikasi autentikator Anda, lalu masukkan kode yang ditampilkan aplikasi itu.' }}
             </p>
 
-            <div class="mt-6 border border-hairline p-4">
+            <div class="mt-6 border border-hairline bg-white p-4 [&>svg]:mx-auto [&>svg]:block [&>svg]:h-auto [&>svg]:w-full [&>svg]:max-w-[280px]">
                 {!! $qrCode !!}
             </div>
+
+            @if (!empty($secret))
+                <div class="mt-4 border border-hairline bg-paper p-3">
+                    <p class="text-[11px] uppercase tracking-[0.14em] text-ink-70">
+                        {{ $locale === 'en' ? 'Manual setup key (if QR cannot be scanned)' : 'Kunci manual (jika QR tidak terbaca)' }}
+                    </p>
+                    <div class="mt-1.5 flex items-center justify-between gap-2">
+                        <code id="totp-secret" class="break-all font-mono text-sm font-medium tracking-wider text-ink select-all">{{ $secret }}</code>
+                        <button
+                            type="button"
+                            onclick="navigator.clipboard && navigator.clipboard.writeText(document.getElementById('totp-secret').textContent.trim())"
+                            class="shrink-0 border border-ink px-2.5 py-1 text-[11px] uppercase tracking-[0.12em] text-ink hover:bg-ink hover:text-ivory"
+                        >
+                            {{ $locale === 'en' ? 'Copy' : 'Salin' }}
+                        </button>
+                    </div>
+                </div>
+            @endif
 
             <form method="POST" action="{{ route('auth.two-factor.enrol') }}" class="mt-8">
                 @csrf
