@@ -21,16 +21,22 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
-        // ngrok terminates TLS and forwards plain HTTP to the local server,
-        // so asset URLs would emit `http://` unless the proxy is trusted.
-        // Trust the tunnel so `asset()`/`url()` generate https URLs.
-        $middleware->trustProxies(
-            at: '*',
-            headers: Request::HEADER_X_FORWARDED_FOR
-                | Request::HEADER_X_FORWARDED_HOST
-                | Request::HEADER_X_FORWARDED_PROTO
-                | Request::HEADER_X_FORWARDED_PORT,
-        );
+        // Only trust forwarded proxy headers when explicitly configured via
+        // TRUSTED_PROXIES (e.g. a verified reverse proxy IP/CIDR, or `*` for
+        // local ngrok tunnels). Never default to wildcard `*` in production
+        // so clients cannot spoof X-Forwarded-For or X-Forwarded-Host.
+        $trustedProxies = env('TRUSTED_PROXIES');
+        if (is_string($trustedProxies) && trim($trustedProxies) !== '') {
+            $middleware->trustProxies(
+                at: trim($trustedProxies) === '*'
+                    ? '*'
+                    : array_map('trim', explode(',', $trustedProxies)),
+                headers: Request::HEADER_X_FORWARDED_FOR
+                    | Request::HEADER_X_FORWARDED_HOST
+                    | Request::HEADER_X_FORWARDED_PROTO
+                    | Request::HEADER_X_FORWARDED_PORT,
+            );
+        }
 
         // Both middlewares are appended to the `web` group, so every web
         // request passes through them — including the routes added later.

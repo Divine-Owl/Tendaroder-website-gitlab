@@ -10,10 +10,13 @@ Options -Indexes
     RewriteRule ^\.env$ - [F,L]
     RewriteRule ^\.env\..+$ - [F,L]
     RewriteRule ^\.git(/|$) - [F,L]
+    RewriteRule ^\.(github|impeccable|integrity)(/|$) - [F,L]
     RewriteRule \.sql$ - [F,L]
+    RewriteRule \.zip$ - [F,L]
     RewriteRule ^composer\.(json|lock)$ - [F,L]
     RewriteRule ^(vendor|node_modules|scripts)/ - [F,L]
     RewriteRule ^storage/(framework|logs)/ - [F,L]
+    RewriteRule ^storage/app/private(/|$) - [F,L]
     RewriteRule ^storage/\.htaccess$ - [F,L]
     RewriteRule ^artisan$ - [F,L]
     RewriteRule ^database/dumps/ - [F,L]
@@ -21,6 +24,8 @@ Options -Indexes
     RewriteRule ^\.opencode(/|$) - [F,L]
     RewriteRule ^\.worktrees(/|$) - [F,L]
     RewriteRule ^\.commandcode(/|$) - [F,L]
+    RewriteRule ^cj_bf\.txt$ - [F,L]
+    RewriteRule ^(ev-live|now2)\.html$ - [F,L]
 
     # Media under /media (and the legacy /storage): serve existing files
     # directly; anything else goes to Laravel, which streams the public disk
@@ -40,6 +45,6 @@ Options -Indexes
     RewriteRule ^ index.php [L]
 </IfModule>
 
-<FilesMatch "^(\.env|\.env\..+|.*\.sql|composer\.(json|lock))$">
+<FilesMatch "^(\.env|\.env\..+|.*\.sql|.*\.zip|composer\.(json|lock)|cj_bf\.txt)$">
     Require all denied
 </FilesMatch>

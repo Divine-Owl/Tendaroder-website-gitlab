@@ -12,10 +12,17 @@ DB_NAME="${DEMO_DB:-test_preview_main}"
 
 EXCLUDES=(
   --exclude=.git
+  --exclude=.github
+  --exclude=.gitlab-ci.yml
+  --exclude=.integrity
+  --exclude=.impeccable
   --exclude=node_modules
   --exclude=.env
+  --exclude=*.zip
+  --exclude=Tendaroder-main-cpanel.zip
   --exclude=Tendaroder.zip
   --exclude=vendor.zip
+  --exclude=Catalogue
   --exclude=docs
   --exclude=.superpowers
   --exclude=deploy
@@ -29,10 +36,13 @@ EXCLUDES=(
   --exclude=concept
   --exclude=/Report.md
   --exclude=/AGENTS.md
+  --exclude=/CHANGELOG.md
+  --exclude=/DEPLOY-SHARED-HOSTING.md
   --exclude=/Pamphlet.md
   --exclude=/PRODUCT.md
   --exclude=/cj_bf.txt
   --exclude=/ev-live.html
+  --exclude=/now2.html
   --exclude=/package.json
   --exclude=/package-lock.json
   --exclude=/vite.config.js
@@ -81,6 +91,11 @@ cp "$ROOT/deploy/cpanel-storage-htaccess.txt" "$DEST/storage/.htaccess"
 # 6) one-shot web installer + plain SQL it imports (no routines/triggers,
 #     so the installer's simple ';'-splitter is safe)
 cp "$ROOT/deploy/install.php" "$DEST/install.php"
+if [ ! -f "$ROOT/.env" ]; then
+  echo "error: $ROOT/.env is required to dump $DB_NAME" >&2
+  exit 1
+fi
+mkdir -p "$DEST/database/dumps"
 export MYSQL_PWD="$(grep -E '^DB_PASSWORD=' "$ROOT/.env" | head -1 | cut -d= -f2-)"
 DBUSER="$(grep -E '^DB_USERNAME=' "$ROOT/.env" | head -1 | cut -d= -f2-)"
 mysqldump --no-tablespaces --single-transaction --default-character-set=utf8mb4 \
