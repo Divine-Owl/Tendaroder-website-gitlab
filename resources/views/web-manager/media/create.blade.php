@@ -41,22 +41,19 @@
                          accepts a dropped file on it without a line of
                          JavaScript, so the zone is real and not a picture of
                          one. --}}
-                    <div class="mt-2 border border-hairline p-6">
-                        <input
-                            id="berkas"
-                            type="file"
-                            name="berkas"
-                            aria-invalid="{{ $errors->has('berkas') ? 'true' : 'false' }}"
-                            aria-describedby="berkas-error"
-                            accept="image/jpeg,image/png,image/webp"
-                            required
-                            class="w-full text-base file:mr-4 file:rounded-none file:border file:border-hairline file:bg-transparent file:px-3 file:py-2 file:text-[13px] file:uppercase file:tracking-[0.14em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                        />
-                    </div>
-
-                    <p class="mt-2 text-base text-ink-70">
-                        {{ $locale === 'en' ? 'Upload a JPG, PNG or WebP image, at most 10 MB each.' : 'Unggah gambar JPG, PNG, atau WebP, maksimal 10 MB per gambar.' }}
-                    </p>
+                    <figure class="mt-2 relative flex h-48 w-full items-center justify-center overflow-hidden border border-hairline bg-paper">
+                        <span id="upload-preview-empty" class="px-4 text-center text-[13px] uppercase tracking-[0.14em] text-ink-70">{{ $locale === 'en' ? 'Image preview appears here' : 'Pratinjau gambar tampil di sini' }}</span>
+                    </figure>
+                    <p id="upload-preview-meta" class="mt-1 text-sm text-ink-70"></p>
+                    <x-media-dropzone
+                        id="berkas"
+                        name="berkas"
+                        :multiple="false"
+                        :max-mb="10"
+                        :required="true"
+                        label-id="Seret & lepas gambar (JPG / WebP) atau klik"
+                        label-en="Drag & drop image (JPG / WebP) or click"
+                    />
 
                     @if ($errors->has('berkas'))
                         @foreach ($errors->get('berkas') as $message)
@@ -134,7 +131,7 @@
                             aria-describedby="label_contoh-error"
                             value="1"
                             class="accent-ink"
-                            @checked(old('label_contoh', '1') === '1')
+                            @checked(old('label_contoh', '0') === '1')
                         />
                         {{ $locale === 'en' ? 'Mark as placeholder' : 'Tandai sebagai contoh' }}
                     </label>
@@ -163,5 +160,30 @@
                 </div>
             </form>
         </main>
+        <script>
+            (function () {
+                var input = document.getElementById('berkas');
+                var empty = document.getElementById('upload-preview-empty');
+                var meta = document.getElementById('upload-preview-meta');
+                var figure = empty ? empty.parentNode : null;
+                var img = null;
+                if (input && figure) {
+                    input.addEventListener('change', function () {
+                        var file = input.files && input.files[0];
+                        if (!file) return;
+                        var url = URL.createObjectURL(file);
+                        if (!img) {
+                            img = document.createElement('img');
+                            img.className = 'absolute inset-0 h-full w-full object-cover';
+                            figure.appendChild(img);
+                        }
+                        img.src = url;
+                        img.alt = file.name;
+                        if (empty) empty.classList.add('hidden');
+                        if (meta) meta.textContent = file.name + ' (' + (file.size / 1048576).toFixed(2) + ' MB)';
+                    });
+                }
+            })();
+        </script>
     </body>
 </html>

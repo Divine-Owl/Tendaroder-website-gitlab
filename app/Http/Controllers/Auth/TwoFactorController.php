@@ -131,6 +131,8 @@ class TwoFactorController extends Controller
 
         return view('auth.two-factor-enrol', [
             'qrCode' => TwoFactorService::enrolmentQrCode($user, $secret),
+            'secret' => $secret,
+            'locale' => app()->getLocale(),
         ]);
     }
 

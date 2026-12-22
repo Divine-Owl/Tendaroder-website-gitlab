@@ -56,6 +56,16 @@ class WebManagerController extends Controller
     ];
 
     /**
+     * The bilingual notice shown after rotating the Web Manager's authenticator device.
+     *
+     * @var array{id: string, en: string}
+     */
+    public const TWO_FACTOR_RESET_NOTICE = [
+        'id' => 'Perangkat autentikator Web Manager telah direset. Akun wajib memindai kode QR baru saat masuk berikutnya.',
+        'en' => 'Web Manager authenticator device reset. The account must enrol a new QR code on next sign-in.',
+    ];
+
+    /**
      * The Web Manager accounts and their status.
      *
      * The last sign-in is derived from the audit log: the data model carries
@@ -248,5 +258,41 @@ class WebManagerController extends Controller
         SessionTerminator::terminateAllSessions($user);
 
         return redirect()->route('owner.web-manager.index');
+    }
+
+    /**
+     * Reset the Web Manager's enrolled authenticator device so a replacement
+     * device or developer must complete fresh 2FA enrolment on next sign-in.
+     *
+     * Two-factor enforcement remains active; active sessions are terminated
+     * immediately and the reset is recorded in the append-only audit log.
+     */
+    public function resetTwoFactor(User $user): RedirectResponse
+    {
+        Gate::authorize('manage-web-manager', $user);
+
+        if ($user->accountStatus() !== AccountStatus::Aktif) {
+            return redirect()->route('owner.web-manager.index');
+        }
+
+        $actor = Auth::user();
+        $wasConfirmed = $user->hasConfirmedTwoFactor();
+
+        DB::transaction(function () use ($actor, $user, $wasConfirmed): void {
+            $user->two_factor_secret = null;
+            $user->two_factor_confirmed_at = null;
+            $user->save();
+
+            AuditLogger::record($actor, 'ubah', 'akun', $user->id, [
+                'two_factor_confirmed' => $wasConfirmed,
+            ], [
+                'two_factor_confirmed' => false,
+            ]);
+        });
+
+        SessionTerminator::terminateAllSessions($user);
+
+        return redirect()->route('owner.web-manager.index')
+            ->with('web_manager_notice', self::TWO_FACTOR_RESET_NOTICE);
     }
 }

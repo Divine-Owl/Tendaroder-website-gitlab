@@ -89,13 +89,29 @@
                 <div class="mt-4">
                     <label for="gambar" class="block text-[13px] uppercase tracking-[0.14em]">{{ tval($copy['uploadImage']) }}</label>
                     <p class="mt-1 text-sm text-ink-70">{{ tval($copy['uploadImageHint']) }}</p>
-                    <input
+                    <figure class="mt-2 relative flex h-40 w-full max-w-sm items-center justify-center overflow-hidden border border-hairline bg-paper">
+                        @if ($item?->media)
+                            <img
+                                id="vendor-item-media-preview"
+                                src="{{ $item->media->url() }}"
+                                alt="{{ $item->media->alt_text }}"
+                                loading="lazy"
+                                decoding="async"
+                                class="absolute inset-0 h-full w-full object-cover"
+                            />
+                            <span id="vendor-item-media-empty" class="hidden px-4 text-center text-[13px] uppercase tracking-[0.14em] text-ink-70">{{ tval(['id' => 'Belum ada foto dipilih', 'en' => 'No photo selected']) }}</span>
+                        @else
+                            <span id="vendor-item-media-empty" class="px-4 text-center text-[13px] uppercase tracking-[0.14em] text-ink-70">{{ tval(['id' => 'Belum ada foto dipilih', 'en' => 'No photo selected']) }}</span>
+                        @endif
+                    </figure>
+                    <p id="vendor-item-media-meta" class="mt-1 text-sm text-ink-70"></p>
+                    <x-media-dropzone
                         id="gambar"
-                        type="file"
                         name="gambar"
-                        accept="image/jpeg,image/png,image/webp"
-                        aria-describedby="gambar-error"
-                        class="mt-2 block w-full text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink file:mr-3 file:min-h-[44px] file:border file:border-ink file:bg-transparent file:px-3 file:py-2 file:text-[13px] file:uppercase file:tracking-[0.14em]"
+                        :multiple="false"
+                        :max-mb="5"
+                        label-id="Seret & lepas foto produk (JPG / WebP) atau klik"
+                        label-en="Drag & drop product photo (JPG / WebP) or click"
                     />
                     @if ($errors->has('gambar'))
                         @foreach ($errors->get('gambar') as $message)
@@ -376,6 +392,29 @@
                             submit.disabled = true;
                             submit.setAttribute('aria-busy', 'true');
                         }
+                    });
+                }
+                var imgInput = document.getElementById('gambar');
+                var imgEmpty = document.getElementById('vendor-item-media-empty');
+                var imgMeta = document.getElementById('vendor-item-media-meta');
+                var imgFig = imgEmpty ? imgEmpty.parentNode : null;
+                var imgEl = document.getElementById('vendor-item-media-preview');
+                if (imgInput && imgFig) {
+                    imgInput.addEventListener('change', function () {
+                        var file = imgInput.files && imgInput.files[0];
+                        if (!file) return;
+                        var url = URL.createObjectURL(file);
+                        if (!imgEl) {
+                            imgEl = document.createElement('img');
+                            imgEl.id = 'vendor-item-media-preview';
+                            imgEl.className = 'absolute inset-0 h-full w-full object-cover';
+                            imgFig.appendChild(imgEl);
+                        }
+                        imgEl.src = url;
+                        imgEl.alt = file.name;
+                        imgEl.classList.remove('hidden');
+                        if (imgEmpty) imgEmpty.classList.add('hidden');
+                        if (imgMeta) imgMeta.textContent = file.name + ' (' + (file.size / 1048576).toFixed(2) + ' MB)';
                     });
                 }
             })();

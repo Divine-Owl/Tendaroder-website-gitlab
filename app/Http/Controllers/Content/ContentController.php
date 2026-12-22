@@ -10,13 +10,17 @@ use App\Enums\JenisAcara;
 use App\Enums\JenisArtikel;
 use App\Enums\KontenJenis;
 use App\Enums\KontenStatus;
+use App\Enums\MediaFolder;
 use App\Enums\Module;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Content\StoreContentRequest;
 use App\Http\Requests\Content\UpdateContentRequest;
 use App\Models\Event;
+use App\Models\GalleryAlbum;
+use App\Models\GalleryAlbumMedia;
 use App\Models\KontenSitus;
 use App\Models\Media;
+use App\Support\CatalogMedia;
 use App\Models\User;
 use App\Support\ContentNotice;
 use Carbon\CarbonInterface;
@@ -211,14 +215,28 @@ class ContentController extends Controller
         }
 
         $payload = $request->validated();
+        unset($payload['photos']);
+        $photos = $request->file('photos', []);
         $actor = Auth::user();
 
-        DB::transaction(function () use ($type, $model, $payload, $actor): void {
+        DB::transaction(function () use ($type, $model, $payload, $photos, $actor): void {
             $row = new $model;
             $row->fill($payload);
             // The proposal's status: the form never publishes the row — the
             // status is the server's, never the payload's.
             $this->propose($row, $actor);
+
+            if ($type === 'gallery' && $row instanceof GalleryAlbum && is_array($photos) && count($photos) > 0) {
+                $order = 1;
+                foreach ($photos as $photo) {
+                    $media = CatalogMedia::storeInFolder($photo, $actor, MediaFolder::Galeri, $row->nama_acara);
+                    GalleryAlbumMedia::create([
+                        'gallery_album_id' => $row->getKey(),
+                        'media_id' => $media->getKey(),
+                        'urutan' => $order++,
+                    ]);
+                }
+            }
 
             AuditLogger::record($actor, 'buat', 'konten', $row->id, null, $this->auditValues($type, $row));
         });
@@ -246,10 +264,15 @@ class ContentController extends Controller
 
         $row = $resolver['row'];
         $payload = $request->validated();
+        $removeFrameIds = array_map('intval', $payload['remove_frame_ids'] ?? []);
+        $frameOrders = $payload['frame_orders'] ?? [];
+        unset($payload['photos'], $payload['remove_frame_ids'], $payload['frame_orders']);
+        $photos = $request->file('photos', []);
         $actor = Auth::user();
 
-        DB::transaction(function () use ($type, $row, $payload, $actor): void {
+        DB::transaction(function () use ($type, $row, $payload, $photos, $removeFrameIds, $frameOrders, $actor): void {
             $before = $this->auditValues($type, $row);
+            $framesChanged = false;
 
             // A published row edited again is a re-proposal: the row goes
             // back into the pending and the decision is superseded. A rejected
@@ -266,9 +289,40 @@ class ContentController extends Controller
             $row->fill($payload);
             $row->save();
 
+            if ($type === 'gallery' && $row instanceof GalleryAlbum) {
+                if (count($removeFrameIds) > 0) {
+                    $deleted = $row->frames()->whereIn('id', $removeFrameIds)->delete();
+                    if ($deleted > 0) {
+                        $framesChanged = true;
+                    }
+                }
+
+                if (is_array($frameOrders) && count($frameOrders) > 0) {
+                    foreach ($frameOrders as $frameId => $orderValue) {
+                        $updated = $row->frames()->where('id', (int) $frameId)->update(['urutan' => (int) $orderValue]);
+                        if ($updated > 0) {
+                            $framesChanged = true;
+                        }
+                    }
+                }
+
+                if (is_array($photos) && count($photos) > 0) {
+                    $nextOrder = ((int) $row->frames()->max('urutan')) + 1;
+                    foreach ($photos as $photo) {
+                        $media = CatalogMedia::storeInFolder($photo, $actor, MediaFolder::Galeri, $row->nama_acara);
+                        GalleryAlbumMedia::create([
+                            'gallery_album_id' => $row->getKey(),
+                            'media_id' => $media->getKey(),
+                            'urutan' => $nextOrder++,
+                        ]);
+                    }
+                    $framesChanged = true;
+                }
+            }
+
             $after = $this->auditValues($type, $row);
 
-            if ($before === $after) {
+            if ($before === $after && ! $framesChanged) {
                 return;
             }
 
@@ -370,6 +424,9 @@ class ContentController extends Controller
                     session(UpdateContentRequest::FAILURE_KEYS, []),
                 ),
             ),
+            'galleryFrames' => ($type === 'gallery' && $row instanceof GalleryAlbum)
+                ? $row->frames()->with('media')->get()
+                : collect(),
             'copy' => self::COPY,
         ];
     }
@@ -421,24 +478,40 @@ class ContentController extends Controller
         }
 
         if ($source !== null) {
-            switch ($source) {
-                case 'media':
-                    $options = Media::query()->orderBy('nama')->get();
-                    break;
-                case 'event':
-                    $options = Event::query()->orderByDesc('tanggal_event')->orderByDesc('id')->get();
-                    break;
-                case 'parents':
-                case 'konten_situs':
-                    $options = KontenSitus::query()->where('jenis', KontenJenis::Area)->orderBy('judul')->get();
-                    break;
-                default:
-                    $options = [];
-            }
+            $empty = [['value' => '', 'label' => '—']];
 
-            return $options->map(
-                fn ($row): array => ['value' => $row->id, 'label' => $row->judul],
-            )->all();
+            return match ($source) {
+                'media' => array_merge(
+                    $empty,
+                    Media::query()->orderBy('nama')->get()->map(
+                        fn (Media $row): array => [
+                            'value' => (string) $row->id,
+                            'label' => $row->nama,
+                            'url' => $row->url(),
+                            'alt' => (string) ($row->alt_text ?? ''),
+                        ],
+                    )->all(),
+                ),
+                'event' => array_merge(
+                    $empty,
+                    Event::query()->orderByDesc('tanggal_event')->orderByDesc('id')->get()->map(
+                        fn (Event $row): array => [
+                            'value' => (string) $row->id,
+                            'label' => $row->nama_event,
+                        ],
+                    )->all(),
+                ),
+                'parents', 'konten_situs' => array_merge(
+                    $empty,
+                    KontenSitus::query()->where('jenis', KontenJenis::Area)->orderBy('judul')->get()->map(
+                        fn (KontenSitus $row): array => [
+                            'value' => (string) $row->id,
+                            'label' => $row->judul,
+                        ],
+                    )->all(),
+                ),
+                default => [],
+            };
         }
 
         return [];

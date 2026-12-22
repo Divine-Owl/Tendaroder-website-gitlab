@@ -118,7 +118,7 @@ class MediaUploadTest extends TestCase
         Storage::fake('media');
 
         $this->actingAs($this->webManager())->post(route('admin.media.store'), [
-            'berkas' => UploadedFile::fake()->image('tenda.png', 2000, 1500),
+            'berkas' => UploadedFile::fake()->image('tenda.jpg', 2000, 1500),
             'alt_text' => 'Teks alt',
             'folder' => MediaFolder::Katalog->value,
         ]);

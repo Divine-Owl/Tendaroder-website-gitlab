@@ -138,7 +138,7 @@ class SaveCatalogItemRequest extends FormRequest
             // The item's single photo — optional, and an image within a sane
             // size. The file itself is stored by `CatalogMedia`; the rule
             // only admits a plain image type.
-            'gambar' => ['nullable', 'image', 'mimes:jpeg,jpg,png,webp', 'max:5120'],
+            'gambar' => ['nullable', 'image', 'mimes:jpeg,jpg,webp', 'max:5120'],
             // Only the Manager area reads this: the vendor portal forces the
             // supplier from the signed-in vendor's record.
             'vendor_id' => ['nullable', 'integer', 'exists:vendors,id'],

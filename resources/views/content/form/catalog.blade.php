@@ -28,11 +28,11 @@
         <main id="konten" class="mx-auto w-full max-w-5xl">
             <header class="border-b border-hairline pb-6">
                 @if ($mode === 'create')
-                    <h1 class="text-2xl font-medium">{{ tval($copy['propose']) }} {{ $label['id'] }}</h1>
-                    <p class="mt-1 text-base text-ink-70">Propose a row of the public content</p>
+                    <h1 class="text-2xl font-medium">{{ tval($copy['propose']) }} {{ tval($label) }}</h1>
+                    <p class="mt-1 text-base text-ink-70">{{ tval(['id' => 'Usulkan konten publik baru untuk ditinjau Owner sebelum tayang.', 'en' => 'Propose new public content for Owner review before publishing.']) }}</p>
                 @else
-                    <h1 class="text-2xl font-medium">{{ $label['id'] }} — {{ $row->{$titleColumn} }}</h1>
-                    <p class="mt-1 text-base text-ink-70">Edit the row — the change returns it to menunggu</p>
+                    <h1 class="text-2xl font-medium">{{ tval($label) }} — {{ $row->{$titleColumn} }}</h1>
+                    <p class="mt-1 text-base text-ink-70">{{ tval(['id' => 'Perubahan yang disimpan akan kembali ke status menunggu persetujuan Owner.', 'en' => 'Saved changes return this item to pending Owner approval.']) }}</p>
                 @endif
             </header>
 
@@ -46,7 +46,7 @@
                 </div>
             @endif
 
-            <form action="{{ $action }}" method="POST" class="mt-8 flex flex-col gap-8">
+            <form action="{{ $action }}" method="POST" @if ($type === 'gallery') enctype="multipart/form-data" @endif class="mt-8 flex flex-col gap-8">
                 @csrf
 
                 @foreach ($fields as $name => $field)
@@ -74,11 +74,31 @@
                                 class="mt-2 w-full rounded-none border border-hairline px-3 py-2 text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                             >
                                 @foreach ($field['options'] as $option)
-                                    <option value="{{ $option['value'] }}" @selected(old($name, $field['value']) === $option['value'])>
+                                    <option
+                                        value="{{ $option['value'] }}"
+                                        @if (!empty($option['url'])) data-url="{{ $option['url'] }}" @endif
+                                        @if (isset($option['alt'])) data-alt="{{ $option['alt'] }}" @endif
+                                        @selected((string) old($name, $field['value'] ?? '') === (string) $option['value'])
+                                    >
                                         {{ $option['label'] }}
                                     </option>
                                 @endforeach
                             </select>
+                            @if ($name === 'media_id')
+                                @php
+                                    $selectedMediaOpt = collect($field['options'])->first(
+                                        fn ($opt) => (string) $opt['value'] !== '' && (string) $opt['value'] === (string) old($name, $field['value'] ?? '')
+                                    );
+                                @endphp
+                                <figure class="mt-3 relative flex h-44 w-full max-w-md items-center justify-center overflow-hidden border border-hairline bg-paper">
+                                    @if (!empty($selectedMediaOpt['url']))
+                                        <img id="content-media-preview" src="{{ $selectedMediaOpt['url'] }}" alt="{{ $selectedMediaOpt['alt'] ?? '' }}" class="absolute inset-0 h-full w-full object-cover" />
+                                        <span id="content-media-empty" class="hidden px-4 text-center text-[13px] uppercase tracking-[0.14em] text-ink-70">{{ tval(['id' => 'Belum ada foto dipilih', 'en' => 'No photo selected']) }}</span>
+                                    @else
+                                        <span id="content-media-empty" class="px-4 text-center text-[13px] uppercase tracking-[0.14em] text-ink-70">{{ tval(['id' => 'Belum ada foto dipilih', 'en' => 'No photo selected']) }}</span>
+                                    @endif
+                                </figure>
+                            @endif
                         @elseif ($field['input'] === 'date')
                             <input
                                 type="date"
@@ -126,6 +146,75 @@
                 {{-- An existing row carries its governance status: the staff's
                      proposal returns to menunggu on save, so the line names the
                      state the visitor is working with. --}}
+                
+                @if ($type === 'gallery')
+                    <div class="mt-8 pt-6 border-t border-hairline">
+                        <p class="block text-[13px] uppercase tracking-[0.14em]">
+                            {{ tval(['id' => 'Foto Album Galeri', 'en' => 'Gallery Album Photos']) }}
+                        </p>
+                        <p class="mt-1 text-sm text-ink-70">
+                            {{ tval(['id' => 'Unggah satu atau beberapa foto acara langsung di sini (JPG atau WebP, maks. 20 foto).', 'en' => 'Upload one or multiple event photos directly here (JPG or WebP, up to 20 photos).']) }}
+                        </p>
+
+                        <x-media-dropzone
+                            id="gallery_photos"
+                            name="photos[]"
+                            :multiple="true"
+                            :max-files="20"
+                            :max-mb="5"
+                            label-id="Seret & lepas foto galeri (JPG / WebP) atau klik"
+                            label-en="Drag & drop gallery photos (JPG / WebP) or click"
+                        />
+
+                        @if ($errors->has('photos') || $errors->has('photos.*'))
+                            @foreach (array_merge($errors->get('photos'), collect($errors->get('photos.*'))->flatten()->all()) as $message)
+                                <p class="mt-2 text-sm text-rust">{{ $message }}</p>
+                            @endforeach
+                        @endif
+
+                        @if (isset($galleryFrames) && $galleryFrames->isNotEmpty())
+                            <div class="mt-6">
+                                <p class="text-[12px] uppercase tracking-[0.14em] text-ink-70">
+                                    {{ tval(['id' => 'Foto tersimpan dalam album ini', 'en' => 'Saved photos in this album']) }}
+                                </p>
+                                <div class="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                                    @foreach ($galleryFrames as $frame)
+                                        <div class="flex flex-col border border-hairline bg-paper p-2">
+                                            <div class="relative h-28 w-full overflow-hidden bg-paper">
+                                                @if ($frame->media)
+                                                    <img
+                                                        src="{{ $frame->media->url() }}"
+                                                        alt="{{ $frame->media->alt_text ?? $frame->media->nama }}"
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                        class="h-full w-full object-cover"
+                                                    />
+                                                @endif
+                                            </div>
+                                            <div class="mt-2 flex items-center justify-between gap-2 text-xs">
+                                                <label class="inline-flex items-center gap-1 text-ink-70">
+                                                    <span>#</span>
+                                                    <input
+                                                        type="number"
+                                                        min="0"
+                                                        name="frame_orders[{{ $frame->id }}]"
+                                                        value="{{ old('frame_orders.'.$frame->id, $frame->urutan) }}"
+                                                        class="w-14 border border-hairline px-1.5 py-0.5 text-xs text-ink"
+                                                    />
+                                                </label>
+                                                <label class="inline-flex items-center gap-1 text-rust cursor-pointer">
+                                                    <input type="checkbox" name="remove_frame_ids[]" value="{{ $frame->id }}" />
+                                                    <span>{{ tval(['id' => 'Hapus', 'en' => 'Remove']) }}</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endif
+                    </div>
+                @endif
+
                 @if ($mode === 'edit' && isset($row->status))
                     @php
                         $statusLabel = $row->status->label();
@@ -154,5 +243,49 @@
                 </a>
             </nav>
         </main>
+        <script>
+            (function () {
+                var mediaSelect = document.getElementById('media_id');
+                var empty = document.getElementById('content-media-empty');
+                var figure = empty ? empty.parentNode : null;
+                var img = document.getElementById('content-media-preview');
+                if (mediaSelect && figure) {
+                    mediaSelect.addEventListener('change', function () {
+                        var opt = mediaSelect.options[mediaSelect.selectedIndex];
+                        var url = opt ? opt.getAttribute('data-url') : '';
+                        if (url) {
+                            if (!img) {
+                                img = document.createElement('img');
+                                img.id = 'content-media-preview';
+                                img.className = 'absolute inset-0 h-full w-full object-cover';
+                                figure.appendChild(img);
+                            }
+                            img.src = url;
+                            img.alt = opt.getAttribute('data-alt') || '';
+                            img.classList.remove('hidden');
+                            if (empty) empty.classList.add('hidden');
+                        } else {
+                            if (img) img.classList.add('hidden');
+                            if (empty) empty.classList.remove('hidden');
+                        }
+                    });
+                }
+
+                var slugInput = document.getElementById('slug');
+                var sourceInput = document.getElementById('judul') || document.getElementById('nama');
+                if (slugInput && sourceInput && !slugInput.value.trim()) {
+                    var slugEdited = false;
+                    slugInput.addEventListener('input', function () { slugEdited = slugInput.value.trim() !== ''; });
+                    sourceInput.addEventListener('input', function () {
+                        if (slugEdited) return;
+                        slugInput.value = sourceInput.value.toLowerCase().trim()
+                            .replace(/[^a-z0-9\s-]/g, '')
+                            .replace(/\s+/g, '-')
+                            .replace(/-+/g, '-')
+                            .replace(/^-|-$/g, '');
+                    });
+                }
+            })();
+        </script>
     </body>
 </html>

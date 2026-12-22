@@ -259,11 +259,33 @@
                         >
                             <option value="">—</option>
                             @foreach ($mediaOptions as $media)
-                                <option value="{{ $media->id }}" @selected((string) old('media_id', $konten->media_id) === (string) $media->id)>
+                                <option
+                                    value="{{ $media->id }}"
+                                    data-url="{{ $media->url() }}"
+                                    data-alt="{{ $media->alt_text }}"
+                                    @selected((string) old('media_id', $konten->media_id) === (string) $media->id)
+                                >
                                     {{ $media->nama }}
                                 </option>
                             @endforeach
                         </select>
+
+                        @php
+                            $selectedHeroMedia = $mediaOptions->firstWhere('id', (int) old('media_id', $konten->media_id ?? 0));
+                        @endphp
+                        <figure class="mt-3 relative flex h-44 w-full max-w-md items-center justify-center overflow-hidden border border-hairline bg-paper">
+                            @if ($selectedHeroMedia)
+                                <img id="admin-media-preview" src="{{ $selectedHeroMedia->url() }}" alt="{{ $selectedHeroMedia->alt_text ?? '' }}" class="absolute inset-0 h-full w-full object-cover" />
+                                <span id="admin-media-empty" class="hidden px-4 text-center text-[13px] uppercase tracking-[0.14em] text-ink-70">{{ $locale === 'en' ? 'No image selected' : 'Belum ada gambar dipilih' }}</span>
+                            @else
+                                <span id="admin-media-empty" class="px-4 text-center text-[13px] uppercase tracking-[0.14em] text-ink-70">{{ $locale === 'en' ? 'No image selected' : 'Belum ada gambar dipilih' }}</span>
+                            @endif
+                        </figure>
+                        <p class="mt-2 text-sm text-ink-70">
+                            <a href="{{ route('admin.media.create') }}" target="_blank" rel="noopener" class="underline decoration-hairline underline-offset-2 hover:text-ink">
+                                {{ $locale === 'en' ? '+ Upload new image to Media Library' : '+ Unggah gambar baru ke Pustaka Media' }}
+                            </a>
+                        </p>
 
                         @if ($errors->has('media_id'))
                             @foreach ($errors->get('media_id') as $message)
@@ -460,5 +482,49 @@
                 </div>
             </form>
         </main>
+        <script>
+            (function () {
+                var select = document.getElementById('media_id');
+                var empty = document.getElementById('admin-media-empty');
+                var figure = empty ? empty.parentNode : null;
+                var img = document.getElementById('admin-media-preview');
+                if (select && figure) {
+                    select.addEventListener('change', function () {
+                        var opt = select.options[select.selectedIndex];
+                        var url = opt ? opt.getAttribute('data-url') : '';
+                        if (url) {
+                            if (!img) {
+                                img = document.createElement('img');
+                                img.id = 'admin-media-preview';
+                                img.className = 'absolute inset-0 h-full w-full object-cover';
+                                figure.appendChild(img);
+                            }
+                            img.src = url;
+                            img.alt = opt.getAttribute('data-alt') || '';
+                            img.classList.remove('hidden');
+                            if (empty) empty.classList.add('hidden');
+                        } else {
+                            if (img) img.classList.add('hidden');
+                            if (empty) empty.classList.remove('hidden');
+                        }
+                    });
+                }
+
+                var slugInput = document.getElementById('slug');
+                var titleInput = document.getElementById('judul');
+                if (slugInput && titleInput && !slugInput.value.trim()) {
+                    var slugEdited = false;
+                    slugInput.addEventListener('input', function () { slugEdited = slugInput.value.trim() !== ''; });
+                    titleInput.addEventListener('input', function () {
+                        if (slugEdited) return;
+                        slugInput.value = titleInput.value.toLowerCase().trim()
+                            .replace(/[^a-z0-9\s-]/g, '')
+                            .replace(/\s+/g, '-')
+                            .replace(/-+/g, '-')
+                            .replace(/^-|-$/g, '');
+                    });
+                }
+            })();
+        </script>
     </body>
 </html>

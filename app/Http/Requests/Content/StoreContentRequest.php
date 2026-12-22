@@ -48,6 +48,10 @@ class StoreContentRequest extends FormRequest
         'max' => ['id' => 'Kolom {field} maksimal :max karakter.', 'en' => 'The {field} may be at most the maximum.'],
         'date' => ['id' => 'Kolom {field} harus berupa tanggal.', 'en' => 'The {field} must be a date.'],
         'after_or_equal' => ['id' => 'Kolom {field} harus sesudah :date.', 'en' => 'The {field} must be after the start date.'],
+        'array' => ['id' => 'Kolom {field} tidak valid.', 'en' => 'The {field} must be a valid list.'],
+        'file' => ['id' => 'Kolom {field} harus berupa berkas.', 'en' => 'The {field} must be a file.'],
+        'image' => ['id' => 'Kolom {field} harus berupa gambar.', 'en' => 'The {field} must be an image.'],
+        'mimes' => ['id' => 'Format gambar harus JPG atau WebP (PNG tidak didukung).', 'en' => 'Image format must be JPG or WebP (PNG is not supported).'],
     ];
 
     /**
@@ -73,6 +77,11 @@ class StoreContentRequest extends FormRequest
                 'required', 'string', 'alpha_dash', 'max:255',
                 Rule::unique('konten_situs', 'slug')->where('jenis', ContentType::jenis($type)),
             ];
+        }
+
+        if ($type === 'gallery') {
+            $rules['photos'] = ['nullable', 'array', 'max:20'];
+            $rules['photos.*'] = ['file', 'image', 'mimes:jpg,jpeg,webp', 'max:5120'];
         }
 
         return $rules;

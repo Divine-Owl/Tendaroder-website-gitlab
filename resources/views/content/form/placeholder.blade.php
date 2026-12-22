@@ -21,8 +21,8 @@
         @include('partials.sign-out')
         <main id="konten" class="mx-auto w-full max-w-5xl">
             <header class="border-b border-hairline pb-6">
-                <h1 class="text-2xl font-medium">{{ tval($copy['propose']) }} {{ $label['id'] }}</h1>
-                <p class="mt-1 text-base text-ink-70">The label of the band the model would carry</p>
+                <h1 class="text-2xl font-medium">{{ tval($copy['propose']) }} {{ tval($label) }}</h1>
+                <p class="mt-1 text-base text-ink-70">{{ tval(['id' => 'Bagian konten ini belum diaktifkan untuk pengajuan.', 'en' => 'This content section is not yet enabled for submissions.']) }}</p>
             </header>
 
             @if ($notice)
@@ -37,7 +37,7 @@
                     {{ tval($copy['notAvailable']) }} {{ $label['id'] }} / {{ $label['en'] }}
                 </p>
                 <p class="mt-1 text-base text-ink-70">
-                    The page renders its band when the documents arrive: no row, no table, no status — and none can be proposed before one exists.
+                    {{ tval(['id' => 'Formulir untuk kategori ini akan tersedia setelah dokumen resmi diaktifkan oleh pengelola.', 'en' => 'The form for this category will become available once the official documents are enabled by the administrator.']) }}
                 </p>
             </div>
 
