@@ -11,6 +11,13 @@
 # Parallel lane worktrees (the orchestrator's lanes)
 /.worktrees/
 
+# Archives & local debug captures (never commit)
+/*.zip
+/database/dumps/*.zip
+/cj_bf.txt
+/ev-live.html
+/now2.html
+
 # Laravel
 /vendor/
 /node_modules/
@@ -33,9 +40,9 @@ yarn-error.log
 .phpactor.json
 /.codex
 /.cursor/
-/.idea
+/.idea/
 /.nova
-/.phpunit.cache
+/.phpunit.cache/
 /.vscode
 /.zed
 /auth.json
