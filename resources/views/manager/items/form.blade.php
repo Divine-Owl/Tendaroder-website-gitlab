@@ -75,24 +75,34 @@
                     <label for="media" class="block text-[13px] uppercase tracking-[0.14em]">
                         {{ tval(['id' => 'Gambar (opsional)', 'en' => 'Photo (optional)']) }}
                     </label>
-                    @if ($item?->media)
-                        <img
-                            src="{{ $item->media->url() }}"
-                            alt="{{ $item->media->alt_text }}"
-                            loading="lazy"
-                            decoding="async"
-                            class="mt-2 h-24 w-32 border border-hairline object-cover"
+                    <figure class="mt-2 relative flex h-40 w-full max-w-sm items-center justify-center overflow-hidden border border-hairline bg-paper">
+                        @if ($item?->media)
+                            <img
+                                id="manager-item-media-preview"
+                                src="{{ $item->media->url() }}"
+                                alt="{{ $item->media->alt_text }}"
+                                loading="lazy"
+                                decoding="async"
+                                class="absolute inset-0 h-full w-full object-cover"
+                            />
+                            <span id="manager-item-media-empty" class="hidden px-4 text-center text-[13px] uppercase tracking-[0.14em] text-ink-70">{{ tval(['id' => 'Pratinjau gambar', 'en' => 'Image preview']) }}</span>
+                        @else
+                            <span id="manager-item-media-empty" class="px-4 text-center text-[13px] uppercase tracking-[0.14em] text-ink-70">{{ tval(['id' => 'Belum ada foto dipilih', 'en' => 'No photo selected']) }}</span>
+                        @endif
+                    </figure>
+                    <p id="manager-item-media-meta" class="mt-1 text-sm text-ink-70"></p>
+                    <div class="mt-2 border border-dashed border-hairline p-4">
+                        <input
+                            id="media"
+                            type="file"
+                            name="media"
+                            accept="image/jpeg,image/png,image/webp"
+                            aria-invalid="{{ $errors->has('media') ? 'true' : 'false' }}"
+                            aria-describedby="media-error media-hint"
+                            class="block w-full text-base file:mr-3 file:min-h-[44px] file:rounded-none file:border file:border-ink file:bg-transparent file:px-3 file:py-2 file:text-[13px] file:uppercase file:tracking-[0.14em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                         />
-                    @endif
-                    <input
-                        id="media"
-                        type="file"
-                        name="media"
-                        accept="image/jpeg,image/png,image/webp"
-                        aria-invalid="{{ $errors->has('media') ? 'true' : 'false' }}"
-                        aria-describedby="media-error"
-                        class="mt-2 w-full border border-hairline rounded-none px-3 py-2 text-base focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                    />
+                    </div>
+                    <p id="media-hint" class="mt-1 text-sm text-ink-70">{{ tval(['id' => 'Format JPG, PNG, atau WebP, maksimal 10 MB.', 'en' => 'JPG, PNG, or WebP format, up to 10 MB.']) }}</p>
                     @if ($errors->has('media'))
                         @foreach ($errors->get('media') as $message)
                             <p @if ($loop->first) id="media-error" @endif class="mt-2 text-sm text-rust">{{ $message }}</p>
@@ -437,6 +447,29 @@
                         }
                     });
                 });
+                var mediaInput = document.getElementById('media');
+                var mediaEmpty = document.getElementById('manager-item-media-empty');
+                var mediaMeta = document.getElementById('manager-item-media-meta');
+                var mediaFig = mediaEmpty ? mediaEmpty.parentNode : null;
+                var mediaImg = document.getElementById('manager-item-media-preview');
+                if (mediaInput && mediaFig) {
+                    mediaInput.addEventListener('change', function () {
+                        var file = mediaInput.files && mediaInput.files[0];
+                        if (!file) return;
+                        var url = URL.createObjectURL(file);
+                        if (!mediaImg) {
+                            mediaImg = document.createElement('img');
+                            mediaImg.id = 'manager-item-media-preview';
+                            mediaImg.className = 'absolute inset-0 h-full w-full object-cover';
+                            mediaFig.appendChild(mediaImg);
+                        }
+                        mediaImg.src = url;
+                        mediaImg.alt = file.name;
+                        mediaImg.classList.remove('hidden');
+                        if (mediaEmpty) mediaEmpty.classList.add('hidden');
+                        if (mediaMeta) mediaMeta.textContent = file.name + ' (' + (file.size / 1048576).toFixed(2) + ' MB)';
+                    });
+                }
             })();
         </script>
     </body>

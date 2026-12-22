@@ -421,24 +421,40 @@ class ContentController extends Controller
         }
 
         if ($source !== null) {
-            switch ($source) {
-                case 'media':
-                    $options = Media::query()->orderBy('nama')->get();
-                    break;
-                case 'event':
-                    $options = Event::query()->orderByDesc('tanggal_event')->orderByDesc('id')->get();
-                    break;
-                case 'parents':
-                case 'konten_situs':
-                    $options = KontenSitus::query()->where('jenis', KontenJenis::Area)->orderBy('judul')->get();
-                    break;
-                default:
-                    $options = [];
-            }
+            $empty = [['value' => '', 'label' => '—']];
 
-            return $options->map(
-                fn ($row): array => ['value' => $row->id, 'label' => $row->judul],
-            )->all();
+            return match ($source) {
+                'media' => array_merge(
+                    $empty,
+                    Media::query()->orderBy('nama')->get()->map(
+                        fn (Media $row): array => [
+                            'value' => (string) $row->id,
+                            'label' => $row->nama,
+                            'url' => $row->url(),
+                            'alt' => (string) ($row->alt_text ?? ''),
+                        ],
+                    )->all(),
+                ),
+                'event' => array_merge(
+                    $empty,
+                    Event::query()->orderByDesc('tanggal_event')->orderByDesc('id')->get()->map(
+                        fn (Event $row): array => [
+                            'value' => (string) $row->id,
+                            'label' => $row->nama_event,
+                        ],
+                    )->all(),
+                ),
+                'parents', 'konten_situs' => array_merge(
+                    $empty,
+                    KontenSitus::query()->where('jenis', KontenJenis::Area)->orderBy('judul')->get()->map(
+                        fn (KontenSitus $row): array => [
+                            'value' => (string) $row->id,
+                            'label' => $row->judul,
+                        ],
+                    )->all(),
+                ),
+                default => [],
+            };
         }
 
         return [];
