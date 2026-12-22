@@ -3,11 +3,13 @@
 namespace App\Http\Controllers\Manager;
 
 use App\Audit\AuditLogger;
+use App\Enums\MediaFolder;
 use App\Enums\SettingGroup;
 use App\Http\Controllers\Controller;
 use App\Models\Media;
 use App\Models\SiteSetting;
 use App\Models\User;
+use App\Support\CatalogMedia;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -70,18 +72,35 @@ class HeroController extends Controller
 
         $validated = $request->validate([
             'hero_media_id' => ['nullable', 'integer', 'exists:media,id'],
+            'hero_image' => ['nullable', 'file', 'image', 'mimes:jpg,jpeg,webp', 'max:5120'],
+        ], [
+            'hero_image.image' => 'Berkas hero harus berupa gambar.',
+            'hero_image.mimes' => 'Format foto hero harus JPG atau WebP (PNG tidak didukung).',
+            'hero_image.max' => 'Ukuran foto hero maksimal 5 MB.',
         ]);
 
+        $actor = Auth::user();
         $heroId = $validated['hero_media_id'] ?? null;
 
-        DB::transaction(function () use ($heroId): void {
-            $before = SiteSetting::get('identitas.hero_media_id');
-            $after = $heroId;
+        DB::transaction(function () use ($request, $actor, $heroId): void {
+            $resolvedHeroId = $heroId;
 
-            SiteSetting::put('identitas.hero_media_id', $heroId, SettingGroup::Identitas);
+            if ($request->hasFile('hero_image') && $actor instanceof User) {
+                $uploaded = CatalogMedia::storeInFolder(
+                    $request->file('hero_image'),
+                    $actor,
+                    MediaFolder::Hero,
+                );
+                $resolvedHeroId = $uploaded->getKey();
+            }
+
+            $before = SiteSetting::get('identitas.hero_media_id');
+            $after = $resolvedHeroId;
+
+            SiteSetting::put('identitas.hero_media_id', $resolvedHeroId, SettingGroup::Identitas);
 
             if ($before != $after) {
-                AuditLogger::record(Auth::user(), 'ubah', 'konfigurasi', null, [
+                AuditLogger::record($actor, 'ubah', 'konfigurasi', null, [
                     'identitas.hero_media_id' => $before,
                 ], [
                     'identitas.hero_media_id' => $after,

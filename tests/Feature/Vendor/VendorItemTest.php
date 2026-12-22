@@ -420,7 +420,7 @@ class VendorItemTest extends TestCase
             'media_id' => $old->id,
         ]);
 
-        $file = UploadedFile::fake()->image('tenda-baru.png');
+        $file = UploadedFile::fake()->image('tenda-baru.jpg');
 
         $this->actingAs($account)->post(route('vendor.items.update', $item), $this->payload(['nama' => 'Tenda Baru']) + ['gambar' => $file])
             ->assertRedirect(route('vendor.items.index'));

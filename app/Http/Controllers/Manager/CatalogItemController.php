@@ -448,10 +448,10 @@ class CatalogItemController extends Controller
         }
 
         $request->validate([
-            'media' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'media' => ['image', 'mimes:jpg,jpeg,webp', 'max:5120'],
         ], [
             'media.image' => 'Berkas harus berupa gambar',
-            'media.mimes' => 'Format gambar harus jpg, jpeg, png, atau webp',
+            'media.mimes' => 'Format gambar harus JPG atau WebP (PNG tidak didukung).',
             'media.max' => 'Ukuran gambar maksimal 5 MB',
         ]);
     }
