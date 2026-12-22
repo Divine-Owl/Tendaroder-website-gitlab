@@ -172,6 +172,42 @@ class WikiArticleSeeder extends Seeder
                 'body_en' => 'All user accounts are managed by the Web Manager in the Users menu. You can create, edit, and deactivate accounts. Assign roles and module permissions at creation time. Inactive accounts cannot sign in. All changes are stored in the audit log.',
                 'urutan' => 2,
             ],
+            [
+                'audience' => 'manager',
+                'slug' => 'manager-mengunggah-foto-hero-dan-katalog',
+                'title_id' => 'Mengunggah foto Hero & Katalog (Drag & Drop)',
+                'title_en' => 'Uploading Hero & Catalogue photos (Drag & Drop)',
+                'body_id' => 'Buka /manager/hero untuk mengganti foto utama beranda, atau /manager/items untuk foto produk katalog. Seret dan lepas (drag & drop) gambar langsung ke kotak unggahan atau klik untuk memilih berkas. Hanya format JPG dan WebP yang didukung (maksimal 5 MB) agar halaman tetap ringan — berkas PNG ditolak otomatis. Pada halaman Hero, Anda juga dapat memilih foto yang sudah ada dari grid Pustaka Media di bawahnya.',
+                'body_en' => 'Open /manager/hero to update the homepage hero image, or /manager/items for catalogue product photos. Drag and drop an image directly into the upload zone or click to browse. Only JPG and WebP formats are accepted (up to 5 MB) to keep pages fast — PNG files are rejected automatically. On the Hero screen, you can also pick an existing photo from the Media Library thumbnail grid below.',
+                'urutan' => 10,
+            ],
+            [
+                'audience' => 'staff',
+                'slug' => 'staff-mengunggah-album-galeri',
+                'title_id' => 'Mengunggah foto ke Album Galeri',
+                'title_en' => 'Uploading photos to Gallery Albums',
+                'body_id' => 'Buka /content/gallery/create untuk membuat album galeri baru atau buka album yang ada untuk mengedit. Isi detail acara, lalu seret dan lepas hingga 20 foto JPG atau WebP (maksimal 5 MB per foto) ke kotak unggahan Foto Album Galeri. Saat mengedit, Anda dapat mengatur nomor urutan frame atau mencentang Hapus pada foto tertentu. Setiap perubahan galeri masuk antrean persetujuan Owner (status Menunggu) sebelum tayang di halaman publik.',
+                'body_en' => 'Open /content/gallery/create to create a new gallery album or open an existing album to edit. Fill in the event details, then drag and drop up to 20 JPG or WebP photos (max 5 MB each) into the Gallery Album Photos dropzone. While editing, you can adjust frame order numbers or check Remove on individual photos. Every gallery update enters the Owner approval queue (Pending status) before appearing publicly.',
+                'urutan' => 10,
+            ],
+            [
+                'audience' => 'vendor',
+                'slug' => 'vendor-mengunggah-foto-produk',
+                'title_id' => 'Mengunggah foto produk katalog (JPG / WebP)',
+                'title_en' => 'Uploading catalogue product photos (JPG / WebP)',
+                'body_id' => 'Di portal Vendor (/vendor/items), buka form tambah atau edit barang lalu seret & lepas foto produk ke area unggahan. Gunakan format JPG atau WebP (maksimal 5 MB); format PNG tidak didukung karena ukurannya terlalu besar. Pratinjau foto akan langsung tampil sebelum Anda menekan Simpan.',
+                'body_en' => 'In the Vendor portal (/vendor/items), open the add or edit item form and drag & drop your product photo into the upload zone. Use JPG or WebP format (max 5 MB); PNG is not supported due to large file sizes. A live preview appears immediately before you click Save.',
+                'urutan' => 10,
+            ],
+            [
+                'audience' => 'web_manager',
+                'slug' => 'web-manager-format-gambar-jpeg-webp',
+                'title_id' => 'Aturan format gambar Pustaka Media (JPG & WebP)',
+                'title_en' => 'Media Library image format policy (JPG & WebP)',
+                'body_id' => 'Pustaka Media (/admin/media/create dan ganti berkas) menggunakan area seret & lepas (drag & drop) dan hanya menerima berkas JPG atau WebP (maksimal 10 MB). Format PNG dinonaktifkan agar ukuran aset tetap ringan di jaringan seluler. Selalu isi teks alt yang deskriptif untuk aksesibilitas dan SEO.',
+                'body_en' => 'The Media Library (/admin/media/create and replace) uses a drag & drop upload zone and accepts only JPG or WebP files (up to 10 MB). PNG uploads are disabled to keep assets lightweight on mobile networks. Always fill in descriptive alt text for accessibility and SEO.',
+                'urutan' => 10,
+            ],
         ];
     }
 }
