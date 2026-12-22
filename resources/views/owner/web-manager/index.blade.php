@@ -77,15 +77,26 @@
                                 </td>
                                 <td class="relative py-3">
                                     @if ($webManager->accountStatus() === \App\Enums\AccountStatus::Aktif)
-                                        <form method="POST" action="{{ route('owner.web-manager.revoke', $webManager->id) }}">
-                                            @csrf
-                                            <button
-                                                type="submit"
-                                                class="inline-flex min-h-[44px] items-center justify-center border border-rust px-3 py-2 text-[13px] uppercase tracking-[0.14em] text-rust focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust"
-                                            >
-                                                {{ $locale === 'en' ? 'Deactivate' : 'Nonaktifkan' }}<span class="sr-only"> — {{ $webManager->nama }}</span>
-                                            </button>
-                                        </form>
+                                        <div class="flex flex-wrap items-center gap-2">
+                                            <form method="POST" action="{{ route('owner.web-manager.reset-two-factor', $webManager->id) }}">
+                                                @csrf
+                                                <button
+                                                    type="submit"
+                                                    class="inline-flex min-h-[44px] items-center justify-center border border-ink px-3 py-2 text-[13px] uppercase tracking-[0.14em] text-ink focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
+                                                >
+                                                    {{ $locale === 'en' ? 'Reset 2FA' : 'Reset 2FA' }}<span class="sr-only"> — {{ $webManager->nama }}</span>
+                                                </button>
+                                            </form>
+                                            <form method="POST" action="{{ route('owner.web-manager.revoke', $webManager->id) }}">
+                                                @csrf
+                                                <button
+                                                    type="submit"
+                                                    class="inline-flex min-h-[44px] items-center justify-center border border-rust px-3 py-2 text-[13px] uppercase tracking-[0.14em] text-rust focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-rust"
+                                                >
+                                                    {{ $locale === 'en' ? 'Deactivate' : 'Nonaktifkan' }}<span class="sr-only"> — {{ $webManager->nama }}</span>
+                                                </button>
+                                            </form>
+                                        </div>
                                     @else
                                         <span class="text-[13px] text-ink">—</span>
                                     @endif
