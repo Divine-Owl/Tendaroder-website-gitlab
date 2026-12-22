@@ -46,7 +46,7 @@
                 </div>
             @endif
 
-            <form action="{{ $action }}" method="POST" class="mt-8 flex flex-col gap-8">
+            <form action="{{ $action }}" method="POST" @if ($type === 'gallery') enctype="multipart/form-data" @endif class="mt-8 flex flex-col gap-8">
                 @csrf
 
                 @foreach ($fields as $name => $field)
@@ -146,6 +146,75 @@
                 {{-- An existing row carries its governance status: the staff's
                      proposal returns to menunggu on save, so the line names the
                      state the visitor is working with. --}}
+                
+                @if ($type === 'gallery')
+                    <div class="mt-8 pt-6 border-t border-hairline">
+                        <p class="block text-[13px] uppercase tracking-[0.14em]">
+                            {{ tval(['id' => 'Foto Album Galeri', 'en' => 'Gallery Album Photos']) }}
+                        </p>
+                        <p class="mt-1 text-sm text-ink-70">
+                            {{ tval(['id' => 'Unggah satu atau beberapa foto acara langsung di sini (JPG atau WebP, maks. 20 foto).', 'en' => 'Upload one or multiple event photos directly here (JPG or WebP, up to 20 photos).']) }}
+                        </p>
+
+                        <x-media-dropzone
+                            id="gallery_photos"
+                            name="photos[]"
+                            :multiple="true"
+                            :max-files="20"
+                            :max-mb="5"
+                            label-id="Seret & lepas foto galeri (JPG / WebP) atau klik"
+                            label-en="Drag & drop gallery photos (JPG / WebP) or click"
+                        />
+
+                        @if ($errors->has('photos') || $errors->has('photos.*'))
+                            @foreach (array_merge($errors->get('photos'), collect($errors->get('photos.*'))->flatten()->all()) as $message)
+                                <p class="mt-2 text-sm text-rust">{{ $message }}</p>
+                            @endforeach
+                        @endif
+
+                        @if (isset($galleryFrames) && $galleryFrames->isNotEmpty())
+                            <div class="mt-6">
+                                <p class="text-[12px] uppercase tracking-[0.14em] text-ink-70">
+                                    {{ tval(['id' => 'Foto tersimpan dalam album ini', 'en' => 'Saved photos in this album']) }}
+                                </p>
+                                <div class="mt-2 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                                    @foreach ($galleryFrames as $frame)
+                                        <div class="flex flex-col border border-hairline bg-paper p-2">
+                                            <div class="relative h-28 w-full overflow-hidden bg-paper">
+                                                @if ($frame->media)
+                                                    <img
+                                                        src="{{ $frame->media->url() }}"
+                                                        alt="{{ $frame->media->alt_text ?? $frame->media->nama }}"
+                                                        loading="lazy"
+                                                        decoding="async"
+                                                        class="h-full w-full object-cover"
+                                                    />
+                                                @endif
+                                            </div>
+                                            <div class="mt-2 flex items-center justify-between gap-2 text-xs">
+                                                <label class="inline-flex items-center gap-1 text-ink-70">
+                                                    <span>#</span>
+                                                    <input
+                                                        type="number"
+                                                        min="0"
+                                                        name="frame_orders[{{ $frame->id }}]"
+                                                        value="{{ old('frame_orders.'.$frame->id, $frame->urutan) }}"
+                                                        class="w-14 border border-hairline px-1.5 py-0.5 text-xs text-ink"
+                                                    />
+                                                </label>
+                                                <label class="inline-flex items-center gap-1 text-rust cursor-pointer">
+                                                    <input type="checkbox" name="remove_frame_ids[]" value="{{ $frame->id }}" />
+                                                    <span>{{ tval(['id' => 'Hapus', 'en' => 'Remove']) }}</span>
+                                                </label>
+                                            </div>
+                                        </div>
+                                    @endforeach
+                                </div>
+                            </div>
+                        @endif
+                    </div>
+                @endif
+
                 @if ($mode === 'edit' && isset($row->status))
                     @php
                         $statusLabel = $row->status->label();

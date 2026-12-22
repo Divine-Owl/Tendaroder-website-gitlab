@@ -45,22 +45,15 @@
                         <span id="upload-preview-empty" class="px-4 text-center text-[13px] uppercase tracking-[0.14em] text-ink-70">{{ $locale === 'en' ? 'Image preview appears here' : 'Pratinjau gambar tampil di sini' }}</span>
                     </figure>
                     <p id="upload-preview-meta" class="mt-1 text-sm text-ink-70"></p>
-                    <div class="mt-2 border border-dashed border-hairline p-6">
-                        <input
-                            id="berkas"
-                            type="file"
-                            name="berkas"
-                            aria-invalid="{{ $errors->has('berkas') ? 'true' : 'false' }}"
-                            aria-describedby="berkas-error"
-                            accept="image/jpeg,image/png,image/webp"
-                            required
-                            class="w-full text-base file:mr-4 file:rounded-none file:border file:border-hairline file:bg-transparent file:px-3 file:py-2 file:text-[13px] file:uppercase file:tracking-[0.14em] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                        />
-                    </div>
-
-                    <p class="mt-2 text-base text-ink-70">
-                        {{ $locale === 'en' ? 'Upload a JPG, PNG or WebP image, at most 10 MB each.' : 'Unggah gambar JPG, PNG, atau WebP, maksimal 10 MB per gambar.' }}
-                    </p>
+                    <x-media-dropzone
+                        id="berkas"
+                        name="berkas"
+                        :multiple="false"
+                        :max-mb="10"
+                        :required="true"
+                        label-id="Seret & lepas gambar (JPG / WebP) atau klik"
+                        label-en="Drag & drop image (JPG / WebP) or click"
+                    />
 
                     @if ($errors->has('berkas'))
                         @foreach ($errors->get('berkas') as $message)

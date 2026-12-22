@@ -105,16 +105,14 @@
                         @endif
                     </figure>
                     <p id="vendor-item-media-meta" class="mt-1 text-sm text-ink-70"></p>
-                    <div class="mt-2 border border-dashed border-hairline p-4">
-                        <input
-                            id="gambar"
-                            type="file"
-                            name="gambar"
-                            accept="image/jpeg,image/png,image/webp"
-                            aria-describedby="gambar-error"
-                            class="block w-full text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink file:mr-3 file:min-h-[44px] file:border file:border-ink file:bg-transparent file:px-3 file:py-2 file:text-[13px] file:uppercase file:tracking-[0.14em]"
-                        />
-                    </div>
+                    <x-media-dropzone
+                        id="gambar"
+                        name="gambar"
+                        :multiple="false"
+                        :max-mb="5"
+                        label-id="Seret & lepas foto produk (JPG / WebP) atau klik"
+                        label-en="Drag & drop product photo (JPG / WebP) or click"
+                    />
                     @if ($errors->has('gambar'))
                         @foreach ($errors->get('gambar') as $message)
                             <p @if ($loop->first) id="gambar-error" @endif class="mt-2 text-sm text-rust">{{ $message }}</p>

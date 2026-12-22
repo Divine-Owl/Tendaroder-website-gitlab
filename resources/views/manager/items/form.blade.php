@@ -91,18 +91,14 @@
                         @endif
                     </figure>
                     <p id="manager-item-media-meta" class="mt-1 text-sm text-ink-70"></p>
-                    <div class="mt-2 border border-dashed border-hairline p-4">
-                        <input
-                            id="media"
-                            type="file"
-                            name="media"
-                            accept="image/jpeg,image/png,image/webp"
-                            aria-invalid="{{ $errors->has('media') ? 'true' : 'false' }}"
-                            aria-describedby="media-error media-hint"
-                            class="block w-full text-base file:mr-3 file:min-h-[44px] file:rounded-none file:border file:border-ink file:bg-transparent file:px-3 file:py-2 file:text-[13px] file:uppercase file:tracking-[0.14em] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
-                        />
-                    </div>
-                    <p id="media-hint" class="mt-1 text-sm text-ink-70">{{ tval(['id' => 'Format JPG, PNG, atau WebP, maksimal 10 MB.', 'en' => 'JPG, PNG, or WebP format, up to 10 MB.']) }}</p>
+                    <x-media-dropzone
+                        id="media"
+                        name="media"
+                        :multiple="false"
+                        :max-mb="5"
+                        label-id="Seret & lepas foto produk (JPG / WebP) atau klik"
+                        label-en="Drag & drop product photo (JPG / WebP) or click"
+                    />
                     @if ($errors->has('media'))
                         @foreach ($errors->get('media') as $message)
                             <p @if ($loop->first) id="media-error" @endif class="mt-2 text-sm text-rust">{{ $message }}</p>

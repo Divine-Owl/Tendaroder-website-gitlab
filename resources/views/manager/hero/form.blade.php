@@ -29,8 +29,27 @@
                 </div>
             @endif
 
-            <form method="POST" action="{{ route('manager.hero.update') }}" class="mt-8">
+            <form method="POST" enctype="multipart/form-data" action="{{ route('manager.hero.update') }}" class="mt-8">
                 @csrf
+
+                <div class="mb-6 pb-6 border-b border-hairline">
+                    <p class="block text-[13px] uppercase tracking-[0.14em]">
+                        {{ tval(['id' => 'Unggah foto hero baru (langsung)', 'en' => 'Upload new hero photo (direct)']) }}
+                    </p>
+                    <x-media-dropzone
+                        id="hero_image"
+                        name="hero_image"
+                        :multiple="false"
+                        :max-mb="5"
+                        label-id="Seret & lepas foto hero (JPG / WebP) atau klik"
+                        label-en="Drag & drop hero photo (JPG / WebP) or click"
+                    />
+                    @if ($errors->has('hero_image'))
+                        @foreach ($errors->get('hero_image') as $message)
+                            <p id="hero_image-error" class="mt-2 text-sm text-rust">{{ $message }}</p>
+                        @endforeach
+                    @endif
+                </div>
 
                 <div>
                     <label for="hero_media_id" class="block text-[13px] uppercase tracking-[0.14em]">{{ tval($copy['label']) }}</label>
