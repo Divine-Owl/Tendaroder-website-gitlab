@@ -28,11 +28,11 @@
         <main id="konten" class="mx-auto w-full max-w-5xl">
             <header class="border-b border-hairline pb-6">
                 @if ($mode === 'create')
-                    <h1 class="text-2xl font-medium">{{ tval($copy['propose']) }} {{ $label['id'] }}</h1>
-                    <p class="mt-1 text-base text-ink-70">Propose a row of the public content</p>
+                    <h1 class="text-2xl font-medium">{{ tval($copy['propose']) }} {{ tval($label) }}</h1>
+                    <p class="mt-1 text-base text-ink-70">{{ tval(['id' => 'Usulkan konten publik baru untuk ditinjau Owner sebelum tayang.', 'en' => 'Propose new public content for Owner review before publishing.']) }}</p>
                 @else
-                    <h1 class="text-2xl font-medium">{{ $label['id'] }} — {{ $row->{$titleColumn} }}</h1>
-                    <p class="mt-1 text-base text-ink-70">Edit the row — the change returns it to menunggu</p>
+                    <h1 class="text-2xl font-medium">{{ tval($label) }} — {{ $row->{$titleColumn} }}</h1>
+                    <p class="mt-1 text-base text-ink-70">{{ tval(['id' => 'Perubahan yang disimpan akan kembali ke status menunggu persetujuan Owner.', 'en' => 'Saved changes return this item to pending Owner approval.']) }}</p>
                 @endif
             </header>
 
@@ -74,11 +74,31 @@
                                 class="mt-2 w-full rounded-none border border-hairline px-3 py-2 text-base focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ink"
                             >
                                 @foreach ($field['options'] as $option)
-                                    <option value="{{ $option['value'] }}" @selected(old($name, $field['value']) === $option['value'])>
+                                    <option
+                                        value="{{ $option['value'] }}"
+                                        @if (!empty($option['url'])) data-url="{{ $option['url'] }}" @endif
+                                        @if (isset($option['alt'])) data-alt="{{ $option['alt'] }}" @endif
+                                        @selected((string) old($name, $field['value'] ?? '') === (string) $option['value'])
+                                    >
                                         {{ $option['label'] }}
                                     </option>
                                 @endforeach
                             </select>
+                            @if ($name === 'media_id')
+                                @php
+                                    $selectedMediaOpt = collect($field['options'])->first(
+                                        fn ($opt) => (string) $opt['value'] !== '' && (string) $opt['value'] === (string) old($name, $field['value'] ?? '')
+                                    );
+                                @endphp
+                                <figure class="mt-3 relative flex h-44 w-full max-w-md items-center justify-center overflow-hidden border border-hairline bg-paper">
+                                    @if (!empty($selectedMediaOpt['url']))
+                                        <img id="content-media-preview" src="{{ $selectedMediaOpt['url'] }}" alt="{{ $selectedMediaOpt['alt'] ?? '' }}" class="absolute inset-0 h-full w-full object-cover" />
+                                        <span id="content-media-empty" class="hidden px-4 text-center text-[13px] uppercase tracking-[0.14em] text-ink-70">{{ tval(['id' => 'Belum ada foto dipilih', 'en' => 'No photo selected']) }}</span>
+                                    @else
+                                        <span id="content-media-empty" class="px-4 text-center text-[13px] uppercase tracking-[0.14em] text-ink-70">{{ tval(['id' => 'Belum ada foto dipilih', 'en' => 'No photo selected']) }}</span>
+                                    @endif
+                                </figure>
+                            @endif
                         @elseif ($field['input'] === 'date')
                             <input
                                 type="date"
@@ -154,5 +174,49 @@
                 </a>
             </nav>
         </main>
+        <script>
+            (function () {
+                var mediaSelect = document.getElementById('media_id');
+                var empty = document.getElementById('content-media-empty');
+                var figure = empty ? empty.parentNode : null;
+                var img = document.getElementById('content-media-preview');
+                if (mediaSelect && figure) {
+                    mediaSelect.addEventListener('change', function () {
+                        var opt = mediaSelect.options[mediaSelect.selectedIndex];
+                        var url = opt ? opt.getAttribute('data-url') : '';
+                        if (url) {
+                            if (!img) {
+                                img = document.createElement('img');
+                                img.id = 'content-media-preview';
+                                img.className = 'absolute inset-0 h-full w-full object-cover';
+                                figure.appendChild(img);
+                            }
+                            img.src = url;
+                            img.alt = opt.getAttribute('data-alt') || '';
+                            img.classList.remove('hidden');
+                            if (empty) empty.classList.add('hidden');
+                        } else {
+                            if (img) img.classList.add('hidden');
+                            if (empty) empty.classList.remove('hidden');
+                        }
+                    });
+                }
+
+                var slugInput = document.getElementById('slug');
+                var sourceInput = document.getElementById('judul') || document.getElementById('nama');
+                if (slugInput && sourceInput && !slugInput.value.trim()) {
+                    var slugEdited = false;
+                    slugInput.addEventListener('input', function () { slugEdited = slugInput.value.trim() !== ''; });
+                    sourceInput.addEventListener('input', function () {
+                        if (slugEdited) return;
+                        slugInput.value = sourceInput.value.toLowerCase().trim()
+                            .replace(/[^a-z0-9\s-]/g, '')
+                            .replace(/\s+/g, '-')
+                            .replace(/-+/g, '-')
+                            .replace(/^-|-$/g, '');
+                    });
+                }
+            })();
+        </script>
     </body>
 </html>

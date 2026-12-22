@@ -58,7 +58,22 @@
                     <div>
                         <label for="berkas" class="block text-[13px] uppercase tracking-[0.14em]">{{ $locale === 'en' ? 'New file' : 'Berkas baru' }}</label>
 
-                        <div class="mt-2 border border-hairline p-6">
+                        <div class="mt-2 grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            <div>
+                                <p class="text-[12px] uppercase tracking-[0.14em] text-ink-70">{{ $locale === 'en' ? 'Current' : 'Saat ini' }}</p>
+                                <figure class="mt-1 relative flex h-40 w-full items-center justify-center overflow-hidden border border-hairline bg-paper">
+                                    <img src="{{ $media->url() }}" alt="{{ $media->alt_text ?? '' }}" class="absolute inset-0 h-full w-full object-cover" />
+                                </figure>
+                            </div>
+                            <div>
+                                <p class="text-[12px] uppercase tracking-[0.14em] text-ink-70">{{ $locale === 'en' ? 'New preview' : 'Pratinjau baru' }}</p>
+                                <figure class="mt-1 relative flex h-40 w-full items-center justify-center overflow-hidden border border-hairline bg-paper">
+                                    <span id="replace-preview-empty" class="px-4 text-center text-[13px] uppercase tracking-[0.14em] text-ink-70">{{ $locale === 'en' ? 'Choose a file' : 'Pilih berkas' }}</span>
+                                </figure>
+                            </div>
+                        </div>
+                        <p id="replace-preview-meta" class="mt-1 text-sm text-ink-70"></p>
+                        <div class="mt-2 border border-dashed border-hairline p-6">
                             <input
                                 id="berkas"
                                 type="file"
@@ -127,5 +142,30 @@
                 </p>
             @endif
         </main>
+        <script>
+            (function () {
+                var input = document.getElementById('berkas');
+                var empty = document.getElementById('replace-preview-empty');
+                var meta = document.getElementById('replace-preview-meta');
+                var figure = empty ? empty.parentNode : null;
+                var img = null;
+                if (input && figure) {
+                    input.addEventListener('change', function () {
+                        var file = input.files && input.files[0];
+                        if (!file) return;
+                        var url = URL.createObjectURL(file);
+                        if (!img) {
+                            img = document.createElement('img');
+                            img.className = 'absolute inset-0 h-full w-full object-cover';
+                            figure.appendChild(img);
+                        }
+                        img.src = url;
+                        img.alt = file.name;
+                        if (empty) empty.classList.add('hidden');
+                        if (meta) meta.textContent = file.name + ' (' + (file.size / 1048576).toFixed(2) + ' MB)';
+                    });
+                }
+            })();
+        </script>
     </body>
 </html>

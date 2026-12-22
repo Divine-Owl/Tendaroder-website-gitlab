@@ -41,7 +41,11 @@
                          accepts a dropped file on it without a line of
                          JavaScript, so the zone is real and not a picture of
                          one. --}}
-                    <div class="mt-2 border border-hairline p-6">
+                    <figure class="mt-2 relative flex h-48 w-full items-center justify-center overflow-hidden border border-hairline bg-paper">
+                        <span id="upload-preview-empty" class="px-4 text-center text-[13px] uppercase tracking-[0.14em] text-ink-70">{{ $locale === 'en' ? 'Image preview appears here' : 'Pratinjau gambar tampil di sini' }}</span>
+                    </figure>
+                    <p id="upload-preview-meta" class="mt-1 text-sm text-ink-70"></p>
+                    <div class="mt-2 border border-dashed border-hairline p-6">
                         <input
                             id="berkas"
                             type="file"
@@ -134,7 +138,7 @@
                             aria-describedby="label_contoh-error"
                             value="1"
                             class="accent-ink"
-                            @checked(old('label_contoh', '1') === '1')
+                            @checked(old('label_contoh', '0') === '1')
                         />
                         {{ $locale === 'en' ? 'Mark as placeholder' : 'Tandai sebagai contoh' }}
                     </label>
@@ -163,5 +167,30 @@
                 </div>
             </form>
         </main>
+        <script>
+            (function () {
+                var input = document.getElementById('berkas');
+                var empty = document.getElementById('upload-preview-empty');
+                var meta = document.getElementById('upload-preview-meta');
+                var figure = empty ? empty.parentNode : null;
+                var img = null;
+                if (input && figure) {
+                    input.addEventListener('change', function () {
+                        var file = input.files && input.files[0];
+                        if (!file) return;
+                        var url = URL.createObjectURL(file);
+                        if (!img) {
+                            img = document.createElement('img');
+                            img.className = 'absolute inset-0 h-full w-full object-cover';
+                            figure.appendChild(img);
+                        }
+                        img.src = url;
+                        img.alt = file.name;
+                        if (empty) empty.classList.add('hidden');
+                        if (meta) meta.textContent = file.name + ' (' + (file.size / 1048576).toFixed(2) + ' MB)';
+                    });
+                }
+            })();
+        </script>
     </body>
 </html>
